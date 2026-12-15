@@ -1,0 +1,10 @@
+.env*
+node_modules
+.ssr
+dist
+test-results
+supabase
+tests
+*.txt
+*.md
+seed.mjs

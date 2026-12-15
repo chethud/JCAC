@@ -1,0 +1,153 @@
+import { ArrowRight, Mail } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { z } from "zod";
+import { db, forms, type Item } from "./data";
+export const fields = [
+  "attendees",
+  "age batch message",
+  "date type attendees requirements",
+  "subject message",
+  "interest experience availability message",
+  "",
+].map((s) => s.split(" ").filter(Boolean));
+export default function Form({ kind, item }: { kind: number; item?: Item }) {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    reset,
+    formState: { isSubmitting },
+  } = useForm<Record<string, string>>();
+  const [msg, set] = useState("");
+  const minor = kind === 1 && Number(watch("age")) < 18;
+  const list =
+    kind === 5
+      ? ["email"]
+      : [
+          "name",
+          "email",
+          "phone",
+          ...fields[kind],
+          ...(minor ? ["guardian"] : []),
+        ];
+  return (
+    <form
+      onSubmit={handleSubmit(async (v) => {
+        if (!db) return;
+        if (!z.string().email().safeParse(v.email).success)
+          return set("Check your email address.");
+        set("Sending…");
+        try {
+          const { error } = await db.rpc("submit_request", {
+            kind: forms[kind],
+            payload: { ...v, target: item?.slug || "", consent: true },
+          });
+          if (error)
+            return set(
+              [
+                "Already submitted",
+                "Registration closed",
+                "Capacity exceeded",
+                "Please try again later",
+                "Check your details",
+              ].includes(error.message)
+                ? error.message
+                : "Unable to submit. Please contact JCAC.",
+            );
+          reset();
+          set(
+            kind === 5
+              ? "Subscribed. Thank you."
+              : "Thank you. Your submission has been received.",
+          );
+        } catch {
+          set("Connection failed. Please retry.");
+        }
+      })}
+    >
+      {kind === 5 ? (
+        <div className="signup">
+          <Mail size={20} aria-hidden="true" />
+          <input
+            type="email"
+            aria-label="Email address"
+            autoComplete="email"
+            placeholder="Your email address"
+            required
+            maxLength={254}
+            disabled={!db}
+            {...register("email")}
+          />
+          <button className="btn" disabled={!db || isSubmitting}>
+            {isSubmitting ? "Sending…" : "Subscribe"}{" "}
+            <ArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        <>
+          <h3>
+            {
+              [
+                "Register now",
+                "Course enquiry",
+                "Enquire about venue",
+                "Write to us",
+                "Become a volunteer",
+              ][kind]
+            }
+          </h3>
+          {list.map((f) => (
+            <label key={f}>
+              {(
+                {
+                  name: kind === 1 ? "Student name" : "Full name",
+                  batch: "Preferred batch",
+                  type: "Event type",
+                  date: "Preferred date",
+                  guardian: "Parent or guardian name",
+                  interest: "Area of interest",
+                } as Record<string, string>
+              )[f] || f}
+              <input
+                {...register(f)}
+                required={!["experience", "requirements", "batch"].includes(f)}
+                type={
+                  ["age", "attendees"].includes(f)
+                    ? "number"
+                    : f === "phone"
+                      ? "tel"
+                      : ["email", "date"].includes(f)
+                        ? f
+                        : "text"
+                }
+                min={f === "age" ? item?.age : 1}
+                maxLength={1000}
+                pattern={f === "phone" ? "[+0-9 ]{8,20}" : undefined}
+              />
+            </label>
+          ))}
+        </>
+      )}
+      <input hidden tabIndex={-1} {...register("website")} />
+      <label>
+        <input type="checkbox" disabled={kind === 5 && !db} required />{" "}
+        {minor
+          ? "I am the parent or guardian and consent to processing this enquiry."
+          : kind === 5
+            ? "I agree to receive JCAC news by email."
+            : "I consent to JCAC using my details to handle this request."}
+      </label>
+      {kind === 5 ? (
+        !db && <small>Local preview · submissions disabled</small>
+      ) : db ? (
+        <button className="btn" disabled={isSubmitting}>
+          Submit
+        </button>
+      ) : (
+        <small>Local preview · submissions disabled</small>
+      )}
+      <output>{msg}</output>
+    </form>
+  );
+}

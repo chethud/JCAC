@@ -1,0 +1,141 @@
+import { Link } from "react-router-dom";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Facebook,
+  Instagram,
+  Mail,
+  Phone,
+} from "lucide-react";
+import { safe, type Item } from "./data";
+import { logo, nav } from "./Visual";
+import "./footer.css";
+
+function Rosette() {
+  return (
+    <svg
+      className="rosette"
+      viewBox="-160 -160 320 320"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth=".75"
+      aria-hidden="true"
+    >
+      {[30, 34, 73, 77, 123, 128, 150].map((r) => (
+        <circle r={r} key={r} />
+      ))}
+      {Array.from({ length: 24 }, (_, i) => (
+        <g key={i} transform={"rotate(" + i * 15 + ")"}>
+          <path d="M0 34Q-12 45 0 73Q12 45 0 34ZM0 77C-19 98 -6 110 0 123C6 110 19 98 0 77ZM0 85Q-9 97 0 112Q9 97 0 85ZM0 128Q-8 135 0 150Q8 135 0 128Z" />
+          <circle cy="138" r="2" fill="currentColor" />
+          <path
+            transform="rotate(7.5)"
+            d="M0 95L-4 113L0 122L4 113Z M0 129Q-23 141 0 158Q23 141 0 129Z"
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+export default function Footer({
+  contact: c,
+  venues,
+}: {
+  contact: Item;
+  venues: Item[];
+}) {
+  const columns: Record<string, Record<string, string>> = {
+    Discover: {
+      ...nav["/about"],
+      Gallery: "/gallery",
+      Volunteer: "/volunteer",
+      "Contact us": "/contact",
+    },
+    "What’s on": { ...nav["/events"], Workshops: "/workshops" },
+    "Aaroha Academy": {
+      "All courses": "/academy",
+      Dance: "/academy/dance",
+      Music: "/academy/music",
+      Faculty: "/academy/faculty",
+      "Class schedule": "/academy/schedule",
+    },
+    "Our spaces": Object.fromEntries(
+      venues.map((v) => [v.title, "/spaces/" + v.slug]),
+    ),
+  };
+  const digits = String(c.phone);
+  return (
+    <footer className="closing">
+      <Rosette />
+      <div className="closing-head">
+        {logo}
+        <p>
+          Art, performance and learning <em>in Mysuru.</em>
+        </p>
+        <div className="socials">
+          {c.instagram && (
+            <a href={safe(c.instagram)} aria-label="JCAC on Instagram">
+              <Instagram />
+            </a>
+          )}
+          {c.facebook && (
+            <a href={safe(c.facebook)} aria-label="JCAC on Facebook">
+              <Facebook />
+            </a>
+          )}
+        </div>
+      </div>
+      <div className="closing-links">
+        <div className="visit">
+          <h3>Visit us</h3>
+          <address>{c.body}</address>
+          <a
+            className="directions"
+            href="https://maps.app.goo.gl/TTShJHz87MBRPSdJ9"
+          >
+            Get directions <ArrowUpRight />
+          </a>
+          <a href={"tel:+" + digits}>
+            <Phone />+{digits.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}
+          </a>
+          <a href={"mailto:" + c.email}>
+            <Mail />
+            {c.email}
+          </a>
+        </div>
+        {Object.entries(columns).map(([heading, links]) => (
+          <div key={heading}>
+            <h3>{heading}</h3>
+            {Object.entries(links).map(([label, url]) => (
+              <Link key={label} to={url}>
+                {label}
+              </Link>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="closing-base">
+        <span>
+          © {new Date().getFullYear()} Jagannatha Centre for Art &amp; Culture
+        </span>
+        <Link to="/privacy-policy">Privacy Policy</Link>
+        <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+        <button
+          onClick={() => {
+            document
+              .querySelector<HTMLElement>("header a")
+              ?.focus({ preventScroll: true });
+            window.scrollTo({
+              top: 0,
+              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "instant"
+                : "smooth",
+            });
+          }}
+        >
+          Back to top <ArrowUp />
+        </button>
+      </div>
+    </footer>
+  );
+}
