@@ -12,54 +12,36 @@ import {
   Facebook,
 } from "lucide-react";
 import { safe, type Item, type Catalog } from "./data";
-export const nav: Record<string, Record<string, string>> = {
-  "/": { Home: "/" },
-  "/about": {
-    "About Us": "/about",
-    Founder: "/about/founder",
-    "Vision & Mission": "/about/vision-mission",
-  },
-  "/events": {
-    Events: "/events",
-    "Past Events": "/events/past",
-    Calendar: "/events/calendar",
-    Festivals: "/festivals",
-  },
-  "/academy": {
-    "Aaroha Academy": "/academy",
-    Dance: "/academy/dance",
-    Music: "/academy/music",
-    Faculty: "/academy/faculty",
-    Schedule: "/academy/schedule",
-    Admissions: "/academy",
-  },
-  "/workshops": {
-    Experiences: "/workshops",
-    Workshops: "/workshops",
-    "Art Exhibitions": "/gallery?category=Exhibitions",
-    "Cultural Programs": "/events/past",
-  },
-  "/spaces": {
-    "Our Spaces": "/spaces",
-    Vedika: "/spaces/vedika",
-    Amphitheatre: "/spaces/amphitheatre",
-    "Arterra Cafe": "/spaces/arterra",
-  },
-  "/gallery": { Gallery: "/gallery" },
-  "/contact": { "Contact Us": "/contact" },
-};
+import { nav, owner } from "./navigation";
+import { ChevronDown } from "lucide-react";
 export const logo = (
   <Link to="/">
     <img
       className="logo"
       alt="Jagannatha Centre for Art & Culture"
-      src="/images/0.webp"
+      src="/brands/jcac.png"
     />
   </Link>
 );
 export function Header({ data, path }: { data: Catalog; path: string }) {
   const [open, toggle] = useState(false),
     [i, set] = useState(0);
+  const [expanded, expand] = useState("");
+  const bar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    function close(e: Event) {
+      if (!bar.current?.contains(e.target as Node)) {
+        expand("");
+        toggle(false);
+      }
+    }
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
+    };
+  }, []);
   const a = data.announcements,
     c = data.site_settings[0],
     notice = a[i % a.length];
@@ -86,54 +68,118 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
         </span>
       </div>
       <header
+        className="mast"
+        ref={bar}
         onKeyDown={(e) => {
-          if (e.key === "Escape") {
+          if (e.key !== "Escape") return;
+          if (expanded) {
+            bar.current
+              ?.querySelector<HTMLButtonElement>(
+                'button[aria-controls="links-' + expanded.slice(1) + '"]',
+              )
+              ?.focus();
+            expand("");
+          } else {
             toggle(false);
-            document.getElementById("search")?.focus();
+            bar.current
+              ?.querySelector<HTMLButtonElement>(".menu-switch")
+              ?.focus();
           }
         }}
       >
         {logo}
-        <nav className={open ? "open" : ""}>
-          {Object.entries(nav).map(([url, items]) => (
-            <div key={url}>
-              <Link
-                className={
-                  path === url || (url !== "/" && path.startsWith(url + "/"))
-                    ? "active"
-                    : ""
-                }
-                to={url}
-              >
-                {Object.keys(items)[0]}
-              </Link>
-              {Object.keys(items).length > 1 && (
-                <aside>
-                  {Object.entries(items)
-                    .slice(1)
-                    .map(([name, u]) => (
-                      <Link key={name} to={u}>
-                        {name}
-                      </Link>
-                    ))}
-                </aside>
-              )}
-            </div>
-          ))}
-        </nav>
         <Link id="search" aria-label="Search" to="/search">
-          <Search size={19} />
-        </Link>
-        <Link className="btn" to="/events">
-          Explore Events <ArrowRight />
+          <Search size={20} />
         </Link>
         <button
+          className="menu-switch"
           aria-label="Menu"
+          aria-controls="main-menu"
           aria-expanded={open}
-          onClick={() => toggle(!open)}
+          onClick={() => {
+            toggle(!open);
+            expand("");
+          }}
         >
           {open ? <X /> : <Menu />}
         </button>
+        <nav
+          id="main-menu"
+          aria-label="Main navigation"
+          className={open ? "open" : ""}
+        >
+          {Object.entries(nav).map(([url, items]) => {
+            const [[label], ...links] = Object.entries(items),
+              id = "links-" + url.slice(1),
+              active = expanded === url;
+            return (
+              <div
+                key={url}
+                className={owner(path) === url ? "selected" : ""}
+                onPointerEnter={(e) => {
+                  if (
+                    e.pointerType === "mouse" &&
+                    matchMedia("(min-width:1191px)").matches
+                  )
+                    expand(links.length ? url : "");
+                }}
+                onPointerLeave={(e) => {
+                  if (
+                    e.pointerType === "mouse" &&
+                    matchMedia("(min-width:1191px)").matches &&
+                    !e.currentTarget.contains(document.activeElement)
+                  )
+                    expand("");
+                }}
+                onBlur={(e) => {
+                  if (
+                    active &&
+                    matchMedia("(min-width:1191px)").matches &&
+                    !e.currentTarget.contains(e.relatedTarget)
+                  )
+                    expand("");
+                }}
+              >
+                <Link to={url} aria-current={path === url ? "page" : undefined}>
+                  {label}
+                </Link>
+                {links.length > 0 && (
+                  <>
+                    <button
+                      aria-label={label + " submenu"}
+                      aria-controls={id}
+                      aria-expanded={active}
+                      onClick={(e) =>
+                        expand(
+                          active &&
+                            !(
+                              e.detail &&
+                              matchMedia("(min-width:1191px)").matches
+                            )
+                            ? ""
+                            : url,
+                        )
+                      }
+                    >
+                      <ChevronDown size={13} />
+                    </button>
+                    <div id={id} className="subnav" hidden={!active}>
+                      {links.map(([text, to]) => (
+                        <Link
+                          key={to}
+                          to={to}
+                          aria-current={path === to ? "page" : undefined}
+                        >
+                          {text}
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </nav>
       </header>
     </>
   );

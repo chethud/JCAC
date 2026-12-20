@@ -9,7 +9,11 @@ export function Program({ rows }: { rows: Item[] }) {
   return (
     <section className="program">
       <div>
-        <small>Aaroha Academy</small>
+        <img
+          className="programme-mark"
+          src="/brands/aaroha-white.png"
+          alt="Aaroha Academy"
+        />
         <h2>
           Every artistic journey
           <br />
@@ -49,52 +53,89 @@ export function Program({ rows }: { rows: Item[] }) {
   );
 }
 export function WorkshopRail({ rows }: { rows: Item[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  function move(dir: number) {
-    const rail = ref.current;
-    if (!rail) return;
-    const step = rail.children[0].getBoundingClientRect().width + 24;
-    const max = rail.scrollWidth - rail.clientWidth;
-    rail.scrollTo({
-      left:
-        dir > 0 && rail.scrollLeft >= max - 2
-          ? 0
-          : dir < 0 && rail.scrollLeft < 2
-            ? max
-            : rail.scrollLeft + step * dir,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  }
+  const [index, select] = useState(0);
+  const touch = useRef<[number, number] | null>(null);
   if (!rows.length) return null;
+  const active = index % rows.length,
+    current = rows[active];
+  const step = (dir: number) =>
+    select((active + dir + rows.length) % rows.length);
   return (
-    <section className="workshops">
-      <div>
-        <Link className="more" to="/workshops">
-          Experiences ↗
+    <section className="workshops" aria-labelledby="studio-heading">
+      <div className="studio-top">
+        <div>
+          <small>Experiences</small>
+          <h2 id="studio-heading">
+            In the <em>workshop</em>
+          </h2>
+        </div>
+        <Link to="/workshops">
+          All workshops <ArrowUpRight size={17} />
         </Link>
-        <h2>In the workshop</h2>
-        {rows.length > 1 && (
-          <div className="actions">
-            <button aria-label="Previous workshop" onClick={() => move(-1)}>
-              <ArrowLeft />
-            </button>
-            <button aria-label="Next workshop" onClick={() => move(1)}>
-              <ArrowRight />
-            </button>
-          </div>
-        )}
       </div>
-      <div ref={ref} className="rail">
-        {rows.map((r) => (
-          <Link key={r.slug} to={href("workshops", r)}>
-            <figure>
-              <img loading="lazy" alt="" src={r.image} />
-            </figure>
-            <h3>{r.title} ↗</h3>
+      <div className="studio-layout">
+        <div
+          className="studio-image"
+          onTouchStart={(e) => {
+            const t = e.touches[0];
+            touch.current = [t.clientX, t.clientY];
+          }}
+          onTouchEnd={(e) => {
+            if (!touch.current) return;
+            const t = e.changedTouches[0],
+              dx = t.clientX - touch.current[0],
+              dy = t.clientY - touch.current[1];
+            touch.current = null;
+            if (Math.abs(dx) > Math.max(55, Math.abs(dy)))
+              step(dx < 0 ? 1 : -1);
+          }}
+        >
+          <Link to={href("workshops", current)} aria-live="polite">
+            <img
+              key={current.slug}
+              src={current.image}
+              alt={current.alt || ""}
+              loading="lazy"
+            />
+            <div>
+              <h3>{current.title}</h3>
+              <span>
+                Explore workshop <ArrowUpRight size={17} />
+              </span>
+            </div>
           </Link>
-        ))}
+          {rows.length > 1 && (
+            <div className="studio-arrows">
+              <button aria-label="Previous workshop" onClick={() => step(-1)}>
+                <ArrowLeft />
+              </button>
+              <button aria-label="Next workshop" onClick={() => step(1)}>
+                <ArrowRight />
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="studio-index">
+          {rows.map((r, j) => (
+            <button
+              key={r.slug}
+              aria-pressed={j === active}
+              onClick={() => select(j)}
+            >
+              <img
+                alt=""
+                loading="lazy"
+                src={
+                  /^\/images\/\d+\.webp$/.test(r.image)
+                    ? r.image.replace(".webp", "-sm.webp")
+                    : r.image
+                }
+              />
+              <span>{r.title.replace(/ workshop$/i, "")}</span>
+              <ArrowRight size={18} />
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

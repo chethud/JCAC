@@ -20,6 +20,14 @@ export const forms =
   );
 export async function load(): Promise<Catalog> {
   if (!db) {
+    if (
+      env.PROD &&
+      typeof window !== "undefined" &&
+      env.VITE_PREVIEW === "true"
+    ) {
+      const preview = sessionStorage.getItem("jcac-demo");
+      if (preview) return JSON.parse(preview);
+    }
     if (env.DEV || env.VITE_PREVIEW === "true")
       return (await import("./preview.json")).default;
     throw Error("Configuration missing");

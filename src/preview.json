@@ -4,9 +4,9 @@
       "slug": "contact",
       "title": "Contact Us",
       "image": "/images/34.webp",
-      "body": "Kannada Sahitya Parishad Road, Vijayanagar, diagonally opposite Oyster Bay Restaurant, Mysuru, Karnataka 570017",
+      "body": "Kannada Sahitya Parishad Road, Vijayanagar 1st Stage, diagonally opposite Oyster Bay Restaurant, Mysuru, Karnataka 570017",
       "phone": "917899033303",
-      "email": "Info@jcacmysuru.com",
+      "email": "amritha.shenoi@jcacmysuru.com",
       "instagram": "https://www.instagram.com/jcacmysuru/",
       "facebook": "https://www.facebook.com/p/Jagannatha-Center-For-Art-Culture-61577460962010/"
     }
@@ -25,7 +25,7 @@
       "slug": "dance",
       "title": "Celebrating Art.\nPreserving Culture.",
       "image": "/images/15.webp",
-      "body": "Discover a vibrant space for artistic expression, cultural experiences and creative learning in Mysuru."
+      "body": "A home for arts, culture and community in Mysuru."
     },
     {
       "slug": "music",
@@ -43,9 +43,10 @@
   "pages": [
     {
       "slug": "about",
-      "title": "A Home for Art. A Space for Culture.",
+      "title": "A home for arts, culture and community.",
       "image": "/images/34.webp",
-      "body": "Jagannatha Centre for Art & Culture brings artists, students and audiences together in Mysuru. At Aaroha Academy, weekly classes carry musical and dance traditions forward. On stage and in workshops, visitors can experience the arts together."
+      "body": "At Jagannatha Center for Art & Culture (JCAC) in Mysuru, a Wednesday concert, a painting workshop and a conversation in the gallery all offer ways to experience India’s living traditions. Artists, students and families come together here to learn from one another and explore the arts of India and the wider world.",
+      "description": "Our work rests on four pillars. We present cultural programmes throughout the year, teach through classes and workshops, nurture traditions through practice and dialogue, and bring artists and audiences together."
     },
     {
       "slug": "about/founder",
@@ -57,7 +58,8 @@
       "slug": "about/vision-mission",
       "title": "Vision & Mission",
       "image": "/images/33.webp",
-      "body": "The founder envisions a closer community through the arts. The centre supports this purpose by making space for creative practice, teaching and public performances."
+      "body": "Our vision is for JCAC to become a nationally respected cultural institution where India’s artistic heritage remains part of everyday life. We want future generations to experience these traditions and shape how they evolve.",
+      "description": "Our mission is to bring artists, performers, students and audiences together in Mysuru. Through public programmes, arts education and partnerships, we support artists and make lifelong learning accessible to more people."
     },
     {
       "slug": "privacy-policy",
@@ -414,10 +416,18 @@
   ],
   "festivals": [
     {
+      "slug": "kala-saptami",
+      "title": "Kala Saptami",
+      "body": "Every Wednesday, JCAC hosts an evening of music, dance, theatre, literature or storytelling.",
+      "description": "Our weekly gathering gives audiences a chance to return to a favourite tradition or discover a new one. Check the calendar for the next programme.",
+      "image": "/images/23.webp"
+    },
+    {
       "slug": "uttarayana",
       "title": "Uttarayana",
       "image": "/images/21.webp",
-      "body": "23–27 January 2026 · The programme brought the community together for a drum jam."
+      "body": "Every January, Uttarayana brings artists and audiences together in Mysuru for five days of music, performance and creative exchange.",
+      "description": "This annual national festival brings traditional and contemporary art forms to the same stage. The 2026 edition ran from 23 to 27 January and included a community drum jam."
     }
   ],
   "events": [

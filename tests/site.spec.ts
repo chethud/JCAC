@@ -16,8 +16,11 @@ test("responsive navigation and public journeys", async ({ page }) => {
     "true",
   );
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.getByLabel("Menu").click();
-  await page.locator("nav").getByText("Gallery").click();
+  await page.getByLabel("Menu", { exact: true }).click();
+  await page
+    .locator("nav")
+    .getByRole("link", { name: "Gallery", exact: true })
+    .click();
   await page.waitForURL("**/gallery");
   await page.getByRole("button", { name: "Dance", exact: true }).click();
   await page.locator(".photos button").first().click();
@@ -40,4 +43,26 @@ test("responsive navigation and public journeys", async ({ page }) => {
   }
   await page.goto("/admin/dashboard");
   await expect(page.getByText(/connect Supabase/)).toBeVisible();
+});
+
+test("mobile space selection carries through to the enquiry draft", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 810 });
+  await page.goto("/");
+  await page.getByLabel("Menu", { exact: true }).click();
+  await page.getByLabel("About Us submenu").click();
+  await page.getByLabel("Our Spaces submenu").click();
+  await page.locator("nav").getByText("Lasya", { exact: true }).click();
+  await page.getByText("Enquire about Lasya").click();
+  await expect(page.locator("select")).toHaveValue("Lasya");
+  await page.getByLabel("Your name").fill("Example");
+  await page.getByLabel("Preferred date").fill("2099-01-01");
+  await page.getByLabel("Expected attendance").fill("20");
+  await page.getByLabel("Programme, timings and setup").fill("Dance");
+  await page.getByText("Review enquiry").click();
+  await expect(page.getByText("Continue to WhatsApp")).toHaveAttribute(
+    "href",
+    /Venue%3A%20Lasya/,
+  );
 });

@@ -1,10 +1,12 @@
+import { routes } from "./navigation";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import Site from "./Site";
 import { load, href } from "./data";
 export async function pages() {
   const d = await load();
-  const urls = [
+  const urls = new Set([
+    ...Object.keys(routes),
     "/",
     "/events",
     "/events/past",
@@ -29,8 +31,8 @@ export async function pages() {
       "venues",
       "gallery_albums",
     ].flatMap((t) => d[t].map((r) => href(t, r))),
-  ];
-  return urls.map((path) => [
+  ]);
+  return [...urls].map((path) => [
     path,
     renderToString(
       <StaticRouter location={path}>

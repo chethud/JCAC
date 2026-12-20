@@ -8,7 +8,8 @@ import {
   Phone,
 } from "lucide-react";
 import { safe, type Item } from "./data";
-import { logo, nav } from "./Visual";
+import { nav } from "./navigation";
+
 import "./footer.css";
 
 function Rosette() {
@@ -51,7 +52,7 @@ export default function Footer({
       Volunteer: "/volunteer",
       "Contact us": "/contact",
     },
-    "What’s on": { ...nav["/events"], Workshops: "/workshops" },
+    "What’s on": { ...nav["/whats-on"], Workshops: "/workshops" },
     "Aaroha Academy": {
       "All courses": "/academy",
       Dance: "/academy/dance",
@@ -68,7 +69,13 @@ export default function Footer({
     <footer className="closing">
       <Rosette />
       <div className="closing-head">
-        {logo}
+        <Link to="/">
+          <img
+            className="logo"
+            src="/brands/jcac-white.png"
+            alt="Jagannatha Center for Art & Culture"
+          />
+        </Link>
         <p>
           Art, performance and learning <em>in Mysuru.</em>
         </p>
@@ -118,6 +125,7 @@ export default function Footer({
         <span>
           © {new Date().getFullYear()} Jagannatha Centre for Art &amp; Culture
         </span>
+        <Link to="/faq">Frequently Asked Questions</Link>
         <Link to="/privacy-policy">Privacy Policy</Link>
         <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
         <button

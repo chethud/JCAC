@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { db, tables, forms, past } from "./data";
+import PreviewAdmin from "./PreviewAdmin";
 const routes: Record<string, string> = {
   dashboard: "dashboard",
   events: "events",
@@ -72,7 +73,11 @@ export default function Admin() {
       <title>Administration | JCAC</title>
       <Link to="/">← JCAC Mysuru</Link>
       {!db ? (
-        <p>Local preview · connect Supabase to enable administration.</p>
+        import.meta.env.PROD ? (
+          <PreviewAdmin />
+        ) : (
+          <p>Local preview · connect Supabase to enable administration.</p>
+        )
       ) : !authorized || recover ? (
         <form
           onSubmit={async (e) => {
@@ -257,12 +262,10 @@ function Manager({ table: t }: { table: string }) {
         }
         if (
           (
-            await db!
-              .from(t)
-              .insert({
-                data: { image, title: file.name, alt: file.name, path },
-                position: i,
-              })
+            await db!.from(t).insert({
+              data: { image, title: file.name, alt: file.name, path },
+              position: i,
+            })
           ).error
         )
           throw Error();
