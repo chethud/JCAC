@@ -52,7 +52,8 @@
       "slug": "about/founder",
       "title": "Dr. M Jagannath Shenoi",
       "image": "/images/4.webp",
-      "body": "Managing Partner, Mangalore Ganesh Beedi Works · Chairman, Silent Shores Resorts & Spa\n\n“It is with immense joy and pride that I dedicate the JCAC Jagannatha Centre for Art and Culture to our Mysuru.”\n\nIn his dedication, Dr. Shenoi invites students, artists and audiences to share their work. He describes a centre where teachers help people discover their abilities and performances bring the region’s heritage to a wider community."
+      "body": "Managing Partner, Mangalore Ganesh Beedi Works · Chairman, Silent Shores Resorts & Spa\n\n“It is with immense joy and pride that I dedicate the JCAC Jagannatha Centre for Art and Culture to our Mysuru.”\n\nIn his dedication, Dr. Shenoi invites students, artists and audiences to share their work. He describes a centre where teachers help people discover their abilities and performances bring the region’s heritage to a wider community.",
+      "awards": ""
     },
     {
       "slug": "about/vision-mission",
@@ -439,7 +440,11 @@
       "start": "2025-06-21",
       "category": "Music",
       "venue": "Auditorium",
-      "registration": "closed"
+      "registration": "closed",
+      "organiser": "JCAC",
+      "ticket": "",
+      "end": "2025-06-21",
+      "deadline": ""
     },
     {
       "slug": "uttarayana",
@@ -450,7 +455,10 @@
       "start": "2026-01-23",
       "end": "2026-01-27",
       "venue": "JCAC",
-      "registration": "closed"
+      "registration": "closed",
+      "organiser": "JCAC",
+      "ticket": "",
+      "deadline": ""
     }
   ],
   "workshops": [

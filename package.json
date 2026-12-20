@@ -8,9 +8,10 @@
   },
   "scripts": {
     "test": "vitest run tests/unit.test.tsx",
-    "dev": "vite",
-    "build": "tsc && vite build && node render.mjs",
-    "lint": "eslint src"
+    "dev": "node prepare.mjs && next dev --webpack",
+    "build": "tsc && node prepare.mjs && next build --webpack",
+    "lint": "eslint src",
+    "start": "next start"
   },
   "keywords": [],
   "author": "",
@@ -37,6 +38,7 @@
     "lighthouse": "^12.8.2",
     "lucide-react": "^0.562.0",
     "motion": "^12.23.24",
+    "next": "^16.5.3",
     "prettier": "^3.10.3",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",

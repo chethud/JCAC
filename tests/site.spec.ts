@@ -42,7 +42,7 @@ test("responsive navigation and public journeys", async ({ page }) => {
     await expect(page.locator("form")).toBeVisible();
   }
   await page.goto("/admin/dashboard");
-  await expect(page.getByText(/connect Supabase/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 });
 
 test("mobile space selection carries through to the enquiry draft", async ({

@@ -236,3 +236,112 @@ body img.programme-mark {
     background-image: none;
   }
 }
+.visit-keys {
+  display: flex;
+  justify-content: center;
+  gap: clamp(6px, 3vw, 52px);
+  padding: 16px 3%;
+  background: #491827;
+  color: #ffefdb;
+}
+.visit-keys button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  color: inherit;
+}
+.visit-keys svg {
+  color: #edbd79;
+  width: 21px;
+}
+.visit-keys button:hover {
+  color: #edbd79;
+}
+.visit-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 520px);
+  border: none;
+  border-radius: 24px;
+  color: #32141d;
+  background: #fffaf5;
+  max-height: 85dvh;
+}
+.visit-dialog::backdrop {
+  background: #210f1abb;
+  backdrop-filter: blur(5px);
+}
+.visit-dialog > div {
+  padding: clamp(22px, 4vw, 42px);
+}
+.visit-dialog button {
+  float: right;
+  padding: 8px;
+}
+.visit-dialog .btn {
+  margin-top: 18px;
+}
+.quick-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.quick-photos img {
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.cafe-menu {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 24px 0;
+  flex-wrap: wrap;
+  color: var(--wine);
+}
+.cafe-menu a {
+  flex: 1 1 130px;
+  text-decoration: underline;
+}
+.jcac-film {
+  background:
+    linear-gradient(90deg, #240812dd, #24081255),
+    url("/images/34.webp") center 48% / cover;
+  color: white;
+  padding: 7vw 6vw;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.jcac-film a:first-child {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font: 600 clamp(26px, 3vw, 54px)/1.1 "Cormorant Garamond";
+}
+.jcac-film svg {
+  flex: none;
+  color: #ffda99;
+}
+@media (max-width: 720px) {
+  .visit-keys button {
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.2;
+    padding: 0;
+  }
+  .visit-keys {
+    align-items: start;
+  }
+  .jcac-film {
+    padding: 46px 6vw;
+  }
+}

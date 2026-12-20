@@ -8,3 +8,6 @@ tests
 *.txt
 *.md
 seed.mjs
+.next
+.jcac
+public/web-build

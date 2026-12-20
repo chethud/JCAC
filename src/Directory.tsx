@@ -18,6 +18,12 @@ const spaces: Record<string, string> = {
   Avasa: "Artist lounge",
 };
 const copy: Record<string, string> = {
+  "/about/curators":
+    "For curatorial enquiries, exhibition proposals or questions about a particular programme, contact JCAC with the artist’s name and the title of the work or event.",
+  "/programmes/collective":
+    "Interested in JCAC Collective? Tell the team about your artistic practice and ask about upcoming gatherings and opportunities to participate.",
+  "/visit/facilities":
+    "Stage a performance in the auditorium, organise a talk or workshop in a multipurpose hall, exhibit art in Chittara or Ambaka, or host an outdoor programme in an amphitheatre. Avasa offers artists a place to meet between sessions. Visitors can take a break at Arterra Café.",
   "/academy":
     "Aaroha welcomes learners of all ages. Regular classes in music and dance, talks and hands-on workshops give students time to practise, ask questions and learn directly from artists.",
   "/spaces":
@@ -59,7 +65,7 @@ const copy: Record<string, string> = {
   "/visit":
     "Plan your route to Vijayanagar and confirm the timing of your programme before travelling.",
   "/visit/hours":
-    "Check the event listing or weekly class schedule for your session time. For a general visit, call ahead to confirm opening hours on your chosen date.",
+    "Contact JCAC from 10 AM to 6 PM IST. Check the event listing or weekly class schedule for your session time. For a general visit, call ahead to confirm opening hours on your chosen date.",
   "/visit/information":
     "Check your event listing for admission details and arrive with your booking confirmation if required. Call before your visit for guidance on step-free access, parking or seating. Please ask before taking photographs.",
 };

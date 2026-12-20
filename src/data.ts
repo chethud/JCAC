@@ -19,22 +19,17 @@ export const forms =
     " ",
   );
 export async function load(): Promise<Catalog> {
-  if (!db) {
+  if (typeof window !== "undefined" && env.PROD) {
+    const preview = sessionStorage.getItem("jcac-demo");
+    if (preview) return JSON.parse(preview);
+    const result = await fetch("/api/catalog", { cache: "no-store" });
     if (
-      env.PROD &&
-      typeof window !== "undefined" &&
-      env.VITE_PREVIEW === "true"
-    ) {
-      const preview = sessionStorage.getItem("jcac-demo");
-      if (preview) return JSON.parse(preview);
-    }
-    if (env.DEV || env.VITE_PREVIEW === "true")
-      return (await import("./preview.json")).default;
-    throw Error("Configuration missing");
+      result.ok &&
+      result.headers.get("content-type")?.includes("application/json")
+    )
+      return result.json();
   }
-  const { data, error } = await db.rpc("catalog");
-  if (error) throw error;
-  return data;
+  return (await import("./preview.json")).default;
 }
 export const day = (date = new Date()) =>
   date.toLocaleDateString("sv-SE", { timeZone: "Asia/Kolkata" });

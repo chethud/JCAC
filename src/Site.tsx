@@ -1,3 +1,4 @@
+import { Quick, Film, Cafe, ProgrammeLinks, Feedback, hours } from "./Visit";
 import Footer from "./Footer";
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -140,6 +141,12 @@ export default function Site({
       return <p>Registration closed</p>;
     if (r.registration === "internal" && table === "events")
       return <Form kind={0} item={r} />;
+    if (r.ticket && /^https:\/\//.test(r.ticket))
+      return (
+        <a className="btn" href={r.ticket}>
+          Get tickets ↗
+        </a>
+      );
     return r.registration === "external" && safe(r.link) ? (
       <a className="btn" href={safe(r.link)}>
         Book now ↗
@@ -335,8 +342,79 @@ export default function Site({
           {directory}
         </>
       );
-    if (item) return detail(item);
+    if (item)
+      return (
+        <>
+          {detail(item)}
+          {p === "/about/founder" && item.awards && (
+            <>
+              <h2>Awards</h2>
+              <p>{item.awards}</p>
+            </>
+          )}
+          {p === "/spaces/arterra" && <Cafe />}
+          {p === "/festivals/uttarayana" && (
+            <>
+              <h2>Uttarayana schedule</h2>
+              {d.events
+                .filter((r) => /uttarayana/i.test(r.title))
+                .map((r) => (
+                  <Link key={r.slug} className="line" to={href("events", r)}>
+                    {r.title} · {when(r)}{" "}
+                    {r.end && " – " + when({ ...r, start: r.end })} →
+                  </Link>
+                ))}
+              <p>
+                For individual performance times,{" "}
+                <Link className="more" to="/contact">
+                  contact JCAC →
+                </Link>
+              </p>
+            </>
+          )}
+        </>
+      );
     switch (p) {
+      case "/feedback":
+        return <Feedback contact={c} />;
+      case "/visit/facilities":
+        return (
+          <>
+            {directory}
+            <div className="actions">
+              <Link to="/spaces">Explore spaces →</Link>
+              <Link to="/venue-hire/enquiry">Venue enquiry →</Link>
+            </div>
+          </>
+        );
+      case "/gallery/art":
+        return (
+          <>
+            <p>Explore sculpture and exhibitions at JCAC.</p>
+            <Gallery
+              photos={d.gallery_images.filter(
+                (r) =>
+                  r.category === "Exhibitions" || /sculpture/i.test(r.title),
+              )}
+            />
+          </>
+        );
+      case "/events/guest":
+        return (
+          <>
+            {d.events.some((r) => r.organiser === "Guest" && !past(r)) ? (
+              cards(
+                "events",
+                d.events.filter((r) => r.organiser === "Guest" && !past(r)),
+              )
+            ) : (
+              <p>No upcoming guest events are listed.</p>
+            )}
+            <Link className="more" to="/venue-hire">
+              Host an event at JCAC →
+            </Link>
+          </>
+        );
       case "/faq":
         return <FAQ />;
       case "/about/partners":
@@ -352,6 +430,7 @@ export default function Site({
       case "/programmes/events-festivals":
         return (
           <>
+            <ProgrammeLinks />
             <h2>Weekly programmes and annual festivals</h2>
             {cards("festivals")}
             <h2>Events</h2>
@@ -555,6 +634,10 @@ export default function Site({
           <div className="split">
             <div>
               <h3>Visit JCAC</h3>
+              <p>{hours}</p>
+              <Link className="more" to="/feedback">
+                Share feedback →
+              </Link>
               <p>{c.body}</p>
               {email}
               <br />
@@ -676,6 +759,7 @@ export default function Site({
         {home ? (
           <>
             {d.hero_slides.length > 0 && <Hero slides={d.hero_slides} />}
+            <Quick data={d} />
             <div className="pillars">
               {[Palette, Music, Landmark, Users].map((Icon, i) => (
                 <div key={i}>
@@ -738,6 +822,7 @@ export default function Site({
                 ))}
               </div>
             </Section>
+            <Film />
             {[about, founder].map(
               (r, i) =>
                 r && (
@@ -763,10 +848,21 @@ export default function Site({
                       <Link className="more" to={"/" + r.slug}>
                         {i ? "Read the dedication" : "Discover our story"} →
                       </Link>
+                      {i === 1 && (
+                        <>
+                          <p>{founder?.awards}</p>
+                          <Link className="more" to="/about/curators">
+                            Curators →
+                          </Link>
+                        </>
+                      )}
                     </div>
                   </section>
                 ),
             )}
+            <Section title="JCAC Events">
+              <ProgrammeLinks />
+            </Section>
             <Section title="Upcoming Events">{events()}</Section>
             <Program rows={d.courses} />
             <Section title="Our Spaces">{cards("venues")}</Section>

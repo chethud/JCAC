@@ -105,6 +105,7 @@ export default function Footer({
           <a href={"tel:+" + digits}>
             <Phone />+{digits.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}
           </a>
+          <span>Contact hours · 10 AM to 6 PM IST</span>
           <a href={"mailto:" + c.email}>
             <Mail />
             {c.email}
@@ -125,6 +126,7 @@ export default function Footer({
         <span>
           © {new Date().getFullYear()} Jagannatha Centre for Art &amp; Culture
         </span>
+        <Link to="/feedback">Feedback</Link>
         <Link to="/faq">Frequently Asked Questions</Link>
         <Link to="/privacy-policy">Privacy Policy</Link>
         <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>

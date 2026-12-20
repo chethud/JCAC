@@ -5,11 +5,9 @@ import {
   QueryClientProvider,
   useQuery,
 } from "@tanstack/react-query";
-import { lazy, Suspense } from "react";
 import { load } from "./data";
 import Site from "./Site";
 import "./style.css";
-const Admin = lazy(() => import("./Admin"));
 function Public() {
   const url = useLocation();
   const { data, isError } = useQuery({
@@ -36,15 +34,6 @@ function Public() {
     <section className="animate-pulse">Loading JCAC…</section>
   );
 }
-function Root() {
-  return useLocation().pathname.startsWith("/admin") ? (
-    <Suspense fallback="Loading…">
-      <Admin />
-    </Suspense>
-  ) : (
-    <Public />
-  );
-}
 const client = new QueryClient();
 async function start() {
   if (
@@ -64,7 +53,7 @@ async function start() {
   createRoot(document.getElementById("root")!).render(
     <QueryClientProvider client={client}>
       <BrowserRouter>
-        <Root />
+        <Public />
       </BrowserRouter>
     </QueryClientProvider>,
   );

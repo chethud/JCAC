@@ -143,6 +143,39 @@ export default function PreviewAdmin() {
             ))}
           </select>
         </label>
+        {table === "events" && (
+          <>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                const next = structuredClone(catalog);
+                pick(next.events.length);
+                next.events.push({
+                  slug: "event-" + crypto.randomUUID(),
+                  title: "New event",
+                  image: "",
+                  body: "",
+                  category: "Music",
+                  venue: "JCAC",
+                  start: "",
+                  end: "",
+                  deadline: "",
+                  organiser: "JCAC",
+                  ticket: "",
+                });
+                set(next);
+                say("Enter the event details and save to preview.");
+              }}
+            >
+              Add event
+            </button>
+            <p>
+              Use Mysuru time. Events move to the archive after their end time.
+              Ticket links close at the booking deadline.
+            </p>
+          </>
+        )}
         {row ? (
           <form
             key={table + index}
@@ -153,6 +186,13 @@ export default function PreviewAdmin() {
                 if (!(await session())) {
                   set(undefined);
                   say("Session expired. Sign in again.");
+                  return;
+                }
+                if (
+                  table === "events" &&
+                  String(values.end) < String(values.start)
+                ) {
+                  say("End must follow start.");
                   return;
                 }
                 const next = structuredClone(catalog);
@@ -182,11 +222,39 @@ export default function PreviewAdmin() {
               )
               .map(([k, v]) => (
                 <label key={k}>
-                  {k.replaceAll("_", " ")}
-                  {v.length > 100 || k === "body" ? (
+                  {k === "ticket"
+                    ? "Ticket URL (https://)"
+                    : k === "deadline"
+                      ? "Booking deadline"
+                      : k.replaceAll("_", " ")}
+                  {table === "events" && k === "organiser" ? (
+                    <select name={k} defaultValue={v}>
+                      <option>JCAC</option>
+                      <option>Guest</option>
+                    </select>
+                  ) : table === "events" &&
+                    ["start", "end", "deadline"].includes(k) ? (
+                    <input
+                      type="datetime-local"
+                      name={k}
+                      required={k !== "deadline"}
+                      defaultValue={
+                        v.length === 10
+                          ? v + (k === "start" ? "T00:00" : "T23:59")
+                          : v
+                      }
+                    />
+                  ) : k === "ticket" ? (
+                    <input
+                      type="url"
+                      name={k}
+                      pattern="https://.+"
+                      defaultValue={v}
+                    />
+                  ) : v.length > 100 || k === "body" ? (
                     <textarea rows={5} name={k} defaultValue={v} />
                   ) : (
-                    <input name={k} defaultValue={v} />
+                    <input required={k === "title"} name={k} defaultValue={v} />
                   )}
                 </label>
               ))}
