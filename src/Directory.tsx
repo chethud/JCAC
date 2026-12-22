@@ -29,7 +29,7 @@ const copy: Record<string, string> = {
   "/spaces":
     "JCAC has 12 venues across Mysuru’s Vijayanagar campus. Explore five multipurpose halls, two galleries, three open-air amphitheatres, the auditorium and Avasa, our artist lounge.",
   "/about/partners":
-    "JCAC works with schools, cultural organisations, foundations, businesses and individual patrons to reach new audiences and support artists. Our workshop archive includes creative learning with Bram Studio. Explore the workshop below or tell us about a project you would like to develop together.",
+    "Strong cultural institutions are built through collaboration. JCAC works with educational institutions, cultural organisations, foundations, corporate partners and individual patrons who share a commitment to strengthening India's cultural landscape. These partnerships enable programmes to reach wider audiences, support artists, encourage learning and ensure that cultural experiences remain accessible to diverse communities.",
   "/programmes":
     "Join Kala Saptami on Wednesdays or visit Uttarayana in January. Throughout the year, JCAC hosts exhibitions, performances, film screenings and talks for families, students, artists and arts enthusiasts.",
   "/programmes/exhibitions":
@@ -59,7 +59,7 @@ const copy: Record<string, string> = {
   "/support/supporter":
     "Tell us which part of JCAC you would like to support, from arts education to public performances. Contact the team to confirm contribution options and acknowledgement details.",
   "/support/sponsorships":
-    "Partnerships include programme sponsorship, corporate social responsibility (CSR) projects, philanthropy and institutional collaborations. Introduce your organisation and the programme you want to support. Share a proposed timeline, budget or in-kind contribution and how you would like to participate.",
+    "Partner with JCAC to support vibrant cultural programmes, education, and community engagement. Each partnership model is tailored to align with your values and vision.",
   "/support/collaborate":
     "Propose a performance, exhibition or learning experience. Include a short concept, intended audience, portfolio link and preferred dates.",
   "/visit":
@@ -114,6 +114,26 @@ export function Directory({
           within the centre and details of the layout, seating and access. For a
           booking, include your date and group size.
         </p>
+      )}
+      {path === "/about/partners" && (
+        <Link className="more" to="/support/sponsorships">
+          Ways to partner →
+        </Link>
+      )}
+      {path === "/support/sponsorships" && (
+        <>
+          <h2>Ways to partner</h2>
+          <ul className="partner-types">
+            {[
+              "Programme Sponsorship",
+              "Patronage & Philanthropy",
+              "CSR Collaboration",
+              "Institutional Partnerships",
+            ].map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </>
       )}
       {group ? (
         <div className="directory-links">

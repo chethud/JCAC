@@ -285,7 +285,7 @@ export function Hero({ slides }: { slides: Item[] }) {
             />
             <div>
               <small>Where tradition meets creativity</small>
-              <h1>
+              <h1 className={r.slug === "centre" ? "centre-tag" : undefined}>
                 {r.title.split("\n").map((line, k) => (
                   <span key={k}>
                     {line.split(" ").map((word, n) => (

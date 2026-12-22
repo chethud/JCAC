@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  CalendarDays,
+  ArrowUpRight,
   MapPin,
   Coffee,
   Images,
@@ -46,18 +46,52 @@ export function Quick({ data: d }: { data: Catalog }) {
     );
   return (
     <>
-      <div className="visit-keys">
-        {[CalendarDays, MapPin, Coffee, Images, Landmark].map((Icon, j) => (
+      <div className="visit-keys" role="group" aria-label="Plan your visit">
+        <h2>
+          <span>
+            Plan your <em>visit</em>
+          </span>
+        </h2>
+        {[null, MapPin, Coffee, Images, Landmark].map((Icon, j) => (
           <button
             key={j}
+            aria-label={j === 0 ? "Events today" : undefined}
             aria-haspopup="dialog"
             onClick={() => {
               set(j);
               ref.current?.showModal();
             }}
           >
-            <Icon />
-            {keys[j]}
+            {Icon ? (
+              <Icon strokeWidth={1.6} />
+            ) : (
+              <time dateTime={today}>
+                <b>{today.slice(-2)}</b>
+                {new Date(today + "T12:00:00Z").toLocaleString("en-GB", {
+                  month: "short",
+                  timeZone: "Asia/Kolkata",
+                })}
+              </time>
+            )}
+            <span>
+              {
+                [
+                  "Events today",
+                  "Get directions",
+                  "Arterra Café",
+                  "Photo gallery",
+                  "Our spaces",
+                ][j]
+              }
+              {!j && (
+                <small>
+                  {events.length
+                    ? events.length + " scheduled"
+                    : "Check the schedule"}
+                </small>
+              )}
+            </span>
+            <ArrowUpRight size={17} />
           </button>
         ))}
       </div>
@@ -130,7 +164,7 @@ export function ProgrammeLinks() {
   return (
     <div className="directory-links">
       {Object.entries({
-        "Uttarayana · Schedule": "/festivals/uttarayana",
+        "Uttarayana · Schedule": "/uttarayana",
         "Kala Saptami": "/festivals/kala-saptami",
         "JCAC Collective": "/programmes/collective",
         "JCAC Workshops": "/workshops",
@@ -149,9 +183,12 @@ export function ProgrammeLinks() {
 export function Film() {
   return (
     <div className="jcac-film">
-      <a href="https://www.instagram.com/reel/DhCl43aSIGZ/">
+      <a
+        aria-label="Watch the film on Instagram"
+        href="https://www.instagram.com/reel/DhCl43aSIGZ/"
+      >
         <PlayCircle size={48} />
-        Watch the JCAC film on Instagram ↗
+        <span>Watch the film</span>
       </a>
       <Link to="/gallery/videos">More videos →</Link>
     </div>

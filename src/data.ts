@@ -19,7 +19,7 @@ export const forms =
     " ",
   );
 export async function load(): Promise<Catalog> {
-  if (typeof window !== "undefined" && env.PROD) {
+  if (typeof window !== "undefined") {
     const preview = sessionStorage.getItem("jcac-demo");
     if (preview) return JSON.parse(preview);
     const result = await fetch("/api/catalog", { cache: "no-store" });

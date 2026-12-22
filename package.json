@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "vitest run tests/unit.test.tsx",
-    "dev": "node prepare.mjs && next dev --webpack",
+    "dev": "node dev.mjs",
     "build": "tsc && node prepare.mjs && next build --webpack",
     "lint": "eslint src",
     "start": "next start"

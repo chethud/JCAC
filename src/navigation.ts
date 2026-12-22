@@ -40,6 +40,7 @@ export const nav: Record<string, Record<string, string>> = {
   },
   "/whats-on": {
     "What’s On": "/whats-on",
+    "Uttarayana Schedule": "/uttarayana",
     "JCAC Events": "/programmes/events-festivals",
     "Guest Events": "/events/guest",
     "Upcoming Events": "/events",

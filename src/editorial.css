@@ -64,23 +64,6 @@
   background: var(--cream);
   color: var(--wine);
 }
-.pillars a {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.pillars div:hover {
-  background: #f1decc;
-}
-.pillars a:hover {
-  text-decoration: none;
-}
-.pillars svg {
-  transition: transform 0.45s;
-}
-.pillars a:hover svg {
-  transform: translateY(-4px) rotate(-12deg);
-}
 .home h2 {
   font-size: clamp(42px, 5vw, 95px);
 }
@@ -155,11 +138,28 @@
   margin-top: 16px;
   color: #ffe6b9;
 }
+.subject-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ffefd336;
+}
+.subjects .subject-link {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  min-height: 46px;
+  flex: none;
+  align-self: stretch;
+  color: inherit;
+}
+.subjects .subject-link:hover,
+.subjects .subject-link:focus-visible {
+  color: var(--gold);
+}
 .subjects button {
   display: flex;
   align-items: center;
   gap: 1.5vw;
-  border-bottom: 1px solid #ffefd336;
   width: 100%;
   text-align: left;
   padding: 13px 0;
@@ -169,16 +169,16 @@
   font: 12px Inter;
   color: var(--gold);
 }
-.subjects button svg {
-  margin-left: auto;
-  opacity: 0.4;
+.subjects .subject-link svg {
+  opacity: 0.7;
 }
 .subjects button[aria-pressed="true"] {
   color: #ffdfaa;
   padding-left: 16px;
   font-style: italic;
 }
-.subjects button[aria-pressed="true"] svg {
+.subject-row:is(:hover, :focus-within) .subject-link svg,
+.subjects button[aria-pressed="true"] + .subject-link svg {
   opacity: 1;
 }
 .subjects button:hover {
@@ -227,9 +227,6 @@
   .home .program {
     grid-template-columns: 100%;
     gap: 20px;
-  }
-  .pillars a {
-    flex-direction: column;
   }
 
   .controls button:not([aria-current]) {
@@ -1128,40 +1125,6 @@ main .signup input {
   }
   .hero .controls button[aria-current="true"]:before {
     width: 23px;
-  }
-  .pillars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 6px var(--pad);
-  }
-  .pillars div {
-    width: auto;
-    min-height: 0;
-    padding: 0;
-    border: none;
-  }
-  .pillars div:nth-child(odd) {
-    border-right: 1px solid var(--line);
-  }
-  .pillars div:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--line);
-  }
-  .pillars a {
-    width: 100%;
-    min-height: 58px;
-    flex-direction: row;
-    justify-content: start;
-    text-align: left;
-    gap: 9px;
-    font-size: clamp(15px, 4vw, 19px);
-    line-height: 1.1;
-  }
-  .pillars div:nth-child(even) a {
-    padding-left: 12px;
-  }
-  .pillars svg {
-    flex: none;
-    width: 21px;
   }
   .discover {
     display: grid;

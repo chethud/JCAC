@@ -61,3 +61,4 @@ async function start() {
 void start();
 import "./editorial.css";
 import "./navigation.css";
+import "./schedule.css";

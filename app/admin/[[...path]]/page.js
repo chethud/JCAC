@@ -28,6 +28,7 @@ const sections = {
   hero_slides: ["Home slides", GalleryHorizontal],
   announcements: ["Announcements", Megaphone],
   events: ["Events", CalendarDays],
+  uttarayana: ["Uttarayana", CalendarDays],
   festivals: ["Festivals", Music],
   workshops: ["Workshops", Users],
   courses: ["Courses", GraduationCap],
@@ -165,6 +166,11 @@ export default function Studio() {
   };
   async function save(e) {
     e.preventDefault();
+    if (
+      table === "uttarayana" &&
+      (row.until <= row.from || (row.ticket && !/^https:\/\//.test(row.ticket)))
+    )
+      return say("Check session times and use an HTTPS ticket link.");
     if (table === "events" && row.end < row.start)
       return say("End must follow start.");
     wait(true);
@@ -307,7 +313,11 @@ export default function Studio() {
                         onClick={() => select(table, i)}
                       >
                         {r.image && <img src={r.image} alt="" />}
-                        <span>{r.title}</span>
+                        <span>
+                          {table === "uttarayana" &&
+                            "Day " + r.day + " · " + r.from + " · "}
+                          {r.title}
+                        </span>
                         <ChevronRight />
                       </button>
                     ),
@@ -324,7 +334,12 @@ export default function Studio() {
                 </header>
                 <div className="fields">
                   {Array.from(new Set(["title", "body", ...Object.keys(row)]))
-                    .filter((k) => k !== "slug" && row[k] != null)
+                    .filter(
+                      (k) =>
+                        k !== "slug" &&
+                        !(k === "ticket" && row.admission === "Free") &&
+                        row[k] != null,
+                    )
                     .map((k) => {
                       const v = row[k],
                         date = ["start", "end", "deadline"].includes(k),
@@ -340,9 +355,11 @@ export default function Studio() {
                         ].includes(k);
                       return (
                         <label key={k} className={wide ? "wide" : ""}>
-                          {labels[k] ||
-                            k[0].toUpperCase() +
-                              k.slice(1).replaceAll("_", " ")}
+                          {table === "uttarayana" && k === "body"
+                            ? "Artist or programme details"
+                            : labels[k] ||
+                              k[0].toUpperCase() +
+                                k.slice(1).replaceAll("_", " ")}
                           {["body", "description", "bio", "awards"].includes(
                             k,
                           ) ? (
@@ -351,6 +368,29 @@ export default function Studio() {
                               value={v}
                               onChange={(e) => change(k, e.target.value)}
                             />
+                          ) : table === "uttarayana" &&
+                            ["from", "until"].includes(k) ? (
+                            <input
+                              type="time"
+                              required
+                              value={v}
+                              onChange={(e) => change(k, e.target.value)}
+                            />
+                          ) : table === "uttarayana" &&
+                            ["admission", "day", "category"].includes(k) ? (
+                            <select
+                              value={v}
+                              onChange={(e) => change(k, e.target.value)}
+                            >
+                              {(k === "day"
+                                ? ["1", "2", "3", "4", "5"]
+                                : k === "category"
+                                  ? ["Dance", "Music", "Theatre", "Literature"]
+                                  : ["Free", "Ticketed"]
+                              ).map((x) => (
+                                <option key={x}>{x}</option>
+                              ))}
+                            </select>
                           ) : k === "organiser" ? (
                             <select
                               value={v}

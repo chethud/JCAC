@@ -1,8 +1,9 @@
+import AcademySchedule, { AdmissionNotes } from "./AcademySchedule";
+import Schedule from "./Schedule";
 import { Quick, Film, Cafe, ProgrammeLinks, Feedback, hours } from "./Visit";
 import Footer from "./Footer";
 import { useState, useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Palette, Music, Landmark, Users } from "lucide-react";
 import { LazyMotion, m } from "motion/react";
 import {
   type Item,
@@ -120,7 +121,22 @@ export default function Site({
         <small>
           {r.category} {when(r)} {r.venue}
         </small>
-        <p>{r.body}</p>
+        {t === "pages" ? (
+          r.body
+            .split("\n\n")
+            .map((text: string, i: number) =>
+              p === "/about/vision-mission" && i === 0 ? (
+                <h3 key={i}>{text}</h3>
+              ) : (
+                <p key={i}>{text}</p>
+              ),
+            )
+        ) : (
+          <>
+            {t === "courses" && table === "courses" && <h3>About the class</h3>}
+            <p>{r.body}</p>
+          </>
+        )}
         {t === "courses" && (
           <p>
             {faculty(r)} · Ages {r.age}+<br />
@@ -223,26 +239,6 @@ export default function Site({
       </div>
     </>
   );
-  const schedule = (
-    <>
-      {"Monday Tuesday Wednesday Thursday Friday Saturday Sunday"
-        .split(" ")
-        .map((day) => (
-          <div className="line" key={day}>
-            <b>{day}</b>
-            <div>
-              {d.courses
-                .filter((r) => r.schedule.includes(day))
-                .map((r) => (
-                  <Link key={r.slug} to={href("courses", r)}>
-                    {r.title} · {r.schedule.split("·").pop()}
-                  </Link>
-                ))}
-            </div>
-          </div>
-        ))}
-    </>
-  );
   const gallery = <Gallery photos={d.gallery_images} />;
   const academy = (
     <>
@@ -250,10 +246,15 @@ export default function Site({
         <Link to="/academy/faculty">Meet the faculty →</Link>
         <Link to="/academy/schedule">Weekly schedule →</Link>
       </div>
+      <AdmissionNotes />
       {cards("courses")}
     </>
   );
   function detail(r: Item) {
+    const tutor =
+      table === "courses"
+        ? d.faculty.find((f) => f.slug === r.faculty)
+        : undefined;
     if (table === "gallery_albums")
       return (
         <Gallery photos={d.gallery_images.filter((a) => a.album === r.slug)} />
@@ -279,7 +280,21 @@ export default function Site({
           <div>
             {mark(r)}
             {info(table, r)}
-            <p>{r.description}</p>
+            {table === "pages" ? (
+              <div className="story-copy">
+                {r.description
+                  ?.split("\n\n")
+                  .map((text: string, i: number) =>
+                    p === "/about/vision-mission" && i === 0 ? (
+                      <h3 key={i}>{text}</h3>
+                    ) : (
+                      <p key={i}>{text}</p>
+                    ),
+                  )}
+              </div>
+            ) : (
+              <p>{r.description}</p>
+            )}
             {table === "events" && <ICS row={r} />}
             {["events", "workshops", "festivals"].includes(table) && booking(r)}
             {table === "courses" && (
@@ -297,7 +312,7 @@ export default function Site({
                       )
                     }
                   >
-                    Register now
+                    Ask about registration
                   </a>
                 ) : (
                   <p>Admissions closed</p>
@@ -319,7 +334,29 @@ export default function Site({
             photos={d.gallery_images.filter((a) => a.album === r.album)}
           />
         )}
-        {table === "courses" && <Form kind={1} item={r} />}
+        {table === "courses" && (
+          <>
+            {tutor && (
+              <div className="aaroha-tutor">
+                {tutor.image && <img src={tutor.image} alt={tutor.title} />}
+                <div>
+                  <small>
+                    {r.category} · {r.title} teacher
+                  </small>
+                  <h3>{tutor.title}</h3>
+                  {tutor.qualifications && (
+                    <p>
+                      <strong>Qualifications</strong> {tutor.qualifications}
+                    </p>
+                  )}
+                  {tutor.bio && <p>{tutor.bio}</p>}
+                </div>
+              </div>
+            )}
+            <AdmissionNotes />
+            <Form kind={1} item={r} />
+          </>
+        )}
         {table === "venues" && <Form kind={2} item={r} />}
       </>
     );
@@ -353,28 +390,20 @@ export default function Site({
             </>
           )}
           {p === "/spaces/arterra" && <Cafe />}
-          {p === "/festivals/uttarayana" && (
-            <>
-              <h2>Uttarayana schedule</h2>
-              {d.events
-                .filter((r) => /uttarayana/i.test(r.title))
-                .map((r) => (
-                  <Link key={r.slug} className="line" to={href("events", r)}>
-                    {r.title} · {when(r)}{" "}
-                    {r.end && " – " + when({ ...r, start: r.end })} →
-                  </Link>
-                ))}
-              <p>
-                For individual performance times,{" "}
-                <Link className="more" to="/contact">
-                  contact JCAC →
-                </Link>
-              </p>
-            </>
+          {(p === "/festivals/uttarayana" || p === "/events/uttarayana") && (
+            <Link className="btn" to="/uttarayana">
+              View Uttarayana timetable →
+            </Link>
           )}
         </>
       );
     switch (p) {
+      case "/uttarayana":
+        return (
+          <Schedule
+            rows={d.uttarayana as unknown as typeof import("./uttarayana.json")}
+          />
+        );
       case "/feedback":
         return <Feedback contact={c} />;
       case "/visit/facilities":
@@ -532,16 +561,19 @@ export default function Site({
         );
       case "/visit/location":
         return (
-          <>
-            <p>{c.body}</p>
-            <div className="actions">
-              <a
-                className="btn"
-                href="https://maps.app.goo.gl/TTShJHz87MBRPSdJ9"
-              >
-                Google Maps ↗
-              </a>
-              {phone}
+          <div className="split">
+            <div>
+              <h2>Find JCAC</h2>
+              <p>{c.body}</p>
+              <div className="actions">
+                <a
+                  className="btn"
+                  href="https://maps.app.goo.gl/TTShJHz87MBRPSdJ9"
+                >
+                  Google Maps ↗
+                </a>
+                {phone}
+              </div>
             </div>
             <iframe
               title="JCAC location"
@@ -552,7 +584,7 @@ export default function Site({
                 "https://maps.google.com/maps?q=Jagannatha+Centre+Mysuru&output=embed"
               }
             />
-          </>
+          </div>
         );
       case "/events":
       case "/events/calendar":
@@ -566,7 +598,7 @@ export default function Site({
           </>
         );
       case "/academy/schedule":
-        return schedule;
+        return <AcademySchedule data={d} />;
       case "/about/team":
       case "/academy/faculty":
         return (
@@ -760,25 +792,6 @@ export default function Site({
           <>
             {d.hero_slides.length > 0 && <Hero slides={d.hero_slides} />}
             <Quick data={d} />
-            <div className="pillars">
-              {[Palette, Music, Landmark, Users].map((Icon, i) => (
-                <div key={i}>
-                  <Link
-                    to={["/gallery", "/academy", "/festivals", "/volunteer"][i]}
-                  >
-                    <Icon />
-                    {
-                      [
-                        "Art & Creativity",
-                        "Music & Dance",
-                        "Cultural Heritage",
-                        "Community & Learning",
-                      ][i]
-                    }
-                  </Link>
-                </div>
-              ))}
-            </div>
             <Section title="Discover JCAC">
               <div className="discover">
                 {[
@@ -822,7 +835,32 @@ export default function Site({
                 ))}
               </div>
             </Section>
-            <Film />
+            <section className="culture-feature">
+              <div>
+                <small>Explore by interest</small>
+                <h2>
+                  Find your <em>place</em>
+                </h2>
+                <div
+                  role="group"
+                  className="discover-links"
+                  aria-label="Explore by interest"
+                >
+                  {[
+                    ["Art & Creativity", "/gallery"],
+                    ["Music & Dance", "/academy"],
+                    ["Cultural Heritage", "/festivals"],
+                    ["Community & Learning", "/volunteer"],
+                  ].map(([name, to]) => (
+                    <Link key={to} to={to}>
+                      {name}
+                      <span aria-hidden="true">↗</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <Film />
+            </section>
             {[about, founder].map(
               (r, i) =>
                 r && (
@@ -844,7 +882,7 @@ export default function Site({
                     <div>
                       <small>{i ? "Founder’s message" : "Our story"}</small>
                       <h2>{r.title}</h2>
-                      <p>{r.body.split("In his dedication")[0]}</p>
+                      <p>{r.body.split("\n\n")[0]}</p>
                       <Link className="more" to={"/" + r.slug}>
                         {i ? "Read the dedication" : "Discover our story"} →
                       </Link>
@@ -906,6 +944,8 @@ export default function Site({
               <Form kind={5} />
             </section>
           </>
+        ) : p === "/uttarayana" || p === "/academy/schedule" ? (
+          page()
         ) : (
           <>
             <section className="banner">

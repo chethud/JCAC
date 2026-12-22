@@ -28,7 +28,11 @@ export default function Form({ kind, item }: { kind: number; item?: Item }) {
           "name",
           "email",
           "phone",
-          ...fields[kind],
+          ...fields[kind].filter(
+            (field) =>
+              field !== "batch" ||
+              ["kathak", "bharatanatyam"].includes(item?.slug ?? ""),
+          ),
           ...(minor ? ["guardian"] : []),
         ];
   return (

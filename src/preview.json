@@ -25,7 +25,7 @@
       "slug": "dance",
       "title": "Celebrating Art.\nPreserving Culture.",
       "image": "/images/15.webp",
-      "body": "A home for arts, culture and community in Mysuru."
+      "body": "A Living Centre for Art, Culture and Community."
     },
     {
       "slug": "music",
@@ -35,7 +35,7 @@
     },
     {
       "slug": "centre",
-      "title": "A home for\nthe arts.",
+      "title": "A Living Centre for Art,\nCulture and Community.",
       "image": "/images/34.webp",
       "body": "Step inside Jagannatha Centre for Art & Culture."
     }
@@ -43,24 +43,24 @@
   "pages": [
     {
       "slug": "about",
-      "title": "A home for arts, culture and community.",
+      "title": "Our Story",
       "image": "/images/34.webp",
-      "body": "At Jagannatha Center for Art & Culture (JCAC) in Mysuru, a Wednesday concert, a painting workshop and a conversation in the gallery all offer ways to experience India’s living traditions. Artists, students and families come together here to learn from one another and explore the arts of India and the wider world.",
-      "description": "Our work rests on four pillars. We present cultural programmes throughout the year, teach through classes and workshops, nurture traditions through practice and dialogue, and bring artists and audiences together."
+      "body": "Some institutions are built to serve the present; a few are envisioned to enrich generations. The Jagannatha Center for Art & Culture (JCAC) is one such vision — a lasting contribution to the cultural fabric of Mysuru, conceived by Dr. M. Jagannath Shenoi with a deep affection for the city.",
+      "description": "Rooted in the belief that art and culture are essential to a society's identity, imagination and collective well-being, JCAC aspires to be much more than a cultural venue. It is envisioned as a vibrant cultural ecosystem where artistic traditions are preserved, contemporary expressions are encouraged, talent is nurtured and creativity finds a meaningful place in society.\n\nThrough its state-of-the-art auditorium, multipurpose spaces, galleries, open-air amphitheatres and a dedicated Cafe, JCAC creates opportunities for performances, exhibitions, learning, experimentation and community engagement. At its heart is the belief that a cultural institution must not merely present art, but actively nurture its growth and make it accessible, relevant and meaningful to the community.\n\n\"Our vision is to create a Centre that celebrates art and culture in their purest forms, nurtures artistic excellence, encourages creative exploration and brings communities together. We hope JCAC will evolve into a landmark institution, one that Mysuru can proudly call its own and future generations will continue to cherish.\"\n\nJCAC — Where Art Flourishes, Culture Lives and Communities Connect."
     },
     {
       "slug": "about/founder",
-      "title": "Dr. M Jagannath Shenoi",
+      "title": "Dr. M. Jagannath Shenoi",
       "image": "/images/4.webp",
-      "body": "Managing Partner, Mangalore Ganesh Beedi Works · Chairman, Silent Shores Resorts & Spa\n\n“It is with immense joy and pride that I dedicate the JCAC Jagannatha Centre for Art and Culture to our Mysuru.”\n\nIn his dedication, Dr. Shenoi invites students, artists and audiences to share their work. He describes a centre where teachers help people discover their abilities and performances bring the region’s heritage to a wider community.",
+      "body": "It is with immense joy and pride that I dedicate the JCAC Jagannatha Centre for Art and Culture to our Mysuru. This vibrant hub is designed to foster creativity, innovation, and cultural enrichment, providing a platform for artists, performers, and art enthusiasts to come together and share their passion.\n\nWe envision this centre as a catalyst for artistic growth, community engagement, and social cohesion.\n\nI extend a warm invitation to artists, students, and art lovers alike to join us on this exciting journey. Together, let us celebrate the transformative power of art and culture, and create a brighter future for generations to come. Thank you for being part of this momentous occasion. I look forward to witnessing the incredible impact our Center will have on our society.",
       "awards": ""
     },
     {
       "slug": "about/vision-mission",
       "title": "Vision & Mission",
       "image": "/images/33.webp",
-      "body": "Our vision is for JCAC to become a nationally respected cultural institution where India’s artistic heritage remains part of everyday life. We want future generations to experience these traditions and shape how they evolve.",
-      "description": "Our mission is to bring artists, performers, students and audiences together in Mysuru. Through public programmes, arts education and partnerships, we support artists and make lifelong learning accessible to more people."
+      "body": "A cultural legacy in the making\n\nTo establish JCAC as a nationally respected cultural institution that brings India’s rich and diverse artistic heritage into contemporary life—creating meaningful opportunities for people to encounter, experience and participate in culture, while ensuring our living traditions remain relevant and continue to evolve for generations to come.",
+      "description": "Celebrating living traditions\n\nJCAC creates a vibrant and inclusive space where artists, performers, students and audiences can come together to experience, explore and engage with the diverse artistic and cultural traditions of India and the world. Through thoughtfully curated programmes, art education, public engagement and collaborative partnerships, JCAC supports artists, encourages lifelong learning and creates opportunities for people to participate in and contribute to a thriving cultural ecosystem."
     },
     {
       "slug": "privacy-policy",
@@ -80,43 +80,65 @@
       "slug": "kathak",
       "title": "Vid. Mysore B Nagaraj",
       "image": "",
-      "body": "Kathak"
+      "body": "Kathak",
+      "qualifications": "",
+      "bio": ""
     },
     {
       "slug": "bharatanatyam",
       "title": "Dr. Kripa Phadke",
       "image": "",
-      "body": "Bharatanatyam"
+      "body": "Bharatanatyam",
+      "qualifications": "",
+      "bio": ""
     },
     {
       "slug": "hindustani-vocal",
-      "title": "Vid. Nithin Rajaram Shastry",
+      "title": "Vid. Nithin Rajaram Shasthry",
       "image": "",
-      "body": "Hindustani Vocal"
+      "body": "Hindustani Vocal",
+      "qualifications": "",
+      "bio": ""
     },
     {
       "slug": "carnatic-vocal",
-      "title": "Vid. N R Prashanth",
+      "title": "Vid. N R Prashant",
       "image": "",
-      "body": "Carnatic Vocal"
+      "body": "Carnatic Vocal",
+      "qualifications": "",
+      "bio": ""
     },
     {
       "slug": "sugama-sangeet",
       "title": "Vid. Sunitha Chandrakumar",
       "image": "",
-      "body": "Sugama Sangeet"
+      "body": "Sugama Sangeet",
+      "qualifications": "",
+      "bio": ""
     },
     {
       "slug": "flute",
       "title": "Vid. Samrudh K S",
       "image": "",
-      "body": "Flute"
+      "body": "Flute",
+      "qualifications": "",
+      "bio": ""
     },
     {
       "slug": "tabla",
       "title": "Pt. Ramesh Dhannur",
       "image": "",
-      "body": "Tabla"
+      "body": "Tabla",
+      "qualifications": "",
+      "bio": ""
+    },
+    {
+      "slug": "keyboard",
+      "title": "Sylvester James (tentative)",
+      "image": "",
+      "body": "Keyboard",
+      "qualifications": "",
+      "bio": ""
     }
   ],
   "courses": [
@@ -124,38 +146,38 @@
       "slug": "kathak",
       "title": "Kathak",
       "image": "/images/7.webp",
-      "body": "Aaroha Academy · Dance",
+      "body": "Practise rhythmic footwork and turns, then use gestures and facial expressions to tell a story.",
       "category": "Dance",
       "faculty": "kathak",
       "age": 8,
       "fee": 2500,
-      "conditions": "Conditions apply",
-      "schedule": "Saturday, Sunday · 6:30–8:30 am or 4–6 pm",
+      "conditions": "Twice a week",
+      "schedule": "Saturday, Sunday · Batch 1 6:30–8:30 am / Batch 2 4–6 pm",
       "admission": true
     },
     {
       "slug": "bharatanatyam",
       "title": "Bharatanatyam",
       "image": "/images/8.webp",
-      "body": "Aaroha Academy · Dance",
+      "body": "Learn basic steps called adavus and combine them with hand gestures, posture and expression.",
       "category": "Dance",
       "faculty": "bharatanatyam",
       "age": 6,
       "fee": 2500,
-      "conditions": "Conditions apply",
-      "schedule": "Wednesday, Thursday · 3:30–4:30 pm (homemakers) or 5–6 pm",
+      "conditions": "Twice a week",
+      "schedule": "Wednesday, Thursday · Ladies 2:30–3:30 pm / Batch 1 3:30–4:30 pm / Batch 2 5–6 pm",
       "admission": true
     },
     {
       "slug": "hindustani-vocal",
       "title": "Hindustani Vocal",
       "image": "/images/9.webp",
-      "body": "Aaroha Academy · Music",
+      "body": "Develop pitch and breath control through swara exercises and explore the melodic patterns of a raga.",
       "category": "Music",
       "faculty": "hindustani-vocal",
       "age": 8,
       "fee": 2500,
-      "conditions": "Conditions apply",
+      "conditions": "Twice a week",
       "schedule": "Monday, Thursday · 5–6 pm",
       "admission": true
     },
@@ -163,12 +185,12 @@
       "slug": "carnatic-vocal",
       "title": "Carnatic Vocal",
       "image": "/images/10.webp",
-      "body": "Aaroha Academy · Music",
+      "body": "Practise swaras in different rhythms and learn how raga and tala shape a composition.",
       "category": "Music",
       "faculty": "carnatic-vocal",
       "age": 8,
       "fee": 2500,
-      "conditions": "Conditions apply",
+      "conditions": "Twice a week",
       "schedule": "Monday, Thursday · 5–6 pm",
       "admission": true
     },
@@ -176,12 +198,12 @@
       "slug": "sugama-sangeet",
       "title": "Sugama Sangeet",
       "image": "/images/11.webp",
-      "body": "Aaroha Academy · Music",
+      "body": "Explore the connection between poetry and melody through pronunciation, phrasing and expression.",
       "category": "Music",
       "faculty": "sugama-sangeet",
       "age": 8,
       "fee": 1750,
-      "conditions": "Conditions apply",
+      "conditions": "Once a week",
       "schedule": "Tuesday · 5:30–6:30 pm",
       "admission": true
     },
@@ -189,12 +211,12 @@
       "slug": "flute",
       "title": "Flute",
       "image": "/images/12.webp",
-      "body": "Aaroha Academy · Music",
+      "body": "Work on breath, tone and finger placement as you move from individual notes to melodies.",
       "category": "Music",
       "faculty": "flute",
       "age": 6,
       "fee": 2500,
-      "conditions": "Conditions apply",
+      "conditions": "Twice a week",
       "schedule": "Tuesday, Friday · 5–6 pm",
       "admission": true
     },
@@ -202,12 +224,12 @@
       "slug": "tabla",
       "title": "Tabla",
       "image": "/images/13.webp",
-      "body": "Aaroha Academy · Music",
+      "body": "Learn the strokes and spoken syllables of tabla and combine them into rhythmic cycles.",
       "category": "Music",
       "faculty": "tabla",
       "age": 8,
       "fee": 2500,
-      "conditions": "Conditions apply",
+      "conditions": "Twice a week",
       "schedule": "Monday, Thursday · 5–6 pm",
       "admission": true
     },
@@ -215,13 +237,13 @@
       "slug": "keyboard",
       "title": "Keyboard",
       "image": "/images/14.webp",
-      "body": "Aaroha Academy · Music",
+      "body": "Find notes on the keyboard, practise scales and coordinate both hands to play melodies and chords.",
       "category": "Music",
       "faculty": "keyboard",
       "age": 5,
       "fee": 2500,
-      "conditions": "Conditions apply",
-      "schedule": "Sunday · 4–6 pm",
+      "conditions": "Twice a week",
+      "schedule": "Tuesday, Thursday · 5:30–6:30 pm",
       "admission": true
     }
   ],

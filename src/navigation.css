@@ -236,29 +236,147 @@ body img.programme-mark {
     background-image: none;
   }
 }
+
 .visit-keys {
+  margin: 0 6%;
+  padding: clamp(26px, 3vw, 50px) 0;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 0 3.5vw;
+}
+.visit-keys h2 {
   display: flex;
-  justify-content: center;
-  gap: clamp(6px, 3vw, 52px);
-  padding: 16px 3%;
-  background: #491827;
-  color: #ffefdb;
+  align-items: center;
+  gap: 22px;
+  grid-column: 1/-1;
+  margin: 0 0 20px;
+  font:
+    600 clamp(31px, 3vw, 50px)/1.1 "Cormorant Garamond",
+    serif;
+  letter-spacing: -0.04em;
+  color: #351a23;
+}
+.visit-keys h2:after {
+  content: "";
+  height: 1px;
+  background: #e4d2c8;
+  flex: 1;
+}
+.visit-keys em {
+  color: var(--wine);
 }
 .visit-keys button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 44px;
-  font-size: 15px;
-  color: inherit;
+  gap: 14px;
+  text-align: left;
+  padding: 16px 0;
+  font-size: clamp(14px, 1.13vw, 20px);
+  color: #411b2b;
+  min-width: 0;
 }
-.visit-keys svg {
-  color: #edbd79;
-  width: 21px;
+.visit-keys button:nth-of-type(2),
+.visit-keys button:nth-of-type(3) {
+  border-bottom: 1px solid #e4d2c8;
 }
-.visit-keys button:hover {
-  color: #edbd79;
+.visit-keys button svg:first-child {
+  color: var(--wine);
+  flex: none;
+}
+.visit-keys button svg:last-child {
+  margin-left: auto;
+  opacity: 0.65;
+  transition: transform 0.22s;
+  flex: none;
+}
+.visit-keys button:is(:hover, :focus-visible) svg:last-child {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+.visit-keys button:first-of-type {
+  grid-row: 2/4;
+  padding: 20px;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(110deg, #54112e 10%, #7d2645);
+}
+.visit-keys time {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 53px;
+  height: 64px;
+  border: 1px solid #e3be8c80;
+  border-radius: 10px;
+  color: #ffdfa7;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  padding: 6px 0;
+}
+.visit-keys time b {
+  font: 600 30px/1 "Cormorant Garamond";
+}
+.visit-keys button:first-of-type span {
+  font: 600 clamp(22px, 1.8vw, 34px)/1.1 "Cormorant Garamond";
+}
+.visit-keys small {
+  display: block;
+  color: #ffe4c3;
+  font:
+    400 12px/1.45 Inter,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 6px 0 0;
+}
+#discover {
+  padding-top: clamp(32px, 4vw, 70px);
+}
+@media (max-width: 1050px) {
+  .visit-keys {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    column-gap: 2.6vw;
+  }
+  .visit-keys button {
+    gap: 10px;
+  }
+  .visit-keys button:first-of-type {
+    padding: 15px;
+  }
+}
+@media (max-width: 780px) {
+  .visit-keys {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 5vw;
+    margin: 0 5%;
+  }
+  .visit-keys button:first-of-type {
+    grid-column: 1/-1;
+    grid-row: auto;
+    margin-bottom: 8px;
+    gap: 18px;
+  }
+  .visit-keys time {
+    height: 54px;
+    width: 48px;
+    padding: 3px;
+  }
+  .visit-keys h2 {
+    margin-bottom: 15px;
+  }
+  .visit-keys button {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .visit-keys button svg:first-child {
+    width: 19px;
+  }
+}
+@media (max-width: 385px) {
+  .visit-keys button:not(:first-of-type) svg:last-child {
+    display: none;
+  }
 }
 .visit-dialog {
   margin: auto;
@@ -307,41 +425,160 @@ body img.programme-mark {
   flex: 1 1 130px;
   text-decoration: underline;
 }
-.jcac-film {
-  background:
-    linear-gradient(90deg, #240812dd, #24081255),
-    url("/images/34.webp") center 48% / cover;
-  color: white;
-  padding: 7vw 6vw;
+.hero article h1.centre-tag {
+  font-size: clamp(31px, 4vw, 78px);
+  max-width: 19em;
+}
+.partner-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+.partner-types li {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  color: var(--wine);
+  font: 600 25px "Cormorant Garamond";
+}
+.story-copy h3 {
+  margin-top: 32px;
+}
+@media (max-width: 760px) {
+  .hero article h1.centre-tag {
+    font-size: clamp(26px, 7vw, 42px);
+  }
+}
+
+.home .culture-feature {
+  display: grid;
+  grid-template-columns: 38fr 55fr;
+  gap: 7vw;
+  align-items: center;
+  background: #fffaf5;
+}
+.culture-feature h2 {
+  margin: 12px 0 24px;
+}
+.culture-feature em {
+  color: var(--wine);
+}
+.discover-links a {
   display: flex;
-  gap: 24px;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0.68em 0;
+  border-top: 1px solid var(--line);
+  font:
+    600 clamp(22px, 2.1vw, 44px)/1.1 "Cormorant Garamond",
+    serif;
+  letter-spacing: -0.025em;
+}
+.discover-links a:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.discover-links span {
+  color: var(--wine);
+  font:
+    400 0.78em Inter,
+    sans-serif;
+}
+.discover-links a:is(:hover, :focus-visible) {
+  color: var(--wine);
+}
+.jcac-film {
+  position: relative;
+  background:
+    linear-gradient(0deg, #170608e6, transparent 50%),
+    url("/images/34.webp") center/cover;
+  border-radius: clamp(14px, 1.6vw, 32px);
+  color: white;
+  overflow: hidden;
+  align-self: stretch;
 }
 .jcac-film a:first-child {
   display: flex;
   align-items: center;
-  gap: 22px;
-  font: 600 clamp(26px, 3vw, 54px)/1.1 "Cormorant Garamond";
+  justify-content: center;
+  min-height: 280px;
+  height: 100%;
 }
 .jcac-film svg {
-  flex: none;
-  color: #ffda99;
+  width: clamp(58px, 5vw, 110px);
+  height: auto;
+  stroke-width: 1.25;
+  background: #240b1480;
+  border-radius: 50%;
 }
-@media (max-width: 720px) {
-  .visit-keys button {
-    flex: 1;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 12px;
-    line-height: 1.2;
-    padding: 0;
+@media (prefers-reduced-motion: no-preference) {
+  .jcac-film svg,
+  .discover-links span {
+    transition: transform 0.25s;
   }
-  .visit-keys {
-    align-items: start;
+  .jcac-film a:hover svg {
+    transform: scale(1.12);
   }
-  .jcac-film {
-    padding: 46px 6vw;
+  .discover-links a:hover span {
+    transform: translate(3px, -3px);
   }
+}
+.jcac-film span,
+.jcac-film a:last-child {
+  position: absolute;
+  bottom: clamp(16px, 2vw, 52px);
+  font:
+    500 clamp(12px, 1vw, 22px) Inter,
+    sans-serif;
+}
+.jcac-film span {
+  left: 5%;
+  font:
+    600 clamp(22px, 2.1vw, 44px)/1 "Cormorant Garamond",
+    serif;
+}
+.jcac-film a:last-child {
+  right: 5%;
+  padding-bottom: 3px;
+}
+@media (max-width: 760px) {
+  .home .culture-feature {
+    grid-template-columns: 1fr;
+  }
+  .jcac-film a:first-child {
+    min-height: clamp(210px, 60vw, 360px);
+  }
+}
+
+.aaroha-tutor,
+.aaroha-notes {
+  margin: 24px 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+}
+.aaroha-tutor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.aaroha-tutor div {
+  flex: 1 1 240px;
+}
+.aaroha-tutor img {
+  width: 150px;
+  border-radius: 15px;
+}
+.aaroha-tutor h3 {
+  margin-top: 8px;
+}
+.aaroha-notes summary {
+  cursor: pointer;
+  color: var(--wine);
+  font-weight: 600;
+}
+.aaroha-notes p {
+  max-width: 75ch;
+  margin: 12px 0;
 }

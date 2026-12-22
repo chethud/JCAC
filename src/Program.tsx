@@ -32,17 +32,26 @@ export function Program({ rows }: { rows: Item[] }) {
       </div>
       <div className="subjects">
         {rows.map((r, i) => (
-          <button
-            key={r.slug}
-            aria-pressed={current === r}
-            onMouseEnter={() => select(r.slug)}
-            onFocus={() => select(r.slug)}
-            onClick={() => select(r.slug)}
-          >
-            <span>{String(i + 1).padStart(2, "0")}</span>
-            {r.title}
-            <ArrowUpRight />
-          </button>
+          <div className="subject-row" key={r.slug}>
+            <button
+              aria-pressed={current === r}
+              onMouseEnter={() => select(r.slug)}
+              onFocus={() => select(r.slug)}
+              onClick={() => select(r.slug)}
+            >
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              {r.title}
+            </button>
+            <Link
+              className="subject-link"
+              aria-label={"Explore " + r.title}
+              to={href("courses", r)}
+              onFocus={() => select(r.slug)}
+              onMouseEnter={() => select(r.slug)}
+            >
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
         ))}
         <div className="actions">
           <Link to="/academy">All classes →</Link>
