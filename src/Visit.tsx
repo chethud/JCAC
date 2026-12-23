@@ -180,18 +180,75 @@ export function ProgrammeLinks() {
     </div>
   );
 }
+const [filmUrl] = Object.values(
+  import.meta.glob<string>("./media/jcac-film.{mp4,webm}", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+);
 export function Film() {
+  const player = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const reel = "https://www.instagram.com/reel/DhCl43aSIGZ/";
+  const [failed, setFailed] = useState(false);
+  if (filmUrl && !failed)
+    return (
+      <div className="jcac-film inline-film">
+        <video
+          src={filmUrl}
+          aria-label="JCAC film"
+          poster="/images/21.webp"
+          autoPlay
+          muted
+          playsInline
+          loop
+          controls
+          onError={() => setFailed(true)}
+        />
+        <Link to="/gallery/videos">More videos →</Link>
+      </div>
+    );
   return (
-    <div className="jcac-film">
-      <a
-        aria-label="Watch the film on Instagram"
-        href="https://www.instagram.com/reel/DhCl43aSIGZ/"
+    <>
+      <div className="jcac-film">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            player.current?.showModal();
+            setOpen(true);
+          }}
+        >
+          <PlayCircle size={48} />
+          <span>Watch the film</span>
+        </button>
+        <Link to="/gallery/videos">More videos →</Link>
+      </div>
+      <dialog
+        className="film-player"
+        ref={player}
+        aria-label="JCAC film"
+        onClose={() => setOpen(false)}
       >
-        <PlayCircle size={48} />
-        <span>Watch the film</span>
-      </a>
-      <Link to="/gallery/videos">More videos →</Link>
-    </div>
+        <div>
+          <a href={reel} target="_blank" rel="noreferrer">
+            Open on Instagram ↗
+          </a>
+          <button type="button" onClick={() => player.current?.close()}>
+            Close ×
+          </button>
+        </div>
+        {open && (
+          <iframe
+            title="JCAC film on Instagram"
+            src={reel + "embed/"}
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+          />
+        )}
+      </dialog>
+    </>
   );
 }
 export function Feedback({ contact }: { contact: Item }) {

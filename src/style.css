@@ -76,8 +76,6 @@ header > button {
 }
 .logo {
   width: 205px;
-  filter: brightness(0) saturate(100%) invert(14%) sepia(42%) saturate(3072%)
-    hue-rotate(307deg);
 }
 nav {
   margin: auto;

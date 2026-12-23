@@ -446,6 +446,8 @@ export function Gallery({
         </div>
       )}
       <dialog
+        className="photo-view"
+        aria-label="Photo gallery"
         ref={modal}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") move(-1);
@@ -471,7 +473,7 @@ export function Gallery({
               <button aria-label="Previous photo" onClick={() => move(-1)}>
                 ←
               </button>
-              {r.title}
+              <span aria-live="polite">{r.title}</span>
               <button aria-label="Next photo" onClick={() => move(1)}>
                 →
               </button>

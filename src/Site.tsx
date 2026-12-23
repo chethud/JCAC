@@ -37,6 +37,68 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     </LazyMotion>
   );
 }
+function HomeEvents({ rows }: { rows: Item[] }) {
+  const next = rows
+    .filter((r) => r.start && !past(r))
+    .sort((a, b) => instant(a.start) - instant(b.start))
+    .slice(0, 3);
+  return (
+    <section
+      className="event-guide"
+      id="jcac-events"
+      aria-labelledby="event-heading"
+    >
+      <div className="event-heading">
+        <h2 id="event-heading">
+          Events at <em>JCAC</em>
+        </h2>
+        <Link to="/events/calendar" className="more">
+          Event calendar →
+        </Link>
+      </div>
+      {next.length ? (
+        <div className="event-dates">
+          {next.map((r) => (
+            <Link key={r.slug} to={href("events", r)}>
+              <time dateTime={r.start}>{when(r)}</time>
+              <h3>{r.title}</h3>
+              <span aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <p>
+          New dates will appear here. Explore our festivals, workshops and
+          performances below.
+        </p>
+      )}
+      <div className="event-programmes">
+        {[
+          ["Uttarayana", "Festival schedule", "/uttarayana", 22],
+          ["Kala Saptami", "Music and dance", "/festivals/kala-saptami", 23],
+          ["JCAC Collective", "Performances", "/programmes/collective", 30],
+          ["Workshops", "Hands-on learning", "/workshops", 32],
+        ].map(([name, caption, url, img]) => (
+          <Link key={url} to={String(url)}>
+            <div>
+              <img loading="lazy" src={"/images/" + img + "-sm.webp"} alt="" />
+            </div>
+            <h3>{name}</h3>
+            <span>{caption} ↗</span>
+          </Link>
+        ))}
+      </div>
+      <div className="event-browse">
+        <Link to="/events" className="btn">
+          Upcoming events →
+        </Link>
+        <Link to="/events/guest">Guest events</Link>
+        <Link to="/events/past">Past events</Link>
+        <Link to="/gallery/videos">Videos</Link>
+      </div>
+    </section>
+  );
+}
 function Reviews({ rows }: { rows: Item[] }) {
   const [i, set] = useState(0),
     r = rows[i];
@@ -140,7 +202,11 @@ export default function Site({
         {t === "courses" && (
           <p>
             {faculty(r)} · Ages {r.age}+<br />
-            {r.schedule}
+            <span className="course-times">
+              {(r.schedule || "").split(/ (?:·|\/) /).map((slot: string) => (
+                <span key={slot}>{slot}</span>
+              ))}
+            </span>
             <br />₹{r.fee} per month · {r.conditions}
           </p>
         )}
@@ -612,11 +678,15 @@ export default function Site({
               </>
             )}
             {d.faculty.map((f) => (
-              <div className="line" key={f.slug}>
+              <div className="line teacher-row" key={f.slug}>
                 {f.image && <img width="130" src={f.image} alt={f.title} />}
                 <div>
                   <h3>{f.title}</h3>
-                  {f.body} {f.qualifications} {f.bio}
+                  {!d.courses.some(
+                    (course) =>
+                      course.faculty === f.slug && course.title === f.body,
+                  ) && f.body}{" "}
+                  {f.qualifications} {f.bio}
                 </div>
                 {d.courses
                   .filter((r) => r.faculty === f.slug)
@@ -898,10 +968,7 @@ export default function Site({
                   </section>
                 ),
             )}
-            <Section title="JCAC Events">
-              <ProgrammeLinks />
-            </Section>
-            <Section title="Upcoming Events">{events()}</Section>
+            <HomeEvents rows={d.events} />
             <Program rows={d.courses} />
             <Section title="Our Spaces">{cards("venues")}</Section>
             <WorkshopRail rows={d.workshops} />
@@ -949,13 +1016,15 @@ export default function Site({
         ) : (
           <>
             <section className="banner">
-              <Link to="/">Home</Link> /{" "}
-              {parent !== p && routes[parent] && (
-                <>
-                  <Link to={parent}>{routes[parent]}</Link> /{" "}
-                </>
-              )}
-              {title}
+              <div className="crumbs">
+                <Link to="/">Home</Link>
+                {parent !== p && routes[parent] && (
+                  <>
+                    <Link to={parent}>{routes[parent]}</Link>
+                  </>
+                )}
+                <span>{title}</span>
+              </div>
               <h1>{title}</h1>
             </section>
             <section>{page()}</section>

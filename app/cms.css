@@ -72,8 +72,6 @@ small {
 }
 .brand {
   width: 166px;
-  filter: brightness(0) saturate(100%) invert(15%) sepia(52%) saturate(2222%)
-    hue-rotate(305deg);
 }
 .primary {
   background: var(--wine);
@@ -418,5 +416,47 @@ a {
   }
   .items {
     max-height: 124px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .login input,
+  .fields input,
+  .fields select,
+  .fields textarea,
+  .records input {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .studio button,
+  .login button,
+  .nav a,
+  .login a {
+    min-height: 44px;
+  }
+  .nav {
+    height: 100dvh;
+    max-width: 90vw;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .studio main,
+  .content,
+  .records,
+  .fields > *,
+  .editor {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .editor footer,
+  .login form {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .title,
+  .editor header,
+  .studio main > header {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 }

@@ -492,13 +492,13 @@ body img.programme-mark {
   position: relative;
   background:
     linear-gradient(0deg, #170608e6, transparent 50%),
-    url("/images/34.webp") center/cover;
+    url("/images/21.webp") center/cover;
   border-radius: clamp(14px, 1.6vw, 32px);
   color: white;
   overflow: hidden;
   align-self: stretch;
 }
-.jcac-film a:first-child {
+.jcac-film > button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -517,7 +517,7 @@ body img.programme-mark {
   .discover-links span {
     transition: transform 0.25s;
   }
-  .jcac-film a:hover svg {
+  .jcac-film button:hover svg {
     transform: scale(1.12);
   }
   .discover-links a:hover span {
@@ -546,7 +546,7 @@ body img.programme-mark {
   .home .culture-feature {
     grid-template-columns: 1fr;
   }
-  .jcac-film a:first-child {
+  .jcac-film > button {
     min-height: clamp(210px, 60vw, 360px);
   }
 }
@@ -581,4 +581,59 @@ body img.programme-mark {
 .aaroha-notes p {
   max-width: 75ch;
   margin: 12px 0;
+}
+
+.jcac-film > button {
+  width: 100%;
+  color: inherit;
+}
+dialog.film-player {
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  width: min(92vw, 440px);
+  max-height: 94dvh;
+  background: #fffaf5;
+  color: var(--wine);
+}
+.film-player::backdrop {
+  background: #170811cc;
+}
+.film-player > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  height: 52px;
+  font-size: 14px;
+}
+.film-player button {
+  padding: 10px;
+}
+.film-player iframe {
+  display: block;
+  width: 100%;
+  height: min(80dvh, 780px);
+  border: none;
+}
+
+.jcac-film.inline-film {
+  min-height: clamp(220px, 32vw, 650px);
+  background: #16090e;
+}
+.inline-film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.inline-film a:last-child {
+  top: 12px;
+  bottom: auto;
+  right: 12px;
+  background: #230c17cd;
+  border-radius: 20px;
+  padding: 8px 14px;
 }

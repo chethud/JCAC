@@ -11,9 +11,9 @@ export function Calendar({ rows }: { rows: Item[] }) {
   }
   return (
     <>
-      <div className="actions">
+      <div className="actions month-controls">
         <button onClick={() => shift(-1)}>← Previous</button>
-        <h3>
+        <h3 aria-live="polite">
           {first.toLocaleString("en", {
             month: "long",
             year: "numeric",
@@ -50,6 +50,9 @@ export function Calendar({ rows }: { rows: Item[] }) {
           );
         })}
       </div>
+      <p className="empty-month" role="status">
+        No events listed for this month.
+      </p>
       <h3>Coming up</h3>
     </>
   );
