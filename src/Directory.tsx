@@ -17,65 +17,16 @@ const spaces: Record<string, string> = {
   Vedica: "Auditorium",
   Avasa: "Artist lounge",
 };
-const copy: Record<string, string> = {
-  "/about/curators":
-    "For curatorial enquiries, exhibition proposals or questions about a particular programme, contact JCAC with the artist’s name and the title of the work or event.",
-  "/programmes/collective":
-    "Interested in JCAC Collective? Tell the team about your artistic practice and ask about upcoming gatherings and opportunities to participate.",
-  "/visit/facilities":
-    "Stage a performance in the auditorium, organise a talk or workshop in a multipurpose hall, exhibit art in Chittara or Ambaka, or host an outdoor programme in an amphitheatre. Avasa offers artists a place to meet between sessions. Visitors can take a break at Arterra Café.",
-  "/academy":
-    "Aaroha welcomes learners of all ages. Regular classes in music and dance, talks and hands-on workshops give students time to practise, ask questions and learn directly from artists.",
-  "/spaces":
-    "JCAC has 12 venues across Mysuru’s Vijayanagar campus. Explore five multipurpose halls, two galleries, three open-air amphitheatres, the auditorium and Avasa, our artist lounge.",
-  "/about/partners":
-    "Strong cultural institutions are built through collaboration. JCAC works with educational institutions, cultural organisations, foundations, corporate partners and individual patrons who share a commitment to strengthening India's cultural landscape. These partnerships enable programmes to reach wider audiences, support artists, encourage learning and ensure that cultural experiences remain accessible to diverse communities.",
-  "/programmes":
-    "Join Kala Saptami on Wednesdays or visit Uttarayana in January. Throughout the year, JCAC hosts exhibitions, performances, film screenings and talks for families, students, artists and arts enthusiasts.",
-  "/programmes/exhibitions":
-    "Explore installations and displays from the gallery. For viewing dates or a proposal to exhibit, contact the centre with the artist’s name and medium.",
-  "/programmes/residencies":
-    "Interested in developing a project in Mysuru? Introduce your practice, share a portfolio link and suggest dates. Ask the team about residency availability, workspace and accommodation before making travel plans.",
-  "/academy/theatre":
-    "Explore children’s theatre through the workshop archive. Ask about age groups, language and dates for the next session.",
-  "/academy/visual-arts":
-    "Explore painting and studio workshops. Contact the team to check age groups, materials and whether you need to bring your own supplies.",
-  "/academy/short-courses":
-    "Browse previous workshops and ask about the next short course in your preferred discipline. Include your experience level and available dates.",
-  "/whats-on":
-    "Find performances and activities by date, or revisit a past programme.",
-  "/venue-hire":
-    "Planning a performance, exhibition or class? Choose the kind of space you need or send your brief to JCAC for a recommendation.",
-  "/venue-hire/auditorium":
-    "For a staged performance or talk, include your audience size, rehearsal hours, sound and lighting needs. Check the seating plan and technical arrangements with the team.",
-  "/venue-hire/halls":
-    "For a talk, gathering or group session, describe your preferred seating arrangement, presentation equipment and time for setup.",
-  "/venue-hire/exhibitions":
-    "Share the number and dimensions of works, display method and installation dates. Check hanging arrangements, lighting and visitor access before booking.",
-  "/venue-hire/studios":
-    "For a practical session, specify group size, floor or table requirements, materials and cleanup time. Ask about storage for multi-day workshops.",
-  "/support":
-    "Your support helps artists present their work, keeps cultural traditions alive and opens up programmes to more communities in and around Mysuru.",
-  "/support/supporter":
-    "Tell us which part of JCAC you would like to support, from arts education to public performances. Contact the team to confirm contribution options and acknowledgement details.",
-  "/support/sponsorships":
-    "Partner with JCAC to support vibrant cultural programmes, education, and community engagement. Each partnership model is tailored to align with your values and vision.",
-  "/support/collaborate":
-    "Propose a performance, exhibition or learning experience. Include a short concept, intended audience, portfolio link and preferred dates.",
-  "/visit":
-    "Plan your route to Vijayanagar and confirm the timing of your programme before travelling.",
-  "/visit/hours":
-    "Contact JCAC from 10 AM to 6 PM IST. Check the event listing or weekly class schedule for your session time. For a general visit, call ahead to confirm opening hours on your chosen date.",
-  "/visit/information":
-    "Check your event listing for admission details and arrive with your booking confirmation if required. Call before your visit for guidance on step-free access, parking or seating. Please ask before taking photographs.",
-};
+
 function chat(c: Item, msg: string) {
   return "https://wa.me/" + c.phone + "?text=" + encodeURIComponent(msg);
 }
 export function Directory({
+  intro,
   path,
   contact: c,
 }: {
+  intro?: string;
   path: string;
   contact: Item;
 }) {
@@ -107,7 +58,7 @@ export function Directory({
           meet fellow practitioners and exchange ideas.
         </p>
       )}
-      {copy[path] && <p className="intro-copy">{copy[path]}</p>}
+      {intro && <p className="intro-copy">{intro}</p>}
       {space && (
         <p className="intro-copy">
           Planning a visit to {name}? Contact JCAC for a walkthrough, directions

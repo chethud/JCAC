@@ -1,5 +1,7 @@
+import { MapLink } from "./VenueMap";
 import { useState, useEffect, useRef } from "react";
 import {
+  CalendarDays,
   MapPin,
   Clock3,
   Heart,
@@ -11,6 +13,13 @@ import {
 } from "lucide-react";
 import initial from "./uttarayana.json";
 type Session = (typeof initial)[number];
+const festivalDates = ["Friday", "Saturday", "Sunday", "Monday", "Tuesday"].map(
+  (weekday, index) => ({
+    short: weekday.slice(0, 3) + " " + (22 + index) + " Jan",
+    full: weekday + ", " + (22 + index) + " January 2027",
+    iso: "2027-01-" + (22 + index),
+  }),
+);
 const arts = ["Dance", "Music", "Theatre", "Literature"];
 const photos: Record<string, number[]> = {
   Dance: [24, 15, 19, 33],
@@ -76,6 +85,12 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
         <h2>{r.title}</h2>
         <p>{r.body}</p>
         <div>
+          <CalendarDays />
+          <time dateTime={festivalDates[+r.day - 1]?.iso}>
+            {festivalDates[+r.day - 1]?.full}
+          </time>
+        </div>
+        <div>
           <MapPin />
           {r.venue}
         </div>
@@ -89,10 +104,11 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
   return (
     <>
       <div className="utt-head">
-        <small>Festival calendar</small>
+        <small>Festival calendar · 22–26 January 2027</small>
         <h1>
           Explore <em>Uttarayana</em>
         </h1>
+        <MapLink />
       </div>
       <div className="utt">
         <div className="utt-arts">
@@ -108,10 +124,23 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
             </button>
           ))}
         </div>
-        <div className="utt-days" role="group" aria-label="Festival day">
+        <div
+          className="utt-days dated-days"
+          role="group"
+          aria-label="Festival day"
+        >
           {["", "1", "2", "3", "4", "5"].map((n) => (
             <button key={n} aria-pressed={day === n} onClick={() => pick(n)}>
-              {n ? "Day " + n : "All days"}
+              {n ? (
+                <>
+                  Day {n}
+                  <time dateTime={festivalDates[+n - 1].iso}>
+                    {festivalDates[+n - 1].short}
+                  </time>
+                </>
+              ) : (
+                "All days"
+              )}
             </button>
           ))}
           <button aria-pressed={only} onClick={() => limit(!only)}>
@@ -176,7 +205,7 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
             </details>
             <details>
               <summary>
-                {art || "Art form"}
+                {art ? "Art form: " + art : "Art form"}
                 <ChevronDown />
               </summary>
               {["", ...arts].map((t) => (
@@ -273,6 +302,7 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
                 Day {selected.day} · {selected.category}
               </small>
               {details(selected)}
+              <MapLink venue={selected.venue} />
               <strong>
                 {selected.admission === "Free" ? (
                   "Free entry"

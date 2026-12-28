@@ -1,3 +1,4 @@
+import { PublicBoundary } from "./PublicBoundary";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, useLocation } from "react-router-dom";
 import {
@@ -20,7 +21,9 @@ function Public() {
   if (isError || (data && !data.site_settings?.length))
     return (
       <section>
-        Content unavailable.{" "}
+        <h1>Something went wrong</h1>
+        <p>We couldn’t load JCAC’s pages.</p>
+        <a href="/offline">Visitor details</a>{" "}
         <button onClick={() => location.reload()}>Retry</button>
       </section>
     );
@@ -53,7 +56,9 @@ async function start() {
   createRoot(document.getElementById("root")!).render(
     <QueryClientProvider client={client}>
       <BrowserRouter>
-        <Public />
+        <PublicBoundary>
+          <Public />
+        </PublicBoundary>
       </BrowserRouter>
     </QueryClientProvider>,
   );
@@ -64,3 +69,8 @@ import "./navigation.css";
 import "./schedule.css";
 
 import "./mobile.css";
+
+if ("serviceWorker" in navigator)
+  navigator.serviceWorker
+    .register("/sw.js")
+    .catch(() => console.warn("Offline visitor details unavailable"));

@@ -474,3 +474,33 @@
     width: 55px;
   }
 }
+
+.utt .dated-days {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+  gap: 8px;
+}
+.utt .dated-days button {
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 4px;
+}
+.utt .dated-days button:last-child {
+  flex-direction: row;
+  gap: 6px;
+  padding-inline: 14px;
+}
+.dated-days time {
+  font-size: 12px;
+  font-weight: 400;
+}
+@media (max-width: 900px) {
+  .utt .dated-days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: 14px;
+  }
+  .utt .dated-days button:last-child {
+    grid-column: 1/-1;
+    margin: auto;
+  }
+}

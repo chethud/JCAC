@@ -76,6 +76,7 @@ export const nav: Record<string, Record<string, string>> = {
   },
   "/visit": {
     "Visit Us": "/visit",
+    "Venue map": "/visit/map",
     "Location & Directions": "/visit/location",
     "Opening Hours": "/visit/hours",
     "Arterra Café": "/spaces/arterra",

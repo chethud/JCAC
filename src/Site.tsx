@@ -1,3 +1,6 @@
+import { MapLink, VenueMap } from "./VenueMap";
+import { Guide } from "./Guide";
+import { directory as buildDirectory, special } from "./indexing";
 import AcademySchedule, { AdmissionNotes } from "./AcademySchedule";
 import Schedule from "./Schedule";
 import { Quick, Film, Cafe, ProgrammeLinks, Feedback, hours } from "./Visit";
@@ -9,7 +12,6 @@ import {
   type Item,
   type Catalog,
   href,
-  db,
   safe,
   instant,
   past,
@@ -119,8 +121,7 @@ export default function Site({
   data: Catalog;
   path: string;
 }) {
-  const [query, set] = useState(""),
-    c = d.site_settings[0],
+  const c = d.site_settings[0],
     home = p === "/",
     about = d.pages.find((r) => r.slug === "about"),
     founder = d.pages.find((r) => r.slug === "about/founder");
@@ -140,6 +141,8 @@ export default function Site({
   const table = groups.find((t) => d[t].some((r) => href(t, r) === p)) || "";
   const item = d[table]?.find((r) => href(table, r) === p);
   const titles: Record<string, string> = {
+    ...buildDirectory(d).pages,
+    ...special,
     ...routes,
     "/festivals": "Events & Festivals",
     "/academy/faculty": "Faculty",
@@ -151,9 +154,11 @@ export default function Site({
     "/academy/schedule": "Weekly Schedule",
     "/events": "Upcoming Events",
   };
+  const introduction = d.introductions?.find((r) => "/" + r.slug === p);
+  const front = d.homepage?.[0];
   const title = home
     ? "Jagannatha Centre for Art & Culture"
-    : item?.title || titles[p] || "Page not found";
+    : item?.title || introduction?.title || titles[p] || "Page not found";
   const canonical = (import.meta.env.VITE_SITE_URL || location.origin) + p;
   const phone = <a href={"tel:+" + c.phone}>+{c.phone}</a>,
     email = <a href={"mailto:" + c.email}>{c.email}</a>;
@@ -203,7 +208,7 @@ export default function Site({
           <p>
             {faculty(r)} · Ages {r.age}+<br />
             <span className="course-times">
-              {(r.schedule || "").split(/ (?:·|\/) /).map((slot: string) => (
+              {(r.schedule || "").split(/ (?:·|\/|\|) /).map((slot: string) => (
                 <span key={slot}>{slot}</span>
               ))}
             </span>
@@ -427,7 +432,9 @@ export default function Site({
       </>
     );
   }
-  const directory = <Directory path={p} contact={c} />;
+  const directory = (
+    <Directory intro={introduction?.body} path={p} contact={c} />
+  );
   const photos = (categories: string[]) => (
     <Gallery
       photos={d.gallery_images.filter((r) => categories.includes(r.category))}
@@ -438,6 +445,19 @@ export default function Site({
   );
   const parent = owner(p);
   function page() {
+    if (["/500", "/503", "/offline"].includes(p))
+      return (
+        <a className="btn" href="/">
+          Return home
+        </a>
+      );
+    if (
+      special[p] ||
+      p === "/sitemap" ||
+      p === "/categories" ||
+      p.startsWith("/categories/")
+    )
+      return <Guide path={p} data={d} />;
     if (p === "/about" && item)
       return (
         <>
@@ -472,11 +492,14 @@ export default function Site({
         );
       case "/feedback":
         return <Feedback contact={c} />;
+      case "/visit/map":
+        return <VenueMap />;
       case "/visit/facilities":
         return (
           <>
             {directory}
             <div className="actions">
+              <MapLink />
               <Link to="/spaces">Explore spaces →</Link>
               <Link to="/venue-hire/enquiry">Venue enquiry →</Link>
             </div>
@@ -630,6 +653,7 @@ export default function Site({
           <div className="split">
             <div>
               <h2>Find JCAC</h2>
+              <MapLink />
               <p>{c.body}</p>
               <div className="actions">
                 <a
@@ -709,6 +733,7 @@ export default function Site({
         return (
           <>
             {directory}
+            <MapLink />
             {cards("venues")}
           </>
         );
@@ -764,46 +789,9 @@ export default function Site({
             <Form kind={3} />
           </div>
         );
-      case "/search":
-        return (
-          <>
-            <input
-              type="search"
-              aria-label="Search"
-              placeholder="Search courses, events and spaces"
-              value={query}
-              onChange={(e) => set(e.target.value)}
-            />
-            {[
-              ...Object.entries(titles)
-                .filter(
-                  ([url]) =>
-                    !groups.some((t) => d[t].some((r) => href(t, r) === url)),
-                )
-                .map(([url, name]) => ({
-                  url,
-                  name,
-                  text: name,
-                })),
-              ...groups.flatMap((t) =>
-                d[t].map((r) => ({
-                  url: href(t, r),
-                  name: r.title,
-                  text: r.title + " " + r.body,
-                })),
-              ),
-            ]
-              .filter((r) => r.text.toLowerCase().includes(query.toLowerCase()))
-              .map((r) => (
-                <Link className="line" key={r.url} to={r.url}>
-                  {r.name} →
-                </Link>
-              ))}
-          </>
-        );
       default:
         if (routes[p]) return directory;
-        return <Link to="/">Return home →</Link>;
+        return <Guide path={p} data={d} />;
     }
   }
   const description =
@@ -811,6 +799,9 @@ export default function Site({
   return (
     <>
       <title>{title + " | JCAC Mysuru"}</title>
+      {(special[p] || title === "Page not found") && (
+        <meta name="robots" content="noindex" />
+      )}
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
       <meta property="og:title" content={title} />
@@ -929,7 +920,7 @@ export default function Site({
                   ))}
                 </div>
               </div>
-              <Film />
+              <Film front={front} />
             </section>
             {[about, founder].map(
               (r, i) =>
@@ -988,7 +979,7 @@ export default function Site({
             <Section title="Past Events">{events(true)}</Section>
             {!!d.testimonials?.length && <Reviews rows={d.testimonials} />}
             <section className="banner">
-              <h2>Be Part of Something Creative.</h2>
+              <h2>{front?.title}</h2>
               <div className="actions">
                 <Link className="btn" to="/volunteer">
                   Become a Volunteer
@@ -1003,10 +994,7 @@ export default function Site({
                 <h2 id="news-title">
                   Letters from <em>JCAC</em>
                 </h2>
-                <p>
-                  Get news of performances, exhibitions and workshops in Mysuru
-                  delivered to your inbox.
-                </p>
+                <p>{front?.body}</p>
               </div>
               <Form kind={5} />
             </section>
@@ -1032,7 +1020,6 @@ export default function Site({
         )}
       </main>
       <Footer contact={c} venues={d.venues} />
-      {!db && <div className="preview">Local preview · seed data</div>}
     </>
   );
 }

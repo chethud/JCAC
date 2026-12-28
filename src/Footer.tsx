@@ -126,6 +126,9 @@ export default function Footer({
         <span>
           © {new Date().getFullYear()} Jagannatha Centre for Art &amp; Culture
         </span>
+        <Link to="/sitemap">Sitemap</Link>
+        <Link to="/categories">Categories</Link>
+        <Link to="/email-preferences">Email preferences</Link>
         <Link to="/feedback">Feedback</Link>
         <Link to="/faq">Frequently Asked Questions</Link>
         <Link to="/privacy-policy">Privacy Policy</Link>

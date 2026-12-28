@@ -1,11 +1,57 @@
+import fs from "node:fs";
 export default {
   devIndicators: false,
+  async redirects() {
+    return process.env.JCAC_LAUNCH === "1" &&
+      process.env.JCAC_MAINTENANCE !== "1"
+      ? [{ source: "/", destination: "/coming-soon", permanent: false }]
+      : [];
+  },
   async rewrites() {
+    const paths = fs.existsSync("public/web-build/routes.json")
+      ? JSON.parse(fs.readFileSync("public/web-build/routes.json", "utf8"))
+      : [];
     return {
-      fallback: [
-        { source: "/", destination: "/web-build/index.html" },
-        { source: "/:slug*", destination: "/web-build/shell.html" },
+      beforeFiles: [
+        ...[
+          "events",
+          "academy",
+          "workshops",
+          "festivals",
+          "gallery",
+          "spaces",
+        ].map((base) => ({
+          source: "/" + base + "/entry-:uuid",
+          destination:
+            process.env.JCAC_MAINTENANCE === "1"
+              ? "/api/status?code=503"
+              : "/web-build/shell.html",
+        })),
+        ...[404, 500, 503].map((code) => ({
+          source: "/" + code,
+          destination: "/api/status?code=" + code,
+        })),
+        { source: "/offline", destination: "/offline.html" },
+        { source: "/sitemap.xml", destination: "/web-build/sitemap.xml" },
+        ...[
+          "/robots.txt",
+          "/ads.txt",
+          "/security.txt",
+          "/.well-known/security.txt",
+        ].map((source) => ({
+          source,
+          destination: "/api/crawlers?file=" + source.split("/").pop(),
+        })),
       ],
+      fallback: paths
+        .filter((path) => !["/404", "/500", "/503", "/offline"].includes(path))
+        .map((path) => ({
+          source: path,
+          destination:
+            process.env.JCAC_MAINTENANCE === "1"
+              ? "/api/status?code=503"
+              : "/web-build" + (path === "/" ? "" : path) + "/index.html",
+        })),
     };
   },
 };

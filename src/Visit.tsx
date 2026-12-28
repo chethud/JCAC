@@ -1,3 +1,4 @@
+import { MapLink } from "./VenueMap";
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -143,6 +144,11 @@ export function Quick({ data: d }: { data: Catalog }) {
               amphitheatres, the auditorium and the artist lounge.
             </p>
           )}
+          {[1, 2, 4].includes(i) && (
+            <div>
+              <MapLink venue={i === 2 ? "Arterra Café" : ""} />
+            </div>
+          )}
           <Link className="btn" to={urls[i]}>
             {
               [
@@ -187,10 +193,11 @@ const [filmUrl] = Object.values(
     import: "default",
   }),
 );
-export function Film() {
+export function Film({ front }: { front?: Item }) {
   const player = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const reel = "https://www.instagram.com/reel/DhCl43aSIGZ/";
+  const poster = front?.image || "/images/21.webp";
+  const reel = front?.link || "https://www.instagram.com/reel/DhCl43aSIGZ/";
   const [failed, setFailed] = useState(false);
   if (filmUrl && !failed)
     return (
@@ -198,7 +205,7 @@ export function Film() {
         <video
           src={filmUrl}
           aria-label="JCAC film"
-          poster="/images/21.webp"
+          poster={poster}
           autoPlay
           muted
           playsInline
@@ -211,7 +218,15 @@ export function Film() {
     );
   return (
     <>
-      <div className="jcac-film">
+      <div
+        className="jcac-film"
+        style={{
+          backgroundImage:
+            "linear-gradient(0deg,#170608e6,transparent 50%),url(" +
+            JSON.stringify(poster) +
+            ")",
+        }}
+      >
         <button
           type="button"
           aria-haspopup="dialog"

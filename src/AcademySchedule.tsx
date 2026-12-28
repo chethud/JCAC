@@ -210,11 +210,13 @@ export default function AcademySchedule({ data }: { data: Catalog }) {
                       <div>
                         <Clock3 />
                         <span>
-                          {(time || week).split(" / ").map((slot: string) => (
-                            <span style={{ display: "block" }} key={slot}>
-                              {slot}
-                            </span>
-                          ))}
+                          {(time || week)
+                            .split(/ [|\/] /)
+                            .map((slot: string) => (
+                              <span style={{ display: "block" }} key={slot}>
+                                {slot}
+                              </span>
+                            ))}
                         </span>
                       </div>
                       <div className="utt-foot">

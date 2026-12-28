@@ -637,3 +637,81 @@ dialog.film-player {
   border-radius: 20px;
   padding: 8px 14px;
 }
+
+.map-link,
+.floor-actions a,
+.floor-actions button,
+.floor-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 600;
+}
+.utt-head .map-link {
+  margin-top: 10px;
+}
+.map-guide {
+  max-width: 1240px;
+  margin: auto;
+}
+.floor-tabs,
+.floor-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.floor-tabs button,
+.floor-actions button,
+.utt-head .map-link {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 9px 18px;
+}
+.floor-tabs button[aria-pressed="true"] {
+  background: var(--wine);
+  color: white;
+}
+.floor-actions {
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 10px;
+}
+.floor-plan {
+  overflow: auto;
+  border-radius: 18px;
+  background: #eee;
+  max-height: 72dvh;
+}
+.floor-plan img {
+  width: 100%;
+  max-width: none;
+}
+.floor-plan .magnified {
+  width: max(1580px, 155%);
+}
+@media (max-width: 620px) {
+  .floor-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .floor-tabs button,
+  .floor-actions button {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .floor-actions a {
+    font-size: 12px;
+  }
+  .floor-actions button {
+    padding-inline: 12px;
+  }
+  .floor-plan .magnified {
+    width: 1100px;
+  }
+}

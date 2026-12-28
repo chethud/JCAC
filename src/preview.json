@@ -6,7 +6,7 @@
       "image": "/images/34.webp",
       "body": "Kannada Sahitya Parishad Road, Vijayanagar 1st Stage, diagonally opposite Oyster Bay Restaurant, Mysuru, Karnataka 570017",
       "phone": "917899033303",
-      "email": "amritha.shenoi@jcacmysuru.com",
+      "email": "info@jcacmysuru.com",
       "instagram": "https://www.instagram.com/jcacmysuru/",
       "facebook": "https://www.facebook.com/p/Jagannatha-Center-For-Art-Culture-61577460962010/"
     }
@@ -152,7 +152,7 @@
       "age": 8,
       "fee": 2500,
       "conditions": "Twice a week",
-      "schedule": "Saturday, Sunday · Batch 1 6:30–8:30 am / Batch 2 4–6 pm",
+      "schedule": "Saturday, Sunday · Batch - 01: 6:30–8:30 am | Batch - 02: 4–6 pm",
       "admission": true
     },
     {
@@ -165,7 +165,7 @@
       "age": 6,
       "fee": 2500,
       "conditions": "Twice a week",
-      "schedule": "Wednesday, Thursday · Ladies 2:30–3:30 pm / Batch 1 3:30–4:30 pm / Batch 2 5–6 pm",
+      "schedule": "Wednesday, Thursday · Ladies Batch: 2:30–3:30 pm | Batch - 01: 3:30–4:30 pm | Batch - 02: 5–6 pm",
       "admission": true
     },
     {
@@ -518,6 +518,167 @@
       "image": "/images/32.webp",
       "body": "From the JCAC gallery · Past workshop",
       "registration": "closed"
+    }
+  ],
+  "introductions": [
+    {
+      "title": "Curators",
+      "slug": "about/curators",
+      "body": "For curatorial enquiries, exhibition proposals or questions about a particular programme, contact JCAC with the artist’s name and the title of the work or event.",
+      "image": ""
+    },
+    {
+      "title": "JCAC Collective",
+      "slug": "programmes/collective",
+      "body": "Interested in JCAC Collective? Tell the team about your artistic practice and ask about upcoming gatherings and opportunities to participate.",
+      "image": ""
+    },
+    {
+      "title": "Facilities",
+      "slug": "visit/facilities",
+      "body": "Stage a performance in the auditorium, organise a talk or workshop in a multipurpose hall, exhibit art in Chittara or Ambaka, or host an outdoor programme in an amphitheatre. Avasa offers artists a place to meet between sessions. Visitors can take a break at Arterra Café.",
+      "image": ""
+    },
+    {
+      "title": "Education",
+      "slug": "academy",
+      "body": "Aaroha welcomes learners of all ages. Regular classes in music and dance, talks and hands-on workshops give students time to practise, ask questions and learn directly from artists.",
+      "image": ""
+    },
+    {
+      "title": "Our Spaces",
+      "slug": "spaces",
+      "body": "JCAC has 12 venues across Mysuru’s Vijayanagar campus. Explore five multipurpose halls, two galleries, three open-air amphitheatres, the auditorium and Avasa, our artist lounge.",
+      "image": ""
+    },
+    {
+      "title": "Partners & Collaborators",
+      "slug": "about/partners",
+      "body": "Strong cultural institutions are built through collaboration. JCAC works with educational institutions, cultural organisations, foundations, corporate partners and individual patrons who share a commitment to strengthening India's cultural landscape. These partnerships enable programmes to reach wider audiences, support artists, encourage learning and ensure that cultural experiences remain accessible to diverse communities.",
+      "image": ""
+    },
+    {
+      "title": "Programmes",
+      "slug": "programmes",
+      "body": "Join Kala Saptami on Wednesdays or visit Uttarayana in January. Throughout the year, JCAC hosts exhibitions, performances, film screenings and talks for families, students, artists and arts enthusiasts.",
+      "image": ""
+    },
+    {
+      "title": "Exhibitions",
+      "slug": "programmes/exhibitions",
+      "body": "Explore installations and displays from the gallery. For viewing dates or a proposal to exhibit, contact the centre with the artist’s name and medium.",
+      "image": ""
+    },
+    {
+      "title": "Artist Residencies",
+      "slug": "programmes/residencies",
+      "body": "Interested in developing a project in Mysuru? Introduce your practice, share a portfolio link and suggest dates. Ask the team about residency availability, workspace and accommodation before making travel plans.",
+      "image": ""
+    },
+    {
+      "title": "Theatre",
+      "slug": "academy/theatre",
+      "body": "Explore children’s theatre through the workshop archive. Ask about age groups, language and dates for the next session.",
+      "image": ""
+    },
+    {
+      "title": "Visual Arts",
+      "slug": "academy/visual-arts",
+      "body": "Explore painting and studio workshops. Contact the team to check age groups, materials and whether you need to bring your own supplies.",
+      "image": ""
+    },
+    {
+      "title": "Workshops & Short Courses",
+      "slug": "academy/short-courses",
+      "body": "Browse previous workshops and ask about the next short course in your preferred discipline. Include your experience level and available dates.",
+      "image": ""
+    },
+    {
+      "title": "What’s On",
+      "slug": "whats-on",
+      "body": "Find performances and activities by date, or revisit a past programme.",
+      "image": ""
+    },
+    {
+      "title": "Venue Hire",
+      "slug": "venue-hire",
+      "body": "Planning a performance, exhibition or class? Choose the kind of space you need or send your brief to JCAC for a recommendation.",
+      "image": ""
+    },
+    {
+      "title": "Auditorium",
+      "slug": "venue-hire/auditorium",
+      "body": "For a staged performance or talk, include your audience size, rehearsal hours, sound and lighting needs. Check the seating plan and technical arrangements with the team.",
+      "image": ""
+    },
+    {
+      "title": "Multipurpose Halls",
+      "slug": "venue-hire/halls",
+      "body": "For a talk, gathering or group session, describe your preferred seating arrangement, presentation equipment and time for setup.",
+      "image": ""
+    },
+    {
+      "title": "Exhibition Spaces",
+      "slug": "venue-hire/exhibitions",
+      "body": "Share the number and dimensions of works, display method and installation dates. Check hanging arrangements, lighting and visitor access before booking.",
+      "image": ""
+    },
+    {
+      "title": "Workshops & Studios",
+      "slug": "venue-hire/studios",
+      "body": "For a practical session, specify group size, floor or table requirements, materials and cleanup time. Ask about storage for multi-day workshops.",
+      "image": ""
+    },
+    {
+      "title": "Support JCAC",
+      "slug": "support",
+      "body": "Your support helps artists present their work, keeps cultural traditions alive and opens up programmes to more communities in and around Mysuru.",
+      "image": ""
+    },
+    {
+      "title": "Become a Supporter",
+      "slug": "support/supporter",
+      "body": "Tell us which part of JCAC you would like to support, from arts education to public performances. Contact the team to confirm contribution options and acknowledgement details.",
+      "image": ""
+    },
+    {
+      "title": "Partnerships & Sponsorships",
+      "slug": "support/sponsorships",
+      "body": "Partner with JCAC to support vibrant cultural programmes, education, and community engagement. Each partnership model is tailored to align with your values and vision.",
+      "image": ""
+    },
+    {
+      "title": "Collaborate With Us",
+      "slug": "support/collaborate",
+      "body": "Propose a performance, exhibition or learning experience. Include a short concept, intended audience, portfolio link and preferred dates.",
+      "image": ""
+    },
+    {
+      "title": "Visit Us",
+      "slug": "visit",
+      "body": "Plan your route to Vijayanagar and confirm the timing of your programme before travelling.",
+      "image": ""
+    },
+    {
+      "title": "Opening Hours",
+      "slug": "visit/hours",
+      "body": "Contact JCAC from 10 AM to 6 PM IST. Check the event listing or weekly class schedule for your session time. For a general visit, call ahead to confirm opening hours on your chosen date.",
+      "image": ""
+    },
+    {
+      "title": "Visitor Information",
+      "slug": "visit/information",
+      "body": "Check your event listing for admission details and arrive with your booking confirmation if required. Call before your visit for guidance on step-free access, parking or seating. Please ask before taking photographs.",
+      "image": ""
+    }
+  ],
+  "homepage": [
+    {
+      "slug": "front",
+      "title": "Be Part of Something Creative.",
+      "body": "Get news of performances, exhibitions and workshops in Mysuru delivered to your inbox.",
+      "image": "/images/21.webp",
+      "link": "https://www.instagram.com/reel/DhCl43aSIGZ/"
     }
   ]
 }

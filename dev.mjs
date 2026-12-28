@@ -34,6 +34,74 @@ const server = await createServer({
     {
       name: "jcac-catalog-refresh",
       configureServer(vite) {
+        vite.middlewares.use(async (req, res, next) => {
+          const path = (req.url || "/").split("?")[0].replace(/\/$/, "") || "/";
+          if (
+            [
+              "/robots.txt",
+              "/security.txt",
+              "/.well-known/security.txt",
+              "/ads.txt",
+            ].includes(path)
+          ) {
+            req.url = "/api/crawlers?file=" + path.split("/").pop();
+            return next();
+          }
+          if (["/404", "/500", "/503"].includes(path)) {
+            req.url = "/api/status?code=" + path.slice(1);
+            return next();
+          }
+          if (path === "/offline") {
+            req.url = "/offline.html";
+            return next();
+          }
+          if (
+            path === "/sitemap.xml" ||
+            (req.headers.accept?.includes("text/html") &&
+              !/^\/(admin|api|_next|@|src|node_modules|web-build)(\/|$)/.test(
+                path,
+              ) &&
+              !path.includes("."))
+          ) {
+            try {
+              const { directory, special } =
+                await vite.ssrLoadModule("/src/indexing.ts");
+              const { default: seed } =
+                await vite.ssrLoadModule("/src/preview.json");
+              const pages = directory(seed).pages;
+              if (path === "/sitemap.xml") {
+                res.setHeader("Content-Type", "application/xml");
+                return res.end(
+                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+                    Object.keys(pages)
+                      .map(
+                        (url) =>
+                          "<url><loc>http://" +
+                          values.host +
+                          ":" +
+                          port +
+                          url +
+                          "</loc></url>",
+                      )
+                      .join("") +
+                    "</urlset>",
+                );
+              }
+              if (
+                !Object.hasOwn(pages, path) &&
+                !Object.hasOwn(special, path) &&
+                !path.includes("/entry-") &&
+                !path.startsWith("/events/event-")
+              ) {
+                req.url = "/api/status?code=404";
+                return next();
+              }
+            } catch (err) {
+              return next(err);
+            }
+          }
+          next();
+        });
         const catalog = resolve(".jcac/catalog.json");
         vite.watcher.add(catalog);
         vite.watcher.on("all", (event, file) => {
