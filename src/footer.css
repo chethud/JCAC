@@ -341,3 +341,42 @@
     }
   }
 }
+
+@media (min-width: 961px) {
+  .closing .closing-head {
+    padding-block: 16px;
+  }
+  .closing .logo {
+    width: clamp(185px, 17vw, 240px);
+  }
+  .closing .closing-links {
+    grid-template-columns: 1.55fr 1fr 1.1fr 1fr 1fr;
+    gap: 2vw;
+    padding-block: 20px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .closing-links .visit {
+    grid-row: auto;
+  }
+  .closing-links h3 {
+    margin-bottom: 8px;
+  }
+  .closing .closing-links a,
+  .closing .closing-base a {
+    min-height: 26px;
+  }
+  .closing-links .visit address {
+    line-height: 1.5;
+  }
+  .closing-links .visit .directions {
+    margin: 3px 0 6px;
+  }
+  .closing .closing-base {
+    padding-block: 8px;
+    gap: 3px 1.4vw;
+  }
+  .closing-base button {
+    margin-left: auto;
+  }
+}
