@@ -116,7 +116,7 @@
     display: flex;
     align-items: center;
     min-height: 44px;
-    font: 600 24px "Cormorant Garamond";
+    font: 400 24px "Bebas Neue";
   }
   .mast nav button {
     width: 44px;
@@ -152,7 +152,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font: 600 clamp(23px, 2vw, 34px)/1.15 "Cormorant Garamond";
+  font: 400 clamp(23px, 2vw, 34px)/1.15 "Bebas Neue";
   cursor: pointer;
 }
 .question summary:after {
@@ -251,7 +251,7 @@ body img.programme-mark {
   grid-column: 1/-1;
   margin: 0 0 20px;
   font:
-    600 clamp(31px, 3vw, 50px)/1.1 "Cormorant Garamond",
+    400 clamp(31px, 3vw, 50px)/1.1 "Bebas Neue",
     serif;
   letter-spacing: -0.04em;
   color: #351a23;
@@ -315,16 +315,16 @@ body img.programme-mark {
   padding: 6px 0;
 }
 .visit-keys time b {
-  font: 600 30px/1 "Cormorant Garamond";
+  font: 400 30px/1 "Bebas Neue";
 }
 .visit-keys button:first-of-type span {
-  font: 600 clamp(22px, 1.8vw, 34px)/1.1 "Cormorant Garamond";
+  font: 400 clamp(22px, 1.8vw, 34px)/1.1 "Bebas Neue";
 }
 .visit-keys small {
   display: block;
   color: #ffe4c3;
   font:
-    400 12px/1.45 Inter,
+    400 12px/1.45 "Montserrat Variable",
     sans-serif;
   text-transform: none;
   letter-spacing: 0;
@@ -440,7 +440,7 @@ body img.programme-mark {
   border-top: 1px solid var(--line);
   padding: 18px 0;
   color: var(--wine);
-  font: 600 25px "Cormorant Garamond";
+  font: 400 25px "Bebas Neue";
 }
 .story-copy h3 {
   margin-top: 32px;
@@ -472,7 +472,7 @@ body img.programme-mark {
   padding: 0.68em 0;
   border-top: 1px solid var(--line);
   font:
-    600 clamp(22px, 2.1vw, 44px)/1.1 "Cormorant Garamond",
+    400 clamp(22px, 2.1vw, 44px)/1.1 "Bebas Neue",
     serif;
   letter-spacing: -0.025em;
 }
@@ -482,7 +482,7 @@ body img.programme-mark {
 .discover-links span {
   color: var(--wine);
   font:
-    400 0.78em Inter,
+    400 0.78em "Montserrat Variable",
     sans-serif;
 }
 .discover-links a:is(:hover, :focus-visible) {
@@ -529,13 +529,13 @@ body img.programme-mark {
   position: absolute;
   bottom: clamp(16px, 2vw, 52px);
   font:
-    500 clamp(12px, 1vw, 22px) Inter,
+    500 clamp(12px, 1vw, 22px) "Montserrat Variable",
     sans-serif;
 }
 .jcac-film span {
   left: 5%;
   font:
-    600 clamp(22px, 2.1vw, 44px)/1 "Cormorant Garamond",
+    400 clamp(22px, 2.1vw, 44px)/1 "Bebas Neue",
     serif;
 }
 .jcac-film a:last-child {
@@ -714,4 +714,37 @@ dialog.film-player {
   .floor-plan .magnified {
     width: 1100px;
   }
+}
+
+.mast .home-shortcut {
+  display: none;
+}
+.mast nav > div > a[href="/"] {
+  background: #771638;
+  color: white;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 1190px) {
+  .mast .home-shortcut {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    margin-left: auto;
+    color: white;
+    background: #771638;
+    border-radius: 50%;
+  }
+  .mast #search { margin-left: 0; }
+  .mast nav.open > div > a[href="/"] {
+    background: transparent;
+    color: #771638;
+  }
+}
+@media (max-width: 480px) {
+  header.mast { gap: 3px; }
+  header.mast .logo { max-width: 43vw; }
 }

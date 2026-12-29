@@ -308,3 +308,287 @@
     font-weight: 600;
   }
 }
+
+/* JCAC display type and script accents */
+body :is(h1, h2, h3),
+.utt-head h1,
+.utt-info h2,
+.discover-links span,
+.visit-keys h2,
+.event-programmes h3 {
+  letter-spacing: 0.015em;
+  font-weight: 400;
+}
+.hero h1 span + span,
+h2 em,
+.utt-head h1 em {
+  font-family: "Calligraphy Brillian", "Allura", cursive;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+.hero h1 span + span {
+  overflow: visible;
+}
+.program h2 em,
+.inside-title h2 em,
+.newsletter h2 em {
+  font-family: "Above the Beyond", "Great Vibes", cursive;
+  line-height: 1.28;
+}
+.hero h1 i {
+  font-family: inherit;
+}
+.mast nav,
+.closing,
+.actions {
+  font-weight: 500;
+}
+@media (max-width: 480px) {
+  .hero h1 span + span {
+    font-size: min(1em, 11vw);
+  }
+  .hero h1 span:first-child {
+    font-size: min(1em, 13vw);
+  }
+}
+
+/* Phone layouts */
+@media (max-width: 700px) {
+  :root {
+    --pad: 5vw;
+  }
+  .mast nav.open {
+    max-height: calc(100dvh - 100px);
+  }
+  .mast nav.open > div > a,
+  .directory-links a,
+  .subjects .subject-row button,
+  .home .discover-links span,
+  .home .event-programmes h3,
+  .home .study h3,
+  main .cards h3,
+  main .teacher-row h3,
+  .utt-grid .utt-info h2,
+  .utt-arts button b,
+  .visit-keys button:first-of-type span {
+    font:
+      600 17px/1.32 "Montserrat Variable",
+      sans-serif;
+    letter-spacing: -0.025em;
+  }
+  .mast nav.open > div {
+    padding-block: 1px;
+  }
+  .mast .subnav a {
+    font-size: 14px;
+  }
+  .hero article {
+    height: clamp(430px, 60svh, 540px);
+    padding: 0 5vw 72px;
+  }
+  .hero article > div {
+    width: 100%;
+  }
+  .hero article h1 {
+    margin: 10px 0 12px;
+    font-size: clamp(38px, 12.6vw, 64px);
+  }
+  .hero article h1 span + span {
+    font-size: clamp(33px, 10.8vw, 55px);
+  }
+  .hero article h1.centre-tag span {
+    font-size: clamp(26px, 7.7vw, 43px);
+  }
+  .hero article p {
+    font-size: 14px;
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  .hero .actions {
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  .hero .actions a.btn {
+    font-size: 12px;
+    letter-spacing: 0;
+    padding-inline: 14px;
+  }
+  .hero .controls {
+    bottom: 12px;
+  }
+  .home .visit-keys {
+    padding: 22px 0 14px;
+    gap: 0 14px;
+  }
+  .home .visit-keys h2 {
+    margin: 0 0 12px;
+    font-size: 32px;
+  }
+  .home .visit-keys button:first-of-type {
+    padding: 12px 16px;
+    gap: 14px;
+    border-radius: 14px;
+  }
+  .home .visit-keys button:not(:first-of-type) {
+    min-height: 52px;
+    height: auto;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .home .visit-keys button:not(:first-of-type) svg:last-child {
+    display: none;
+  }
+  .visit-keys small {
+    margin-top: 2px;
+  }
+  .home section,
+  main #discover {
+    padding-block: 28px;
+  }
+  .home section h2,
+  main .home section > h2 {
+    margin-bottom: 16px;
+  }
+  .home .discover {
+    gap: 12px;
+  }
+  .home .discover a {
+    height: clamp(166px, 49vw, 230px);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 12px;
+  }
+  .home .discover a:last-child {
+    height: 142px;
+  }
+  .home .discover h3 {
+    font:
+      600 clamp(16px, 4.4vw, 20px)/1.16 "Montserrat Variable",
+      sans-serif;
+    letter-spacing: -0.03em;
+  }
+  .home .discover a:after {
+    background: linear-gradient(transparent 24%, #1b080b70 52%, #16080bfc);
+  }
+  .home .event-heading h2 {
+    margin: 0;
+  }
+  .home .event-heading {
+    gap: 0 8px;
+  }
+  .home .event-heading .more {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .event-guide .event-programmes {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 14px 0 0;
+  }
+  .event-programmes a {
+    display: grid;
+    grid-template-columns: clamp(84px, 25vw, 132px) 1fr;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .event-programmes a > div {
+    grid-row: 1/3;
+    border-radius: 10px;
+  }
+  .event-programmes a img {
+    aspect-ratio: 1.32;
+  }
+  .event-programmes a h3 {
+    align-self: end;
+    margin: 0;
+  }
+  .event-programmes a span {
+    font-size: 13px;
+  }
+  .event-browse {
+    padding-top: 14px;
+  }
+  .home .study {
+    padding: 18px;
+    min-height: 290px;
+  }
+  .study-times span {
+    display: block;
+  }
+  .study-times span:nth-child(even),
+  .study-times + br {
+    display: none;
+  }
+  .study-times {
+    display: block;
+    margin: 6px 0;
+  }
+  .subjects .subject-row button {
+    min-height: 52px;
+    font-size: 16px;
+  }
+  .home .subjects .subject-link {
+    width: 46px;
+    min-height: 50px;
+  }
+  .utt-grid .utt-info h2 {
+    font-size: 20px;
+  }
+  .utt-arts button b {
+    font-size: clamp(12px, 3.6vw, 16px);
+  }
+  .utt .utt-info {
+    gap: 10px;
+  }
+  .utt .utt-grid {
+    gap: 20px;
+  }
+  .utt-head h1 em {
+    display: block;
+    font-size: 1.3em;
+  }
+  .utt-head h1 {
+    line-height: 1;
+  }
+  .home .split p,
+  main .story-copy p {
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .closing .footer-grid h3 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 359px) {
+  .hero .actions a.btn {
+    padding-inline: 10px;
+  }
+  .hero .actions {
+    gap: 8px;
+  }
+  .home .visit-keys button:not(:first-of-type) {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .home .discover a {
+    padding: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .utt-head > small {
+    display: block;
+    font-size: clamp(9px, 2.7vw, 12px);
+    letter-spacing: 0.08em;
+    text-wrap: balance;
+  }
+  .hero article h1 i:not(:last-child) {
+    margin-right: 0.045em;
+  }
+  .home .culture-feature .discover-links span {
+    font-size: clamp(15px, 4.2vw, 18px);
+  }
+}

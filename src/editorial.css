@@ -163,10 +163,10 @@
   width: 100%;
   text-align: left;
   padding: 13px 0;
-  font: 600 clamp(25px, 2.6vw, 55px)/1.2 "Cormorant Garamond";
+  font: 400 clamp(25px, 2.6vw, 55px)/1.2 "Bebas Neue";
 }
 .subjects button span {
-  font: 12px Inter;
+  font: 12px "Montserrat Variable";
   color: var(--gold);
 }
 .subjects .subject-link svg {
@@ -463,7 +463,7 @@
   background: linear-gradient(transparent, #16070bf2);
   padding: 50px 18px 16px;
   font:
-    600 clamp(20px, 1.6vw, 34px)/1.08 "Cormorant Garamond",
+    400 clamp(20px, 1.6vw, 34px)/1.08 "Bebas Neue",
     serif;
   text-wrap: balance;
 }
@@ -660,7 +660,7 @@
   flex: none;
 }
 .newsletter form small {
-  font: 400 12px Inter;
+  font: 400 12px "Montserrat Variable";
   color: #755e50;
   text-transform: none;
   letter-spacing: 0;
@@ -867,7 +867,7 @@ main .signup input {
   gap: clamp(12px, 1.5vw, 26px);
   text-align: left;
   font:
-    600 clamp(22px, 2vw, 40px)/1.08 "Cormorant Garamond",
+    400 clamp(22px, 2vw, 40px)/1.08 "Bebas Neue",
     serif;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
@@ -1004,7 +1004,7 @@ main .signup input {
     display: flex;
     align-items: center;
     min-height: 44px;
-    font: 600 25px "Cormorant Garamond";
+    font: 400 25px "Bebas Neue";
   }
   nav.open aside {
     display: grid;
@@ -1437,7 +1437,7 @@ main .signup input {
 .site-index summary {
   cursor: pointer;
   font:
-    600 clamp(24px, 3vw, 40px) "Cormorant Garamond",
+    400 clamp(24px, 3vw, 40px) "Bebas Neue",
     serif;
   padding: 16px 0;
   color: var(--wine);

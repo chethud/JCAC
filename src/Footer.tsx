@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUp,
@@ -45,25 +46,53 @@ export default function Footer({
   contact: Item;
   venues: Item[];
 }) {
-  const columns: Record<string, Record<string, string>> = {
-    Discover: {
-      ...nav["/about"],
-      Gallery: "/gallery",
-      Volunteer: "/volunteer",
-      "Contact us": "/contact",
-    },
-    "What’s on": { ...nav["/whats-on"], Workshops: "/workshops" },
-    "Aaroha Academy": {
-      "All courses": "/academy",
-      Dance: "/academy/dance",
-      Music: "/academy/music",
-      Faculty: "/academy/faculty",
-      "Class schedule": "/academy/schedule",
-    },
-    "Our spaces": Object.fromEntries(
-      venues.map((v) => [v.title, "/spaces/" + v.slug]),
-    ),
-  };
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 700px)");
+    const update = () => setCompact(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  const columns: Record<string, Record<string, string>> = compact
+    ? {
+        "Quick links": {
+          Events: "/events",
+          "Aaroha Academy": "/academy",
+          "Visit us": "/visit",
+          Contact: "/contact",
+        },
+      }
+    : {
+        Discover: {
+          ...nav["/about"],
+          Gallery: "/gallery",
+
+          Volunteer: "/volunteer",
+          "Contact us": "/contact",
+        },
+        "What’s on": { ...nav["/whats-on"], Workshops: "/workshops" },
+        "Aaroha Academy": {
+          "All courses": "/academy",
+          Dance: "/academy/dance",
+          Music: "/academy/music",
+          Faculty: "/academy/faculty",
+          "Class schedule": "/academy/schedule",
+        },
+        "Our spaces": Object.fromEntries(
+          venues.map((v) => [v.title, "/spaces/" + v.slug]),
+        ),
+      };
+  const directory = Object.entries(columns).map(([heading, links]) => (
+    <div key={heading}>
+      <h3>{heading}</h3>
+      {Object.entries(links).map(([label, url]) => (
+        <Link key={label} to={url}>
+          {label}
+        </Link>
+      ))}
+    </div>
+  ));
   const digits = String(c.phone);
   return (
     <footer className="closing">
@@ -92,9 +121,9 @@ export default function Footer({
           )}
         </div>
       </div>
-      <div className="closing-links">
+      <div className={compact ? "footer-contact" : "closing-links"}>
         <div className="visit">
-          <h3>Visit us</h3>
+          {!compact && <h3>Visit us</h3>}
           <address>{c.body}</address>
           <a
             className="directions"
@@ -105,50 +134,75 @@ export default function Footer({
           <a href={"tel:+" + digits}>
             <Phone />+{digits.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}
           </a>
-          <span>Contact hours · 10 AM to 6 PM IST</span>
+          <span>
+            {compact ? "10 am – 6 pm IST" : "Contact hours · 10 AM to 6 PM IST"}
+          </span>
           <a href={"mailto:" + c.email}>
             <Mail />
             {c.email}
           </a>
         </div>
-        {Object.entries(columns).map(([heading, links]) => (
-          <div key={heading}>
-            <h3>{heading}</h3>
-            {Object.entries(links).map(([label, url]) => (
-              <Link key={label} to={url}>
-                {label}
-              </Link>
-            ))}
+        {compact ? (
+          <div className="footer-directory">
+            <div className="footer-grid">{directory}</div>
           </div>
-        ))}
+        ) : (
+          directory
+        )}
       </div>
-      <div className="closing-base">
-        <span>
-          © {new Date().getFullYear()} Jagannatha Centre for Art &amp; Culture
-        </span>
-        <Link to="/sitemap">Sitemap</Link>
-        <Link to="/categories">Categories</Link>
-        <Link to="/email-preferences">Email preferences</Link>
-        <Link to="/feedback">Feedback</Link>
-        <Link to="/faq">Frequently Asked Questions</Link>
-        <Link to="/privacy-policy">Privacy Policy</Link>
-        <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
-        <button
-          onClick={() => {
-            document
-              .querySelector<HTMLElement>("header a")
-              ?.focus({ preventScroll: true });
-            window.scrollTo({
-              top: 0,
-              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-                ? "instant"
-                : "smooth",
-            });
-          }}
-        >
-          Back to top <ArrowUp />
-        </button>
-      </div>
+      {compact ? (
+        <div className="closing-base">
+          <span>© {new Date().getFullYear()} JCAC Mysuru</span>
+          <Link to="/sitemap">Sitemap</Link>
+          <Link to="/faq">FAQ</Link>
+          <Link to="/privacy-policy">Privacy</Link>
+          <Link to="/terms-and-conditions">Terms</Link>
+          <button
+            aria-label="Back to top"
+            onClick={() => {
+              document
+                .querySelector<HTMLElement>("header a")
+                ?.focus({ preventScroll: true });
+              window.scrollTo({
+                top: 0,
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              });
+            }}
+          >
+            <ArrowUp />
+          </button>
+        </div>
+      ) : (
+        <div className="closing-base">
+          <span>
+            © {new Date().getFullYear()} Jagannatha Centre for Art &amp; Culture
+          </span>
+          <Link to="/sitemap">Sitemap</Link>
+          <Link to="/categories">Categories</Link>
+          <Link to="/email-preferences">Email preferences</Link>
+          <Link to="/feedback">Feedback</Link>
+          <Link to="/faq">Frequently Asked Questions</Link>
+          <Link to="/privacy-policy">Privacy Policy</Link>
+          <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <button
+            onClick={() => {
+              document
+                .querySelector<HTMLElement>("header a")
+                ?.focus({ preventScroll: true });
+              window.scrollTo({
+                top: 0,
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              });
+            }}
+          >
+            Back to top <ArrowUp />
+          </button>
+        </div>
+      )}{" "}
     </footer>
   );
 }

@@ -23,7 +23,13 @@ export function Program({ rows }: { rows: Item[] }) {
           <img loading="lazy" src={current.image} alt={current.title} />
           <div>
             <h3>{current.title}</h3>
-            {current.schedule}
+            <span className="study-times">
+              {current.schedule
+                .split(/( · | \| )/)
+                .map((part: string, i: number) => (
+                  <span key={i}>{part}</span>
+                ))}
+            </span>
             <br />
             Ages {current.age}+ · ₹{current.fee} per month
             <Link to={href("courses", current)}>Explore course ↗</Link>

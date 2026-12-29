@@ -1,18 +1,30 @@
 .utt-head {
   text-align: center;
-  padding: clamp(32px, 4vw, 78px) 4%;
-  background: #fffaf5 url(/brands/uttarayana.png) no-repeat 94% center;
-  background-size: auto 64%;
+  padding: clamp(24px, 3vw, 48px) 4%;
+  background: #fff;
 }
-.utt-head h1 {
-  font:
-    600 clamp(42px, 4.4vw, 86px)/1.08 "Cormorant Garamond",
-    serif;
-  letter-spacing: -0.04em;
-  margin: 10px auto 0;
+.utt-head h1.festival-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: .2em;
+  color: #080808;
+  font: 400 clamp(34px, 12.5vw, 76px)/1 "Bebas Neue", sans-serif;
+  letter-spacing: 0;
+  margin: 0 auto;
 }
-.utt-head em {
-  color: var(--wine);
+.utt-head .festival-title img {
+  width: 4.1em;
+  height: auto;
+  margin-bottom: -.18em;
+}
+.utt-head .festival-title + small {
+  display: block;
+  margin-top: clamp(14px, 4.5vw, 25px);
+  color: #70243b;
+  font: 700 clamp(10px, 2.8vw, 15px)/1.5 Montserrat, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
 }
 .utt {
   --accent: #ffda78;
@@ -54,7 +66,7 @@
   object-fit: cover;
 }
 .utt-arts b {
-  font: 600 clamp(22px, 2vw, 36px) "Cormorant Garamond";
+  font: 400 clamp(22px, 2vw, 36px) "Bebas Neue";
   text-align: left;
   padding: 10px 0 10px 16px;
 }
@@ -218,7 +230,7 @@
   font-size: 14px;
 }
 .utt-info h2 {
-  font: 700 clamp(23px, 1.85vw, 34px)/1.06 "Cormorant Garamond";
+  font: 400 clamp(23px, 1.85vw, 34px)/1.06 "Bebas Neue";
   margin: 0;
   letter-spacing: -0.025em;
 }

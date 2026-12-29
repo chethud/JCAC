@@ -4,6 +4,7 @@ import embla from "embla-carousel-react";
 import {
   ArrowRight,
   ArrowLeft,
+  House,
   Menu,
   Search,
   X,
@@ -88,6 +89,19 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
         }}
       >
         {logo}
+        <Link
+          className="home-shortcut"
+          to="/"
+          aria-label="Home"
+          aria-current={path === "/" ? "page" : undefined}
+          onClick={() => {
+            toggle(false);
+            expand("");
+            window.scrollTo(0, 0);
+          }}
+        >
+          <House size={20} aria-hidden="true" />
+        </Link>
         <Link id="search" aria-label="Search" to="/search">
           <Search size={20} />
         </Link>
