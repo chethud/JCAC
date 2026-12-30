@@ -10,6 +10,12 @@ html:has(#film-intro[open]){overflow:hidden}
 <dialog id="film-intro" aria-label="Loading JCAC homepage"><img alt="JCAC" src="/brands/jcac.png"></dialog>
 <script>
 {
+  if (!location.pathname.startsWith("/design-preview")) {
+    let theme;
+    try { theme = localStorage.getItem("jcac-theme"); } catch {}
+    document.documentElement.dataset.theme = theme === "dark" || theme === "light"
+      ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
   const intro = document.getElementById("film-intro");
   if (location.pathname === "/" && intro.showModal && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     intro.showModal();

@@ -1,0 +1,92 @@
+.journey {
+  --edge: clamp(24px, 5vw, 110px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  min-height: 100dvh;
+  background: #211913;
+  color: #fffaf0;
+  font: 500 14px/1.5 "Montserrat Variable", sans-serif;
+}
+.journey :is(button,a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  min-height: 44px;
+  text-decoration: none;
+}
+.journey :is(button,a):hover { color: #ffdbad }
+.journey-scene,.journey-scene img,.journey-scene:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.journey-scene { z-index: -1; overflow: hidden; touch-action: pan-y pinch-zoom }
+.journey-scene img { object-fit: cover; transition: opacity .85s; }
+.journey-scene img[aria-hidden=true] { opacity: 0 }
+.journey-scene:after {
+  content: "";
+  background: linear-gradient(#100b079e,transparent 31%,transparent 49%,#100904a6),
+              radial-gradient(ellipse at bottom left,#170e07ab,transparent 64%);
+}
+.journey-top,.journey-bottom,.journey-controls { display:flex; align-items:center }
+.journey-top { padding: clamp(20px,4vh,54px) var(--edge); gap: 3vw }
+.journey-top img { width: clamp(150px,15vw,245px); margin-right:auto }
+.journey-time { position:absolute; left:50%; transform:translateX(-50%); font-size:12px; letter-spacing:.08em; text-transform:uppercase }
+.journey-time span { margin:0 6px }
+.journey-bottom { align-items:flex-end; justify-content:space-between; padding: 4rem var(--edge) 8vh }
+.journey-copy > div { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.22em }
+.journey-copy h1 {
+  font: normal clamp(100px,11vw,220px)/1.08 Georgia,serif;
+  color: inherit;
+  text-transform:none;
+  letter-spacing:-.055em;
+  margin: .04em 0 .18em -.04em;
+}
+.journey-copy a { border-bottom:1px solid #fff9; gap:24px }
+.journey-controls { gap:16px; font-size:12px; font-variant-numeric: tabular-nums }
+.journey-controls > button { width:48px; height:48px; border:1px solid #fff8; border-radius:50%; justify-content:center }
+.journey-controls > button:hover { background:#fff2 }
+.journey-controls svg { width:20px; stroke-width:1.5 }
+.journey-track { display:flex; width:clamp(128px,13vw,260px) }
+.journey-track button { flex:1 }
+.journey-track button:after { content:""; background:#fff5; width:100%; height:2px }
+.journey-track button[aria-pressed=true]:after,.journey-track button:hover:after { background:white }
+.journey dialog { position:fixed; inset:0; max-width:none; max-height:none; border:0; padding:0; margin:auto }
+.journey dialog::backdrop { background:#110a07aa; backdrop-filter:blur(8px) }
+.journey .journey-menu { margin-right:0; width:min(480px,100vw); height:100dvh; background:#fffaf2; color:#361f1b }
+.journey-menu > div { display:grid; padding:32px 9% }
+.journey-menu button { justify-self:end; margin-bottom:7vh }
+.journey-menu a { font:clamp(24px,4vw,32px) Georgia,serif; padding:18px 0; border-bottom:1px solid #35191326; justify-content:space-between }
+.journey .journey-menu :is(a,button):hover { color:#941e3d }
+.journey .journey-film { background:#100e0d; color:white; width:100vw; height:100dvh }
+.journey-film button { position:absolute; top:1vh; right:4vw; z-index:1 }
+.journey-film video { width:100%; height:100%; object-fit:contain; padding-top:54px }
+@media(max-width:800px) {
+  .journey-top { font-size:12px; gap:18px }
+  .journey-top img { width:min(42vw,164px) }
+  .journey-top button:last-child { font-size:0; gap:0 }
+  .journey-time { display:none }
+  .journey-bottom { flex-direction:column; align-items:stretch; gap:10vh; padding-bottom:5vh }
+  .journey-copy h1 { font-size:21vw }
+  .journey-controls { justify-content:space-between; gap:10px }
+  .journey-track { flex:1 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .journey-copy { animation:journey-rise .65s ease-out }
+  .journey-scene img[aria-hidden=false] { animation:journey-drift 18s ease-out both }
+  @keyframes journey-rise { from { opacity:0; transform:translateY(12px) } }
+  @keyframes journey-drift { from { transform:scale(1.045) } }
+}
+@media(prefers-reduced-motion:reduce) { .journey-scene img { transition:none } }
+@media (max-width:800px) {
+  .journey .journey-top { gap:12px; padding-inline:4vw }
+  .journey .journey-top button { flex:none; white-space:nowrap; gap:6px }
+  .journey .journey-top button:last-child { font-size:0; gap:0; width:34px; justify-content:center }
+  .journey .journey-top button:last-child svg { flex:none }
+}

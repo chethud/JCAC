@@ -21,6 +21,7 @@ export default {
       : [];
     return {
       beforeFiles: [
+        { source: "/design-preview", destination: "/web-build/shell.html" },
         ...[
           "events",
           "academy",

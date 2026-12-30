@@ -1,7 +1,7 @@
 .supporters { margin-block: 2rem; min-width: 0; }
 .supporter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
 .supporter-heading h2 { margin: 0; }
-.supporter-heading button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; padding: 0; color: #741535; cursor: pointer; }
+.supporter-heading button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; padding: 0; color: var(--theme-accent, #741535); cursor: pointer; }
 .supporter-window:hover .supporter-track, .supporters:has(button:focus-visible) .supporter-track { animation-play-state: paused; }
 .supporter-window { background: white; border-radius: 1rem; overflow: hidden; }
 .supporter-track { display: flex; width: max-content; animation: supporter-scroll 48s linear infinite; }
@@ -14,7 +14,7 @@
   .supporter-track img { width: 40%; margin: 10px 0; }
   .supporter-track > div[aria-hidden="true"], .supporter-heading button { display: none; }
 }
-.supporter-track img[alt="Sankalp"] { background: #34151f; padding: 12px; border-radius: 8px; }
+.supporter-track img[alt="Sankalp"] { background: var(--theme-panel, #34151f); padding: 12px; border-radius: 8px; }
 .supporter-list {
   width: 100%;
   table-layout: fixed;

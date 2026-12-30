@@ -8,21 +8,6 @@
 .empty-month {
   display: none;
 }
-.academy-plan .aaroha-notes {
-  color: #fff8ef;
-  border-color: #ffffff42;
-}
-.academy-plan .aaroha-notes summary {
-  color: var(--accent);
-}
-.aaroha-notes summary {
-  min-height: 44px;
-  line-height: 1.5;
-  padding-block: 10px;
-}
-.aaroha-notes {
-  padding-block: 8px;
-}
 @media (max-width: 900px) {
   html {
     scroll-padding-top: 92px;
@@ -210,12 +195,6 @@
   }
   .aaroha-tutor {
     gap: 6px;
-  }
-  .aaroha-notes {
-    margin: 12px 0 20px;
-  }
-  .academy-plan .aaroha-notes {
-    margin-top: 0;
   }
   .month-controls {
     display: grid;

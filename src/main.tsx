@@ -56,6 +56,12 @@ function Public() {
 }
 const client = new QueryClient();
 async function start() {
+  if (location.pathname.replace(/\/$/, "") === "/design-preview") {
+    const { default: DesignPreview } = await import("./DesignPreview");
+    document.title = "JCAC · Art and Culture in Mysuru";
+    createRoot(document.getElementById("root")!).render(<DesignPreview />);
+    return;
+  }
   if (
     document.getElementById("root")?.firstChild &&
     !location.pathname.startsWith("/admin")
@@ -86,6 +92,7 @@ import "./navigation.css";
 import "./schedule.css";
 
 import "./mobile.css";
+import "./theme.css";
 
 if ("serviceWorker" in navigator)
   navigator.serviceWorker

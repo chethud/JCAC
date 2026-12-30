@@ -259,7 +259,7 @@ body img.programme-mark {
     400 clamp(31px, 3vw, 50px)/1.1 "Bebas Neue",
     serif;
   letter-spacing: -0.04em;
-  color: #351a23;
+  color: var(--theme-panel, #351a23);
 }
 .visit-keys h2:after {
   content: "";
@@ -277,7 +277,7 @@ body img.programme-mark {
   text-align: left;
   padding: 16px 0;
   font-size: clamp(14px, 1.13vw, 20px);
-  color: #411b2b;
+  color: var(--theme-panel, #411b2b);
   min-width: 0;
 }
 .visit-keys button:nth-of-type(2),
@@ -303,7 +303,7 @@ body img.programme-mark {
   padding: 20px;
   border-radius: 18px;
   color: white;
-  background: linear-gradient(110deg, #54112e 10%, #7d2645);
+  background: linear-gradient(110deg, var(--theme-accent, #54112e) 10%, var(--theme-accent, #7d2645));
 }
 .visit-keys time {
   display: grid;
@@ -389,7 +389,7 @@ body img.programme-mark {
   width: min(92vw, 520px);
   border: none;
   border-radius: 24px;
-  color: #32141d;
+  color: var(--theme-panel, #32141d);
   background: #fffaf5;
   max-height: 85dvh;
 }
@@ -566,11 +566,6 @@ body img.programme-mark {
 }
 
 .aaroha-tutor,
-.aaroha-notes {
-  margin: 24px 0;
-  padding: 20px 0;
-  border-block: 1px solid var(--line);
-}
 .aaroha-tutor {
   display: flex;
   align-items: center;
@@ -586,15 +581,6 @@ body img.programme-mark {
 }
 .aaroha-tutor h3 {
   margin-top: 8px;
-}
-.aaroha-notes summary {
-  cursor: pointer;
-  color: var(--wine);
-  font-weight: 600;
-}
-.aaroha-notes p {
-  max-width: 75ch;
-  margin: 12px 0;
 }
 
 .jcac-film > button {
@@ -638,7 +624,7 @@ dialog.film-player {
   min-height: 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #16090e;
+  background: var(--theme-panel, #16090e);
 }
 .inline-film video {
   position: absolute;
@@ -738,7 +724,7 @@ dialog.film-player {
   display: none;
 }
 .mast nav > div.selected > a {
-  background: #771638;
+  background: var(--theme-accent, #771638);
   color: white;
   border-radius: 20px;
   padding: 7px 12px;
@@ -753,7 +739,7 @@ dialog.film-player {
     height: 44px;
     margin-left: auto;
     color: white;
-    background: #771638;
+    background: var(--theme-accent, #771638);
     border-radius: 50%;
   }
   .mast #search { margin-left: 0; }
@@ -781,7 +767,7 @@ dialog.film-player {
   aspect-ratio: 16 / 9;
   border: 0;
   border-radius: clamp(14px, 1.6vw, 32px);
-  background: #16090e;
+  background: var(--theme-panel, #16090e);
 }
 .featured-film > .featured-links {
   display: flex;
@@ -802,7 +788,7 @@ dialog.film-player {
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 14px;
-    background: #16090e;
+    background: var(--theme-panel, #16090e);
   }
   .featured-player iframe {
     position: absolute;
@@ -1004,7 +990,7 @@ dialog.film-player {
   padding: 11px 16px;
   min-height: 44px;
   border-radius: 24px;
-  background: #771638;
+  background: var(--theme-accent, #771638);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -1015,5 +1001,5 @@ dialog.film-player {
   line-height: 1;
 }
 .mast #links-spaces > a[href="/venue-hire/enquiry"]:is(:hover, :focus-visible) {
-  background: #541529;
+  background: var(--theme-hover, #541529);
 }

@@ -27,7 +27,7 @@ dialog.opening-popup {
   height: 40px;
   border-radius: 50%;
   background: #fffaf5;
-  color: #661933;
+  color: var(--theme-accent, #661933);
   box-shadow: 0 1px 8px #35131e38;
   font: 26px/1 sans-serif;
   cursor: pointer;
@@ -62,7 +62,7 @@ dialog.opening-popup {
   font:
     600 1.6rem/1.15 Georgia,
     serif;
-  color: #661933;
+  color: var(--theme-accent, #661933);
 }
 .notice-copy p {
   margin: 0;
@@ -71,7 +71,7 @@ dialog.opening-popup {
 }
 .notice-copy span {
   justify-self: start;
-  background: #661933;
+  background: var(--theme-accent, #661933);
   color: white;
   font-size: 14px;
   padding: 12px 20px;

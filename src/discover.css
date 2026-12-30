@@ -1,0 +1,72 @@
+main.home #discover {
+  --mast-height: 82px;
+  --frame: calc((100svh - var(--mast-height)) * .82);
+  --pin: calc(var(--mast-height) + (100svh - var(--mast-height) - var(--frame)) / 2);
+  height: calc(5 * var(--frame));
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: var(--pin);
+}
+.discover-window {
+  position: sticky;
+  top: var(--pin);
+  margin-inline: clamp(12px, 4vw, 80px);
+  border-radius: clamp(16px, 2vw, 30px);
+  height: var(--frame);
+  overflow: clip;
+  background: #201717;
+  color: white;
+  touch-action: pan-y pinch-zoom;
+}
+#discover-title {
+  position:absolute;
+  z-index:1;
+  top: 7%;
+  left: var(--pad);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  pointer-events:none;
+  margin:0;
+  color:white;
+  font-size:clamp(44px,5.7vw,92px);
+  line-height:1;
+}
+#discover-title > span {
+  font:650 clamp(11px,1.1vw,16px)/1.3 "Montserrat Variable",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+}
+.discover-track { display:flex; height:100% }
+.discover-track a {
+  position:relative;
+  isolation:isolate;
+  flex:0 0 100%;
+  display:flex;
+  align-items:end;
+  padding:0 var(--pad) 9svh;
+  color:white;
+  text-decoration:none;
+}
+.discover-track a:focus-visible { outline:3px solid var(--gold); outline-offset:-6px }
+.discover-track img,.discover-track a:after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:0;
+  z-index:-1;
+}
+.discover-track a:after { content:""; background:linear-gradient(#100907a6,transparent 40%,transparent 49%,#100907d9) }
+.discover-track h3 { font-size:clamp(56px,7vw,128px); line-height:1; margin:0 0 8px }
+.discover-track svg { display:inline; vertical-align:middle }
+@media(max-width:700px) {
+  .discover-track a { padding-bottom:120px }
+  .discover-track a:first-child img { object-position:62% center }
+  #discover-title { gap:10px }
+}
+@media(max-height:500px) {
+  .discover-track h3 { font-size:42px }
+  .discover-track a { padding-bottom:24px }
+}

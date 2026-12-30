@@ -1,12 +1,13 @@
 import { filmUrl } from "./film";
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import embla from "embla-carousel-react";
 import {
   ArrowRight,
   ArrowLeft,
   House,
   Menu,
+  Moon,
+  Sun,
   Search,
   X,
   MapPin,
@@ -29,6 +30,24 @@ export const logo = (
     />
   </Link>
 );
+function ThemeSwitch() {
+  const [dark, setDark] = useState(() =>
+    typeof document !== "undefined" && document.documentElement.dataset.theme === "dark"
+  );
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  return (
+    <button type="button" className="theme-switch" aria-label={label} title={label}
+      onClick={() => {
+        const theme = dark ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        setDark(!dark);
+        try { localStorage.setItem("jcac-theme", theme); } catch { /* Storage unavailable */ }
+      }}>
+      <Moon size={18} aria-hidden="true" />
+      <Sun size={19} aria-hidden="true" />
+    </button>
+  );
+}
 export function Header({ data, path }: { data: Catalog; path: string }) {
   const [open, toggle] = useState(false),
     [i, set] = useState(0);
@@ -107,6 +126,7 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
         >
           <House size={20} aria-hidden="true" />
         </Link>
+        <ThemeSwitch />
         <Link id="search" aria-label="Search" to="/search">
           <Search size={20} />
         </Link>
@@ -215,191 +235,69 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
     </>
   );
 }
-export function Hero({ slides }: { slides: Item[] }) {
-  const [ref, api] = embla({
-    loop: true,
-    duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 32,
-  });
-  const [i, set] = useState(0);
-  const [outside, setOutside] = useState(false);
-  const [focus, setFocus] = useState(false);
-  const [reduced, reduce] = useState(false);
-  const stopped = outside || focus || reduced;
+export function Hero({ poster }: { poster?: string }) {
   const film = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const video = film.current;
     if (!video) return revealHome();
-    if (stopped) video.pause();
-    else video.play().catch((error) => {
-      if (error.name !== "AbortError") {
-        setPlaying(false);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = true;
+    function update() {
+      if (!video) return;
+      if (motion.matches || !visible || document.hidden) {
+        video.pause();
         revealHome();
+      } else {
+        video.play().catch(revealHome);
       }
-    });
-  }, [stopped]);
-  useEffect(() => {
-    if (!api || stopped || slides.length < 2) return;
-    const timer = window.setTimeout(() => api.scrollNext(), 5000);
-    return () => window.clearTimeout(timer);
-  }, [api, stopped, slides.length, i]);
-  useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => reduce(media.matches);
-    update();
-    media.addEventListener("change", update);
-    const observer = new IntersectionObserver(([entry]) =>
-      setOutside(!entry.isIntersecting),
-    );
-    if (api) observer.observe(api.rootNode());
-    const select = () => set(api?.selectedScrollSnap() || 0);
-    api?.on("select", select);
-    return () => {
-      api?.off("select", select);
-      observer.disconnect();
-      media.removeEventListener("change", update);
-    };
-  }, [api]);
-  useEffect(() => {
-    if (!api || reduced || slides.length < 2) return;
-    const images = api.slideNodes().map((node) => node.querySelector("img"));
-    function depth() {
-      if (!api) return;
-      const progress = api.scrollProgress();
-      api.scrollSnapList().forEach((snap, index) => {
-        const delta = progress - snap;
-        const relative = (delta - Math.round(delta)) * slides.length;
-        images[index]?.style.setProperty(
-          "--drift",
-          String(Math.max(-1, Math.min(1, relative)) * 36) + "%",
-        );
-      });
     }
-    depth();
-    api.on("scroll", depth).on("reInit", depth);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(video);
+    motion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    update();
     return () => {
-      api.off("scroll", depth).off("reInit", depth);
-      images.forEach((img) => img?.style.removeProperty("--drift"));
+      observer.disconnect();
+      motion.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
     };
-  }, [api, reduced, slides.length]);
+  }, []);
   return (
-    <div
-      className="hero"
-      data-film={playing}
-      data-still={stopped}
-      onPointerMove={(e) => {
-        if (reduced || e.pointerType !== "mouse") return;
-        const el = e.currentTarget,
-          box = el.getBoundingClientRect();
-        el.style.setProperty(
-          "--pan-x",
-          ((e.clientX - box.left) / box.width - 0.5) * -24 + "px",
-        );
-        el.style.setProperty(
-          "--pan-y",
-          ((e.clientY - box.top) / box.height - 0.5) * -16 + "px",
-        );
-      }}
-      onPointerLeave={(e) => {
-        e.currentTarget.style.removeProperty("--pan-x");
-        e.currentTarget.style.removeProperty("--pan-y");
-      }}
-      ref={ref}
-      onFocus={(e) => setFocus(e.target.matches(":focus-visible"))}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false);
-      }}
-    >
-      <div className="flex">
-        {slides.map((r, j) => (
-          <article key={r.slug} inert={i !== j}>
-            <img
-              loading={j ? "lazy" : "eager"}
-              fetchPriority={j ? "low" : "high"}
-              alt=""
-              srcSet={
-                /^\/images\/\d+\.webp$/.test(r.image)
-                  ? r.image.replace(".webp", "-sm.webp") +
-                    " 720w, " +
-                    r.image +
-                    " 1920w"
-                  : undefined
-              }
-              sizes="(max-width: 760px) 100vw, 100vw"
-              src={r.image}
-            />
-            <div>
-              <small>Where tradition meets creativity</small>
-              <h1 className={r.slug === "centre" ? "centre-tag" : undefined}>
-                {r.title.split("\n").map((line, k) => (
-                  <span key={k}>
-                    {line.split(" ").map((word, n) => (
-                      <i
-                        key={n}
-                        style={{
-                          animationDelay: 0.08 + k * 0.18 + n * 0.075 + "s",
-                        }}
-                      >
-                        {word}{" "}
-                      </i>
-                    ))}
-                  </span>
-                ))}
-              </h1>
-              <p>{r.body}</p>
-              <div className="actions">
-                <Link className="btn" to="/events">
-                  Explore Events <ArrowRight />
-                </Link>
-                <Link to="/about">Discover JCAC ↗</Link>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-      {filmUrl && !reduced && (
-        <video
-          className="hero-film"
-          ref={film}
-          src={filmUrl}
-          muted
-          playsInline
-          onLoadedMetadata={(e) => {
-            e.currentTarget.currentTime = 5;
-          }}
-          onEnded={(e) => {
-            const video = e.currentTarget;
-            video.currentTime = 5;
-            if (!stopped) video.play().catch(() => setPlaying(false));
-          }}
-          aria-hidden="true"
-          onPlaying={() => { setPlaying(true); requestAnimationFrame(revealHome); }}
-          onError={() => { setPlaying(false); revealHome(); }}
-        />
-      )}
-      {slides.length > 1 && (
-        <>
-          <div className="controls">
-            <button
-              aria-label="Previous slide"
-              onClick={() => api?.scrollPrev()}
-            >
-              <ArrowLeft />
-            </button>
-            {slides.map((r, j) => (
-              <button
-                key={r.slug}
-                aria-label={"Slide " + (j + 1)}
-                aria-current={i === j}
-                onClick={() => api?.scrollTo(j)}
-              />
-            ))}
-            <button aria-label="Next slide" onClick={() => api?.scrollNext()}>
-              <ArrowRight />
-            </button>
-          </div>
-        </>
-      )}
+    <div className="home-feature">
+      <video
+        ref={film}
+        src={filmUrl}
+        poster={poster}
+        muted
+        playsInline
+        aria-hidden="true"
+        onLoadedMetadata={e => { e.currentTarget.currentTime = 5; }}
+        onEnded={e => {
+          e.currentTarget.currentTime = 5;
+          e.currentTarget.play().catch(revealHome);
+        }}
+        onPlaying={() => requestAnimationFrame(revealHome)}
+        onError={revealHome}
+      />
+      <Link className="home-feature-panel" to="/about" aria-label="Discover Jagannatha Centre for Art & Culture">
+        <span className="home-feature-eyebrow">Mysuru</span>
+        <span className="home-feature-stage">
+          <img
+            src="/images/hero-sculpture.webp"
+            alt="Carved stone sculpture at Jagannatha Centre for Art & Culture"
+            loading="eager"
+          />
+        </span>
+        <span className="home-feature-meta">
+          <strong>Art &amp; Culture</strong>
+          <span className="home-feature-cta">
+            Our story <ArrowRight size={14} aria-hidden="true" />
+          </span>
+        </span>
+      </Link>
     </div>
   );
 }

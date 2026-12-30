@@ -51,6 +51,7 @@ const server = await createServer({
             req.url = "/api/status?code=" + path.slice(1);
             return next();
           }
+          if (path === "/design-preview") return next();
           if (path === "/offline") {
             req.url = "/offline.html";
             return next();

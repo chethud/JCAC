@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   CalendarDays,
+  BookOpen,
+  ChevronDown,
   Clock3,
   Heart,
   Search,
@@ -16,16 +18,22 @@ const days = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(
 export function AdmissionNotes() {
   return (
     <details className="aaroha-notes">
-      <summary>General rules, fees and registration</summary>
+      <summary>
+        <BookOpen aria-hidden="true" />
+        General rules, fees and registration
+        <ChevronDown aria-hidden="true" />
+      </summary>
       <p>
         Beginner, intermediate and advanced levels are available. Only Kathak
         and Bharatanatyam offer a choice of batches.
       </p>
-      {rules.map(rule => (
-        <div key={rule.title}>
-          <h3>{rule.title}</h3>
-          <ul>{rule.points.map(point => <li key={point}>{point}</li>)}</ul>
-        </div>
+      {rules.map((rule, index) => (
+        <details key={rule.title} open={index === 0}>
+          <summary>{rule.title}<span aria-hidden="true" /></summary>
+          <ul>
+            {rule.points.map(point => <li key={point}><bdi>{point}</bdi></li>)}
+          </ul>
+        </details>
       ))}
     </details>
   );

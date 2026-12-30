@@ -313,7 +313,7 @@ export function Enquiry({
       : new URLSearchParams(window.location.search).get("space") || "";
   const [draft, set] = useState("");
   const [status, setStatus] = useState("");
-  const consent = useEnquiryConsent(false, true);
+  const consent = useEnquiryConsent();
   const sending = status === "Sending…";
   return (
     <form

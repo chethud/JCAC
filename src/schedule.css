@@ -21,14 +21,14 @@
 .utt-head .festival-title + small {
   display: block;
   margin-top: clamp(14px, 4.5vw, 25px);
-  color: #70243b;
+  color: var(--theme-accent, #70243b);
   font: 700 clamp(10px, 2.8vw, 15px)/1.5 Montserrat, sans-serif;
   text-transform: uppercase;
   letter-spacing: .1em;
 }
 .utt {
   --accent: #ffda78;
-  background: #211019;
+  background: var(--theme-panel, #211019);
   color: #fff9ee;
   padding: 38px 5% 90px;
   font-size: 15px;
@@ -52,7 +52,7 @@
   border-radius: 16px;
   overflow: hidden;
   border-bottom: 4px solid var(--accent);
-  background: #391e2a;
+  background: var(--theme-panel, #391e2a);
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -94,7 +94,7 @@
 .utt-days button,
 .utt-tools button {
   background: #fffaf6;
-  color: #371223;
+  color: var(--theme-panel, #371223);
   border-radius: 10px;
   padding: 12px 22px;
   font-weight: 600;
@@ -108,7 +108,7 @@
 .utt-arts button:hover,
 .utt-tools button:hover {
   background: var(--accent);
-  color: #351023;
+  color: var(--theme-panel, #351023);
 }
 .utt-layout {
   grid-template-columns: clamp(200px, 17vw, 310px) minmax(0, 1fr);
@@ -127,7 +127,7 @@
   text-decoration: underline;
 }
 .utt-search {
-  border: 1px solid #795766;
+  border: 1px solid var(--theme-muted, #795766);
   border-radius: 10px;
   padding: 0 12px;
 }
@@ -154,7 +154,7 @@
   color: white;
 }
 .utt-filters details {
-  border-top: 1px solid #634351;
+  border-top: 1px solid var(--theme-muted, #634351);
 }
 .utt-filters summary {
   justify-content: space-between;
@@ -179,7 +179,7 @@
 .utt article {
   border-radius: 22px;
   background: #fffaf6;
-  color: #29121c;
+  color: var(--theme-panel, #29121c);
   padding: 9px;
   display: flex;
   flex-direction: column;
@@ -195,7 +195,7 @@
 }
 .utt-image > *:not(img) {
   position: absolute;
-  color: #2b0e1c;
+  color: var(--theme-panel, #2b0e1c);
   font-weight: 600;
   border-radius: 9px;
   padding: 6px 10px;
@@ -238,7 +238,7 @@
   font-size: 14px;
   line-height: 1.45;
   margin: 0 0 10px;
-  color: #705460;
+  color: var(--theme-muted, #705460);
 }
 .utt-info .utt-foot {
   margin-top: auto;
@@ -270,7 +270,7 @@
   border: 0;
   border-radius: 20px;
   background: #fffaf6;
-  color: #331321;
+  color: var(--theme-panel, #331321);
   padding: 0;
 }
 .utt dialog::backdrop {
@@ -521,5 +521,5 @@
 .utt-image img[src="/brands/uttarayana-white.png"] {
   object-fit: contain;
   padding: 2.8rem 15%;
-  background: #54172b;
+  background: var(--theme-panel, #54172b);
 }

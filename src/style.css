@@ -4,7 +4,7 @@
 @import "@fontsource/allura/latin-400.css";
 @import "@fontsource/great-vibes/latin-400.css";
 :root {
-  --wine: #661933;
+  --wine: var(--theme-accent, #661933);
   --ink: #301318;
   --cream: #faf6ed;
   --gold: #e6c895;
@@ -119,7 +119,7 @@ aside a,
   justify-content: center;
 }
 .btn:hover {
-  background: #441024;
+  background: var(--theme-hover, #441024);
   text-decoration: none;
   transform: translateY(-2px);
 }
@@ -357,13 +357,13 @@ dialog .actions {
 }
 .banner {
   background:
-    linear-gradient(90deg, #240d17df, #240d1726),
+    linear-gradient(90deg, var(--banner-shade-df, #240d17df), var(--banner-shade-26, #240d1726)),
     url(/images/35.webp) center 66% / cover;
   color: white;
 }
 @media (max-width: 700px) {
   .banner {
-    background-image: linear-gradient(90deg, #240d17d9, #240d1733), url(/images/35-sm.webp);
+    background-image: linear-gradient(90deg, var(--banner-shade-d9, #240d17d9), var(--banner-shade-33, #240d1733)), url(/images/35-sm.webp);
   }
 }
 footer {
@@ -586,4 +586,4 @@ textarea {
 
 .banner .crumbs .page-back + a::before {content:none}
 
-.schedule-back {padding:12px 6vw; color:#741535; font-weight:600}
+.schedule-back {padding:12px 6vw; color:var(--theme-accent, #741535); font-weight:600}

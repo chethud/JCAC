@@ -10,7 +10,7 @@ export async function sendEnquiry(kind: string, fields: Record<string,string>, c
   return response.ok && (await response.json()).success === true;
 }
 
-export function useEnquiryConsent(minor = false, whatsapp = false) {
+export function useEnquiryConsent(minor = false) {
   const [agreement, setAgreement] = useState("");
   const scope = minor ? "guardian" : "self";
   const agreed = agreement === scope;
@@ -19,7 +19,13 @@ export function useEnquiryConsent(minor = false, whatsapp = false) {
       <input type="checkbox" required checked={agreed}
         onChange={e => setAgreement(e.target.checked ? scope : "")} />
       <span>
-        {minor ? "I am the parent or guardian and agree to share the student’s and my details" : "I agree to share my details"} with JCAC via Web3Forms{whatsapp ? " or WhatsApp, depending on my choice," : ""} so JCAC can respond to this enquiry.
+        {minor
+          ? "I am the student’s parent or guardian. I agree to share the student’s details and my own with JCAC"
+          : "I agree to share my information with JCAC"}{" "}
+        and accept the{" "}
+        <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">
+          <u>Terms and Conditions</u>
+        </a>.
       </span>
     </label>
   );

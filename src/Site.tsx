@@ -1,3 +1,4 @@
+import Discover from "./Discover";
 import VideoGallery from "./VideoGallery";
 import { withMedia } from "../lib/media";
 import { mapEmbedUrl } from "./mapEmbed";
@@ -40,7 +41,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <LazyMotion features={features}>
       <m.section
-        id={title === "Discover JCAC" ? "discover" : undefined}
         initial={{ y: 0 }}
         whileInView={{ y: 0 }}
         viewport={{ once: true }}
@@ -290,6 +290,7 @@ export default function Site({
             r.image ||
             (archive &&
               (r.category === "Music" ? "/images/10.webp" : "/images/21.webp"));
+          const badgeMark = archive || t === "venues";
           return (
             <div key={r.slug} className={r.featured ? "feature" : ""}>
               <Link to={href(t, r)}>
@@ -309,10 +310,10 @@ export default function Site({
                       src={photo}
                       alt={r.alt || ""}
                     />
-                    {archive && mark(r)}
+                    {badgeMark && mark(r)}
                   </figure>
                 )}
-                {!archive && mark(r)}
+                {!badgeMark && mark(r)}
                 <h3>{r.title}</h3>
               </Link>
               {info(t, r)}
@@ -751,7 +752,9 @@ export default function Site({
                 <h2>Teaching faculty</h2>
               </>
             )}
-            {d.faculty.map((f) => (
+            {d.faculty.filter((f) =>
+              p !== "/about/team" || f.title !== "Sylvester James (tentative)"
+            ).map((f) => (
               <div className="line teacher-row" key={f.slug}>
                 {f.image && <img width="130" src={f.image} alt={f.title} />}
                 <div>
@@ -912,51 +915,9 @@ export default function Site({
       <main className={home ? "home" : ""} tabIndex={-1}>
         {home ? (
           <>
-            {d.hero_slides.length > 0 && <Hero slides={d.hero_slides} />}
+            <Hero poster={d.hero_slides[0]?.image} />
             <Quick data={d} />
-            <Section title="Discover JCAC">
-              <div className="discover">
-                {[
-                  "Dance",
-                  "Music",
-                  "Theatre",
-                  "Art Exhibitions",
-                  "Workshops",
-                ].map((n, i) => (
-                  <Link
-                    key={n}
-                    to={
-                      [
-                        "/academy/dance",
-                        "/academy/music",
-                        "/gallery?category=Theatre",
-                        "/gallery?category=Exhibitions",
-                        "/workshops",
-                      ][i]
-                    }
-                  >
-                    <img
-                      loading="lazy"
-                      src={"/images/" + [24, 22, 28, 29, 26][i] + ".webp"}
-                      alt=""
-                    />
-                    <div>
-                      <h3>{n}</h3>
-                      {
-                        [
-                          "Classical movement",
-                          "Voice & instruments",
-                          "On stage",
-                          "In the gallery",
-                          "Learn by doing",
-                        ][i]
-                      }{" "}
-                      ↗
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </Section>
+            <Discover />
             <section className="culture-feature">
               <div>
                 <small>Explore by interest</small>
@@ -1022,7 +983,12 @@ export default function Site({
             )}
             <HomeEvents rows={d.events} />
             <Program rows={d.courses} />
-            <Section title="Our Spaces">{cards("venues")}</Section>
+            <Section title="Our Spaces">
+              {cards("venues", d.venues.map(venue => ({
+                ...venue,
+                body: homeVenueSummaries[venue.slug] ?? venue.body,
+              })))}
+            </Section>
             <WorkshopRail rows={d.workshops} />
             <Section title="Signature programmes">{cards("festivals")}</Section>
             <section className="inside" id="inside-jcac">
@@ -1090,3 +1056,9 @@ export default function Site({
     </>
   );
 }
+
+const homeVenueSummaries: Record<string, string> = {
+  vedika: "Enjoy live music, dance and theatre in an auditorium designed for clear sound.",
+  amphitheatre: "Watch open-air performances in the courtyard or on the rooftop.",
+  arterra: "Meet friends for coffee or a continental meal between performances.",
+};
