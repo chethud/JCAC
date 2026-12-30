@@ -36,7 +36,7 @@ export function directory(d: Catalog) {
   const tags: Record<string, Set<string>> = Object.create(null);
   for (const t of [...collections, "gallery_images"])
     for (const r of d[t] || []) {
-      const url = t === "gallery_images" ? "/gallery/" + r.album : href(t, r);
+      const url = t === "gallery_images" ? "/gallery/" + (r.album || "photos") : href(t, r);
       if (t !== "gallery_images") pages[url] = r.title;
       text[url] = [
         text[url],

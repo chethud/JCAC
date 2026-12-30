@@ -1,0 +1,79 @@
+html:has(.opening-popup[open]) {
+  overflow: hidden;
+}
+dialog.opening-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: none;
+  width: min(460px, 92vw);
+  max-height: 88dvh;
+  border-radius: 20px;
+  background: #fffaf5;
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 65px #14070c45;
+}
+.opening-popup::backdrop {
+  background: #200e18a6;
+}
+.opening-popup > button {
+  position: sticky;
+  top: 10px;
+  float: right;
+  margin: 10px 10px -50px 0;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fffaf5;
+  color: #661933;
+  box-shadow: 0 1px 8px #35131e38;
+  font: 26px/1 sans-serif;
+  cursor: pointer;
+}
+.notice-content {
+  background: #fffaf5;
+  color: #301318;
+  overflow-wrap: anywhere;
+}
+.notice-content > a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.notice-content img {
+  display: block;
+  width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+  border-radius: 0;
+}
+.notice-copy {
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+}
+.notice-copy:first-child {
+  padding-top: 54px;
+}
+.notice-copy h2 {
+  margin: 0;
+  font:
+    600 1.6rem/1.15 Georgia,
+    serif;
+  color: #661933;
+}
+.notice-copy p {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+.notice-copy span {
+  justify-self: start;
+  background: #661933;
+  color: white;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 24px;
+}

@@ -12,6 +12,27 @@ export const rooms = [
   "Avarana",
   "Kalyani",
 ];
+export const eventLinks = {
+  "Uttarayana Schedule": "/uttarayana",
+  Calendar: "/events/calendar",
+  "Past Events & Archives": "/events/past",
+};
+const multipurpose = ["Chittara", "Tandava", "Lasya", "Ambaka", "Navaranga", "Vistaara", "Avarana"];
+
+export const hireRooms: Record<string, string[]> = {
+  "/venue-hire/halls": multipurpose,
+  "/venue-hire/exhibitions": ["Chittara"],
+  "/venue-hire/amphitheatre": ["Angala", "Nakshathra", "Kalyani"],
+  "/venue-hire/residence": ["Avasa"],
+};
+export const hireLinks = {
+  Auditorium: "/venue-hire/auditorium",
+  "Multipurpose Halls": "/venue-hire/halls",
+  "Gallery Space": "/venue-hire/exhibitions",
+  "Amphitheatre": "/venue-hire/amphitheatre",
+  "Residence": "/venue-hire/residence",
+  "Venue Enquiry": "/venue-hire/enquiry",
+};
 export const nav: Record<string, Record<string, string>> = {
   "/": { Home: "/" },
   "/about": {
@@ -24,8 +45,10 @@ export const nav: Record<string, Record<string, string>> = {
   },
   "/programmes": {
     Programmes: "/programmes",
-    "JCAC Collective": "/programmes/collective",
-    "Events & Festivals": "/programmes/events-festivals",
+    "Events by JCAC": "/programmes/collective",
+    "Events by Others": "/events/guest",
+    Festivals: "/festivals",
+    ...eventLinks,
     Exhibitions: "/programmes/exhibitions",
     Workshops: "/workshops",
     "Artist Residencies": "/programmes/residencies",
@@ -36,36 +59,16 @@ export const nav: Record<string, Record<string, string>> = {
     Dance: "/academy/dance",
     Theatre: "/academy/theatre",
     "Visual Arts": "/academy/visual-arts",
-    "Workshops & Short Courses": "/academy/short-courses",
-  },
-  "/whats-on": {
-    "What’s On": "/whats-on",
-    "Uttarayana Schedule": "/uttarayana",
-    "JCAC Events": "/programmes/events-festivals",
-    "Guest Events": "/events/guest",
-    "Upcoming Events": "/events",
-    "Current Events": "/events/current",
-    Calendar: "/events/calendar",
-    "Past Events & Archives": "/events/past",
   },
   "/spaces": {
-    "Our Spaces": "/spaces",
+    "Our Facilities": "/spaces",
+    ...hireLinks,
     ...Object.fromEntries(rooms.map((n) => [n, "/spaces/" + n.toLowerCase()])),
   },
-  "/venue-hire": {
-    "Venue Hire": "/venue-hire",
-    Auditorium: "/venue-hire/auditorium",
-    "Multipurpose Halls": "/venue-hire/halls",
-    "Exhibition Spaces": "/venue-hire/exhibitions",
-    "Workshops & Studios": "/venue-hire/studios",
-    "Venue Enquiry": "/venue-hire/enquiry",
-  },
   "/gallery": {
-    Gallery: "/gallery",
-    "Art Collections": "/gallery/art",
-    "Photo Gallery": "/gallery/photos",
+    "Photo Gallery": "/gallery",
+    "All Photos": "/gallery/photos",
     "Video Gallery": "/gallery/videos",
-    "Events & Highlights": "/gallery/highlights",
   },
   "/support": {
     "Support JCAC": "/support",
@@ -74,17 +77,16 @@ export const nav: Record<string, Record<string, string>> = {
     "Collaborate With Us": "/support/collaborate",
     Volunteer: "/volunteer",
   },
-  "/visit": {
-    "Visit Us": "/visit",
+  "/spaces/arterra": { "Arterra Café": "/spaces/arterra" },
+  "/contact": {
+    "Contact Us": "/contact",
     "Venue map": "/visit/map",
     "Location & Directions": "/visit/location",
     "Opening Hours": "/visit/hours",
-    "Arterra Café": "/spaces/arterra",
     Facilities: "/visit/facilities",
     Feedback: "/feedback",
     "Visitor Information": "/visit/information",
   },
-  "/contact": { Contact: "/contact" },
 };
 export const routes: Record<string, string> = {
   ...Object.fromEntries(
@@ -92,6 +94,11 @@ export const routes: Record<string, string> = {
       Object.entries(group).map(([label, path]) => [path, label]),
     ),
   ),
+  "/events": "All Events",
+  "/events/current": "All Events",
+  "/gallery/art": "Art Collections",
+  "/gallery/highlights": "Events & Highlights",
+  "/academy/short-courses": "Workshops & Short Courses",
   "/faq": "Frequently Asked Questions",
 };
 export function owner(path: string) {
@@ -99,7 +106,7 @@ export function owner(path: string) {
     Object.keys(nav).find((k) => Object.values(nav[k]).includes(path)) ||
     (
       {
-        events: "/whats-on",
+        events: "/programmes",
         festivals: "/programmes",
         workshops: "/programmes",
       } as Record<string, string>

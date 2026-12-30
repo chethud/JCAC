@@ -1,3 +1,4 @@
+import { filmUrl } from "./film";
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import embla from "embla-carousel-react";
@@ -13,8 +14,12 @@ import {
   Facebook,
 } from "lucide-react";
 import { safe, type Item, type Catalog } from "./data";
-import { nav, owner } from "./navigation";
+import { hireRooms, hireLinks, nav, owner } from "./navigation";
 import { ChevronDown } from "lucide-react";
+function revealHome() {
+  document.querySelector<HTMLDialogElement>("#film-intro[open]")?.close();
+}
+
 export const logo = (
   <Link to="/">
     <img
@@ -123,7 +128,8 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
           className={open ? "open" : ""}
         >
           {Object.entries(nav).map(([url, items]) => {
-            const [[label], ...links] = Object.entries(items),
+            const [[label], ...children] = Object.entries(items),
+              links = url === "/spaces" ? Object.entries(hireLinks) : children,
               id = "links-" + url.slice(1),
               active = expanded === url;
             return (
@@ -155,7 +161,7 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
                 }}
               >
                 <Link to={url} aria-current={path === url ? "page" : undefined}>
-                  {label}
+                  {url === "/spaces/arterra" ? "Café" : label}
                 </Link>
                 {links.length > 0 && (
                   <>
@@ -178,7 +184,18 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
                       <ChevronDown size={13} />
                     </button>
                     <div id={id} className="subnav" hidden={!active}>
-                      {links.map(([text, to]) => (
+                      {links.filter(([, to]) => url !== "/programmes" || to !== "/workshops").map(([text, to]) => url === "/spaces" && to !== "/venue-hire/enquiry" ? (
+                        <div className="facility-choice" key={to}>
+                          <Link to={to} aria-current={path === to ? "page" : undefined}>
+                            {text}<ChevronDown size={14} />
+                          </Link>
+                          <div className="facility-rooms">
+                            {(hireRooms[to] ?? ["Vedica"]).map(room => (
+                              <Link key={room} to={"/spaces/" + room.toLowerCase()}>{room}</Link>
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
                         <Link
                           key={to}
                           to={to}
@@ -208,6 +225,19 @@ export function Hero({ slides }: { slides: Item[] }) {
   const [focus, setFocus] = useState(false);
   const [reduced, reduce] = useState(false);
   const stopped = outside || focus || reduced;
+  const film = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const video = film.current;
+    if (!video) return revealHome();
+    if (stopped) video.pause();
+    else video.play().catch((error) => {
+      if (error.name !== "AbortError") {
+        setPlaying(false);
+        revealHome();
+      }
+    });
+  }, [stopped]);
   useEffect(() => {
     if (!api || stopped || slides.length < 2) return;
     const timer = window.setTimeout(() => api.scrollNext(), 5000);
@@ -255,6 +285,7 @@ export function Hero({ slides }: { slides: Item[] }) {
   return (
     <div
       className="hero"
+      data-film={playing}
       data-still={stopped}
       onPointerMove={(e) => {
         if (reduced || e.pointerType !== "mouse") return;
@@ -326,6 +357,26 @@ export function Hero({ slides }: { slides: Item[] }) {
           </article>
         ))}
       </div>
+      {filmUrl && !reduced && (
+        <video
+          className="hero-film"
+          ref={film}
+          src={filmUrl}
+          muted
+          playsInline
+          onLoadedMetadata={(e) => {
+            e.currentTarget.currentTime = 5;
+          }}
+          onEnded={(e) => {
+            const video = e.currentTarget;
+            video.currentTime = 5;
+            if (!stopped) video.play().catch(() => setPlaying(false));
+          }}
+          aria-hidden="true"
+          onPlaying={() => { setPlaying(true); requestAnimationFrame(revealHome); }}
+          onError={() => { setPlaying(false); revealHome(); }}
+        />
+      )}
       {slides.length > 1 && (
         <>
           <div className="controls">
@@ -355,14 +406,18 @@ export function Hero({ slides }: { slides: Item[] }) {
 export function Gallery({
   photos,
   journal = false,
+  singleVenue = false,
 }: {
   photos: Item[];
   journal?: boolean;
+  singleVenue?: boolean;
 }) {
   const [page, turn] = useState(0);
   const touch = useRef<number | null>(null);
   const [cat, set] = useState(
-      new URLSearchParams(location.search).get("category") || "",
+      singleVenue
+        ? ""
+        : new URLSearchParams(location.search).get("category") || "",
     ),
     [i, show] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
@@ -380,21 +435,23 @@ export function Gallery({
   }
   return (
     <>
-      <div className="actions">
-        {[...new Set(["", ...photos.map((r) => r.category)])].map((c) => (
-          <button
-            key={c}
-            aria-pressed={cat === c}
-            onClick={() => {
-              set(c);
-              turn(0);
-              show(0);
-            }}
-          >
-            {c || "All"}
-          </button>
-        ))}
-      </div>
+      {!singleVenue && (
+        <div className="actions">
+          {[...new Set(["", ...photos.map((r) => r.category).filter(Boolean)])].map((c) => (
+            <button
+              key={c}
+              aria-pressed={cat === c}
+              onClick={() => {
+                set(c);
+                turn(0);
+                show(0);
+              }}
+            >
+              {c || "All"}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         className={journal ? "exhibit count-" + visible.length : "photos"}
         key={cat + current}
@@ -428,7 +485,7 @@ export function Gallery({
                   : undefined
               }
               sizes="(max-width: 760px) 100vw, 100vw"
-              src={r.image}
+              src={r.image.startsWith("/gallery/") ? r.image.replace(".webp", "-sm.webp") : r.image}
               alt={r.alt || r.title}
             />
             <span aria-hidden="true">

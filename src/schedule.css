@@ -397,10 +397,13 @@
     scrollbar-width: thin;
   }
 }
-.academy-head {
-  background-image: url(/brands/aaroha.png);
-  background-size: 16% auto;
+.academy-head img {
+  display: block;
+  width: clamp(115px, 13vw, 160px);
+  height: auto;
+  margin: 0 auto 12px;
 }
+.academy-head h1 { margin: 0 }
 .academy-plan .utt-arts {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -455,9 +458,6 @@
   }
 }
 @media (max-width: 900px) {
-  .academy-head {
-    background-image: none;
-  }
   .academy-plan .age {
     grid-column: auto;
     margin: 0;
@@ -472,6 +472,7 @@
 @media (max-width: 640px) {
   .academy-plan .utt-days {
     grid-template-columns: repeat(4, 1fr);
+    padding-bottom: 0;
   }
   .academy-plan .utt-arts img {
     height: 24vw;
@@ -515,4 +516,10 @@
     grid-column: 1/-1;
     margin: auto;
   }
+}
+
+.utt-image img[src="/brands/uttarayana-white.png"] {
+  object-fit: contain;
+  padding: 2.8rem 15%;
+  background: #54172b;
 }

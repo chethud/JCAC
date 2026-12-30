@@ -1,1 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/wordmark.css"></head><body>
+<style>
+#film-intro{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent}
+#film-intro::backdrop{background:#fffaf7}
+#film-intro img{display:block;width:min(60vw,290px);height:auto;filter:brightness(0)}
+#film-intro::after{content:"";display:block;width:32%;height:2px;margin-top:24px;background:#781638;animation:film-wait 1s ease-in-out infinite alternate}
+@keyframes film-wait{to{transform:translateX(210%)}}
+html:has(#film-intro[open]){overflow:hidden}
+</style>
+<dialog id="film-intro" aria-label="Loading JCAC homepage"><img alt="JCAC" src="/brands/jcac.png"></dialog>
+<script>
+{
+  const intro = document.getElementById("film-intro");
+  if (location.pathname === "/" && intro.showModal && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    intro.showModal();
+    const timeout = setTimeout(() => intro.close(), 8000);
+    intro.onclose = () => { clearTimeout(timeout); intro.remove(); };
+    window.addEventListener("pagehide", () => intro.close(), {once:true});
+  } else intro.remove();
+}
+</script>
+<div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>

@@ -1,3 +1,15 @@
+import VideoGallery from "./VideoGallery";
+import { withMedia } from "../lib/media";
+import { mapEmbedUrl } from "./mapEmbed";
+
+import { RentalSpecs } from "./RentalSpecs";
+import venuePhotos from "./venuePhotos.json";
+
+const venueDefaults: Record<string, string> = {
+  "/images/30.webp": "/venues/auditorium-stage.webp",
+  "/images/23.webp": "/venues/angala-from-above.webp",
+  "/images/17.webp": "/venues/arterra-cafe-seating.webp",
+};
 import { MapLink, VenueMap } from "./VenueMap";
 import { Guide } from "./Guide";
 import { directory as buildDirectory, special } from "./indexing";
@@ -6,7 +18,7 @@ import Schedule from "./Schedule";
 import { Quick, Film, Cafe, ProgrammeLinks, Feedback, hours } from "./Visit";
 import Footer from "./Footer";
 import { useState, useEffect, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { LazyMotion, m } from "motion/react";
 import {
   type Item,
@@ -18,7 +30,7 @@ import {
   when,
 } from "./data";
 import { Gallery, Header, Hero } from "./Visual";
-import { routes, owner } from "./navigation";
+import { routes, owner, hireRooms } from "./navigation";
 import { Directory, Enquiry, FAQ } from "./Directory";
 import { Program, WorkshopRail } from "./Program";
 import { ICS, Listing } from "./Events";
@@ -51,9 +63,7 @@ function HomeEvents({ rows }: { rows: Item[] }) {
       aria-labelledby="event-heading"
     >
       <div className="event-heading">
-        <h2 id="event-heading">
-          Events at <em>JCAC</em>
-        </h2>
+        <h2 id="event-heading">Events at JCAC</h2>
         <Link to="/events/calendar" className="more">
           Event calendar →
         </Link>
@@ -78,7 +88,7 @@ function HomeEvents({ rows }: { rows: Item[] }) {
         {[
           ["Uttarayana", "Festival schedule", "/uttarayana", 22],
           ["Kala Saptami", "Music and dance", "/festivals/kala-saptami", 23],
-          ["JCAC Collective", "Performances", "/programmes/collective", 30],
+          ["Events by JCAC", "Performances", "/programmes/collective", 30],
           ["Workshops", "Hands-on learning", "/workshops", 32],
         ].map(([name, caption, url, img]) => (
           <Link key={url} to={String(url)}>
@@ -91,10 +101,10 @@ function HomeEvents({ rows }: { rows: Item[] }) {
         ))}
       </div>
       <div className="event-browse">
-        <Link to="/events" className="btn">
-          Upcoming events →
+        <Link to="/programmes/collective" className="btn">
+          Events by JCAC →
         </Link>
-        <Link to="/events/guest">Guest events</Link>
+        <Link to="/events/guest">Events by Others</Link>
         <Link to="/events/past">Past events</Link>
         <Link to="/gallery/videos">Videos</Link>
       </div>
@@ -115,15 +125,25 @@ function Reviews({ rows }: { rows: Item[] }) {
   );
 }
 export default function Site({
-  data: d,
+  data,
   path: p,
 }: {
   data: Catalog;
   path: string;
 }) {
+  const d: Catalog = {
+    ...withMedia(data),
+    venues: data.venues.map((v) => ({
+      ...v,
+      image: venueDefaults[v.image] || v.image,
+    })),
+  };
   const c = d.site_settings[0],
     home = p === "/",
-    about = d.pages.find((r) => r.slug === "about"),
+    aboutPage = d.pages.find((r) => r.slug === "about"),
+    about = aboutPage?.image === "/images/34.webp"
+      ? { ...aboutPage, image: "/images/about-entrance.webp" }
+      : aboutPage,
     founder = d.pages.find((r) => r.slug === "about/founder");
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -152,7 +172,7 @@ export default function Site({
     "/volunteer": "Become a Volunteer",
     "/events/calendar": "Event Calendar",
     "/academy/schedule": "Weekly Schedule",
-    "/events": "Upcoming Events",
+    "/events": "All Events",
   };
   const introduction = d.introductions?.find((r) => "/" + r.slug === p);
   const front = d.homepage?.[0];
@@ -244,62 +264,95 @@ export default function Site({
       </Link>
     );
   }
-  function cards(t: string, rows: Item[] = d[t]) {
+  function cards(t: string, rows: Item[] = d[t], archive = false) {
+    if (p === "/programmes/collective" && t === "festivals" && rows.length)
+      return (
+        <div className="programme-pair">
+          {rows.map(r => (
+            <Link key={r.slug} to={href(t, r)} className="programme-card">
+              {r.image && <img className="programme-cover" src={r.image} alt={r.alt || ""} loading="lazy" />}
+              <div className="programme-copy">
+                <div className="programme-heading">
+                  <h3>{r.title}</h3>
+                  {mark(r)}
+                </div>
+                <p>{r.body}</p>
+                <span className="programme-action">View details <span aria-hidden="true">→</span></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      );
     return rows.length ? (
-      <div className="cards">
-        {rows.map((r) => (
-          <div key={r.slug} className={r.featured ? "feature" : ""}>
-            <Link to={href(t, r)}>
-              {r.image && (
-                <figure>
-                  <img
-                    loading="lazy"
-                    srcSet={
-                      /^\/images\/\d+\.webp$/.test(r.image)
-                        ? r.image.replace(".webp", "-sm.webp") +
-                          " 720w, " +
-                          r.image +
-                          " 1920w"
-                        : undefined
-                    }
-                    sizes="(max-width: 760px) 100vw, 100vw"
-                    src={r.image}
-                    alt={r.alt || ""}
-                  />
-                </figure>
-              )}
-              {mark(r)}
-              <h3>{r.title}</h3>
-            </Link>
-            {info(t, r)}
-            <Link className="more" to={href(t, r)}>
-              {t === "courses"
-                ? "Enquire now"
-                : t === "events" && past(r)
-                  ? "View highlights"
-                  : t === "venues"
-                    ? "Explore space"
-                    : "View details"}{" "}
-              →
-            </Link>
-          </div>
-        ))}
+      <div className={archive ? "cards past-cards" : "cards"}>
+        {rows.map((r) => {
+          const photo =
+            r.image ||
+            (archive &&
+              (r.category === "Music" ? "/images/10.webp" : "/images/21.webp"));
+          return (
+            <div key={r.slug} className={r.featured ? "feature" : ""}>
+              <Link to={href(t, r)}>
+                {photo && (
+                  <figure>
+                    <img
+                      loading="lazy"
+                      srcSet={
+                        /^\/images\/\d+\.webp$/.test(photo)
+                          ? photo.replace(".webp", "-sm.webp") +
+                            " 720w, " +
+                            photo +
+                            " 1920w"
+                          : undefined
+                      }
+                      sizes="(max-width: 760px) 100vw, 100vw"
+                      src={photo}
+                      alt={r.alt || ""}
+                    />
+                    {archive && mark(r)}
+                  </figure>
+                )}
+                {!archive && mark(r)}
+                <h3>{r.title}</h3>
+              </Link>
+              {info(t, r)}
+              <Link className="more" to={href(t, r)}>
+                {t === "courses"
+                  ? "Enquire now"
+                  : t === "events" && past(r)
+                    ? "View highlights"
+                    : t === "venues"
+                      ? "Explore space"
+                      : "View details"}{" "}
+                →
+              </Link>
+            </div>
+          );
+        })}
       </div>
     ) : (
       <p>More cultural experiences coming soon</p>
     );
   }
+  function programmeDates(kind: string) {
+    const rows = d.events.filter(r => r.programme === kind && !past(r))
+      .sort((a,b)=>instant(a.start)-instant(b.start));
+    return rows.length ? <><h2>Scheduled events</h2>{cards("events", rows)}</> : null;
+  }
   const events = (archive = false) => (
     <>
       <Listing
-        rows={
-          p === "/events"
-            ? d.events.filter((r) => r.start && instant(r.start) > Date.now())
-            : d.events
-        }
+        festival={d.uttarayana as unknown as typeof import("./uttarayana.json")}
+        rows={d.events.filter((event) => {
+          if (p === "/events/calendar") return true;
+          if (past(event) !== archive) return false;
+          if (p === "/programmes/collective") return event.organiser !== "Guest";
+          if (p === "/events/guest") return event.organiser === "Guest";
+          return true;
+        })}
         archive={archive}
         calendar={p === "/events/calendar"}
-        render={(rows) => cards("events", rows)}
+        render={(rows) => cards("events", rows, archive)}
       />
       <div className="actions">
         <Link className="btn" to="/events">
@@ -310,7 +363,9 @@ export default function Site({
       </div>
     </>
   );
-  const gallery = <Gallery photos={d.gallery_images} />;
+  const gallery = (
+    <Gallery photos={d.gallery_images} />
+  );
   const academy = (
     <>
       <div className="actions">
@@ -321,6 +376,30 @@ export default function Site({
       {cards("courses")}
     </>
   );
+  const roomKey =
+    p === "/spaces/vedica" || p === "/venue-hire/auditorium"
+      ? "vedika"
+      : p === "/spaces/amphitheatre"
+        ? "angala"
+        : p.startsWith("/spaces/")
+          ? p.slice(8)
+          : "";
+  const keys = hireRooms[p]?.map(name=>name.toLowerCase()) ?? [roomKey];
+  const roomImages = d.room_images.filter(photo=>keys.includes(photo.room))
+    .filter((photo,i,list)=>list.findIndex(other=>other.image===photo.image)===i);
+  const roomGallery = roomImages.length > 0 &&
+    (roomImages.length > 1 || !p.startsWith("/spaces/")) && (
+      <div className="room-gallery">
+        <Gallery
+          singleVenue
+          photos={roomImages.map((photo) => ({
+            ...photo,
+            image: photo.image,
+            body: "",
+          }))}
+        />
+      </div>
+    );
   function detail(r: Item) {
     const tutor =
       table === "courses"
@@ -351,6 +430,7 @@ export default function Site({
           <div>
             {mark(r)}
             {info(table, r)}
+            {table === "venues" && <RentalSpecs path={p} />}
             {table === "pages" ? (
               <div className="story-copy">
                 {r.description
@@ -364,7 +444,7 @@ export default function Site({
                   )}
               </div>
             ) : (
-              <p>{r.description}</p>
+              r.description?.split("\n\n").map((text: string,i: number) => <p key={i}>{text}</p>)
             )}
             {table === "events" && <ICS row={r} />}
             {["events", "workshops", "festivals"].includes(table) && booking(r)}
@@ -428,22 +508,51 @@ export default function Site({
             <Form kind={1} item={r} />
           </>
         )}
-        {table === "venues" && <Form kind={2} item={r} />}
+        {table === "venues" && roomGallery}
+        {table === "venues" && p !== "/spaces/arterra" && <Form kind={2} item={r} />}
       </>
     );
   }
+  const curatorProfiles = (
+    <div className="curator-profiles">
+      {d.curators?.map(person => (
+        <details key={person.slug}>
+          <summary>{person.title}<span aria-hidden="true" /></summary>
+          <div className="curator-bio">
+            {person.image && <img src={person.image} alt={person.title} width="180" />}
+            <div>
+              {person.body?.split("\n\n").map((paragraph: string, i: number) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  );
   const directory = (
-    <Directory intro={introduction?.body} path={p} contact={c} />
+    <>
+      <Directory
+        intro={introduction?.body}
+        path={p}
+        contact={c}
+        photos={roomImages} supporters={d.supporter_logos} patrons={d.patrons}
+      />
+      {!p.startsWith("/spaces/") && roomGallery}
+    </>
   );
   const photos = (categories: string[]) => (
     <Gallery
       photos={d.gallery_images.filter((r) => categories.includes(r.category))}
     />
   );
-  const current = d.events.filter(
-    (r) => r.start && instant(r.start) <= Date.now() && !past(r),
-  );
+
   const parent = owner(p);
+  const navigate = useNavigate();
+  const backButton = <button type="button" className="page-back" onClick={() =>
+                  window.history.state?.idx > 0 ? navigate(-1) :
+                    navigate(parent && parent !== p && routes[parent] ? parent : "/")
+                }>← Back</button>;
   function page() {
     if (["/500", "/503", "/offline"].includes(p))
       return (
@@ -461,8 +570,19 @@ export default function Site({
     if (p === "/about" && item)
       return (
         <>
-          {detail(item)}
+          {detail(about ?? item)}
           {directory}
+        </>
+      );
+    if (p === "/programmes/collective")
+      return (
+        <>
+          <ProgrammeLinks />
+          {introduction?.body?.split("\n\n").map((text: string,i: number) => <p key={i}>{text}</p>)}
+          <h2>Weekly programmes and annual festivals</h2>
+          {cards("festivals")}
+          <h2>Events</h2>
+          {events()}
         </>
       );
     if (item)
@@ -520,15 +640,8 @@ export default function Site({
       case "/events/guest":
         return (
           <>
-            {d.events.some((r) => r.organiser === "Guest" && !past(r)) ? (
-              cards(
-                "events",
-                d.events.filter((r) => r.organiser === "Guest" && !past(r)),
-              )
-            ) : (
-              <p>No upcoming guest events are listed.</p>
-            )}
-            <Link className="more" to="/venue-hire">
+            {events()}
+            <Link className="more" to="/spaces">
               Host an event at JCAC →
             </Link>
           </>
@@ -545,101 +658,36 @@ export default function Site({
             )}
           </>
         );
-      case "/programmes/events-festivals":
-        return (
-          <>
-            <ProgrammeLinks />
-            <h2>Weekly programmes and annual festivals</h2>
-            {cards("festivals")}
-            <h2>Events</h2>
-            {events()}
-          </>
-        );
       case "/programmes/exhibitions":
         return (
           <>
             {directory}
+            {programmeDates("Exhibition")}
             {photos(["Exhibitions"])}
           </>
         );
       case "/academy/theatre":
-        return (
-          <>
-            {directory}
-            {cards(
-              "workshops",
-              d.workshops.filter((r) => /theatre/i.test(r.title)),
-            )}
-            {photos(["Theatre"])}
-          </>
-        );
+        return <>{directory}{photos(["Theatre"])}</>;
       case "/academy/visual-arts":
-        return (
-          <>
-            {directory}
-            {cards(
-              "workshops",
-              d.workshops.filter((r) => /Pichwai|Bram|painting/i.test(r.title)),
-            )}
-          </>
-        );
       case "/academy/short-courses":
+        return directory;
+      case "/programmes":
         return (
           <>
             {directory}
-            {cards("workshops")}
-          </>
-        );
-      case "/whats-on":
-        return (
-          <>
-            {directory}
+            <h2>What’s On</h2>
             {events()}
-          </>
-        );
-      case "/events/current":
-        return (
-          <>
-            {current.length ? (
-              cards("events", current)
-            ) : (
-              <p>No events are listed as running right now.</p>
-            )}
-            <div className="actions">
-              <Link to="/events">Upcoming events →</Link>
-              <Link to="/events/calendar">Calendar →</Link>
-            </div>
           </>
         );
       case "/spaces/vedica":
       case "/venue-hire/auditorium":
-        return (
-          <>
-            {directory}
-            {cards(
-              "venues",
-              d.venues.filter((v) => v.slug === "vedika"),
-            )}
-          </>
-        );
+        return directory;
       case "/venue-hire/enquiry":
         return <Enquiry contact={c} venues={d.venues} />;
       case "/gallery/photos":
         return gallery;
       case "/gallery/videos":
-        return (
-          <>
-            <p>Watch these short films on Instagram.</p>
-            <div className="directory-links">
-              <a href="https://www.instagram.com/reel/DhCl43aSIGZ/">
-                Mysuru and JCAC ↗
-              </a>
-              <a href="https://www.instagram.com/reel/Dg2W3hkAwJD/">
-                Kāvyam: The poetry within ↗
-              </a>
-            </div>
-          </>
-        );
+        return <VideoGallery rows={d.videos} />;
       case "/gallery/highlights":
         return (
           <>
@@ -669,13 +717,11 @@ export default function Site({
               title="JCAC location"
               width="100%"
               height="380"
-              src={
-                import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL ||
-                "https://maps.google.com/maps?q=Jagannatha+Centre+Mysuru&output=embed"
-              }
+              src={mapEmbedUrl}
             />
           </div>
         );
+      case "/events/current":
       case "/events":
       case "/events/calendar":
       case "/events/past":
@@ -689,6 +735,8 @@ export default function Site({
         );
       case "/academy/schedule":
         return <AcademySchedule data={d} />;
+      case "/about/curators":
+        return curatorProfiles;
       case "/about/team":
       case "/academy/faculty":
         return (
@@ -698,6 +746,8 @@ export default function Site({
                 <Link className="line" to="/about/founder">
                   Founder · {founder.title} →
                 </Link>
+                <h2>Curators</h2>
+                {curatorProfiles}
                 <h2>Teaching faculty</h2>
               </>
             )}
@@ -735,12 +785,20 @@ export default function Site({
             {directory}
             <MapLink />
             {cards("venues")}
+            <h2>Around the centre</h2>
+            <Gallery
+              photos={venuePhotos.filter((photo) =>
+                ["Campus", "Arterra Café"].includes(photo.category),
+              )}
+            />
           </>
         );
+      case "/programmes/residencies":
+        return <>{directory}{programmeDates("Artist residency")}</>;
       case "/festivals":
-        return cards("festivals");
+        return <>{programmeDates("Festival")}{cards("festivals")}</>;
       case "/workshops":
-        return cards("workshops");
+        return <>{programmeDates("Workshop")}{cards("workshops")}</>;
       case "/gallery":
         return (
           <>
@@ -758,36 +816,39 @@ export default function Site({
         );
       case "/contact":
         return (
-          <div className="split">
-            <div>
-              <h3>Visit JCAC</h3>
-              <p>{hours}</p>
-              <Link className="more" to="/feedback">
-                Share feedback →
-              </Link>
-              <p>{c.body}</p>
-              {email}
-              <br />
-              {phone}
-              <div className="actions">
-                {whatsapp("Hello JCAC")}
-                <a href="https://maps.app.goo.gl/TTShJHz87MBRPSdJ9">
-                  Directions ↗
-                </a>
+          <>
+            <div className="split">
+              <div>
+                <h3>Visit JCAC</h3>
+                <p>{hours}</p>
+
+                <p>{c.body}</p>
+                {email}
+                <br />
+                {phone}
+                <div className="actions">
+                  {whatsapp("Hello JCAC")}
+                  <a href="https://maps.app.goo.gl/TTShJHz87MBRPSdJ9">
+                    Directions ↗
+                  </a>
+                </div>
+                <iframe
+                  loading="lazy"
+                  title="JCAC location"
+                  width="100%"
+                  height="310"
+                  src={mapEmbedUrl}
+                />
               </div>
-              <iframe
-                loading="lazy"
-                title="JCAC location"
-                width="100%"
-                height="310"
-                src={
-                  import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL ||
-                  "https://maps.google.com/maps?q=Jagannatha+Centre+Mysuru&output=embed"
-                }
-              />
+              <Form kind={3} />
             </div>
-            <Form kind={3} />
-          </div>
+            <h2>Plan your visit</h2>
+            <Directory
+              path="/contact"
+              contact={c}
+              intro={d.introductions?.find((r) => r.slug === "visit")?.body}
+            />
+          </>
         );
       default:
         if (routes[p]) return directory;
@@ -920,7 +981,7 @@ export default function Site({
                   ))}
                 </div>
               </div>
-              <Film front={front} />
+              <Film link={front?.film} />
             </section>
             {[about, founder].map(
               (r, i) =>
@@ -968,13 +1029,11 @@ export default function Site({
               <div className="inside-title">
                 <div>
                   <small>Photo journal</small>
-                  <h2>
-                    Inside <em>JCAC</em>
-                  </h2>
+                  <h2>Inside JCAC</h2>
                 </div>
                 <Link to="/gallery">Full gallery ↗</Link>
               </div>
-              <Gallery photos={d.gallery_images} journal />
+              <Gallery photos={d.gallery_images.filter(photo => photo.album)} journal />
             </section>
             <Section title="Past Events">{events(true)}</Section>
             {!!d.testimonials?.length && <Reviews rows={d.testimonials} />}
@@ -991,20 +1050,23 @@ export default function Site({
             <section className="newsletter" aria-labelledby="news-title">
               <div>
                 <small>Cultural newsletter</small>
-                <h2 id="news-title">
-                  Letters from <em>JCAC</em>
-                </h2>
+                <h2 id="news-title">Letters from JCAC</h2>
                 <p>{front?.body}</p>
               </div>
               <Form kind={5} />
             </section>
           </>
         ) : p === "/uttarayana" || p === "/academy/schedule" ? (
-          page()
+          <> <div className="schedule-back">{backButton}</div>{page()}</>
         ) : (
           <>
-            <section className="banner">
+            <section
+              className={
+                p === "/programmes" ? "banner programmes-banner" : "banner"
+              }
+            >
               <div className="crumbs">
+                {backButton}
                 <Link to="/">Home</Link>
                 {parent !== p && routes[parent] && (
                   <>
@@ -1014,6 +1076,11 @@ export default function Site({
                 <span>{title}</span>
               </div>
               <h1>{title}</h1>
+              {p === "/spaces/arterra" && (
+                <div className="cafe-tagline">
+                  Coffee <span>•</span> Culture <span>•</span> Community
+                </div>
+              )}
             </section>
             <section>{page()}</section>
           </>

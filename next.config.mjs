@@ -2,10 +2,18 @@ import fs from "node:fs";
 export default {
   devIndicators: false,
   async redirects() {
-    return process.env.JCAC_LAUNCH === "1" &&
-      process.env.JCAC_MAINTENANCE !== "1"
-      ? [{ source: "/", destination: "/coming-soon", permanent: false }]
-      : [];
+    const launch =
+      process.env.JCAC_LAUNCH === "1" && process.env.JCAC_MAINTENANCE !== "1"
+        ? [{ source: "/", destination: "/coming-soon", permanent: false }]
+        : [];
+    return [
+      ...launch,
+      { source: "/programmes/events-festivals", destination: "/programmes/collective", permanent: true },
+      { source: "/venue-hire/studios", destination: "/spaces", permanent: true },
+      { source: "/venue-hire", destination: "/spaces", permanent: true },
+      { source: "/whats-on", destination: "/programmes", permanent: true },
+      { source: "/visit", destination: "/contact", permanent: true },
+    ];
   },
   async rewrites() {
     const paths = fs.existsSync("public/web-build/routes.json")

@@ -1,0 +1,338 @@
+[
+  {
+    "slug": "atrium-walkway",
+    "title": "Atrium walkway",
+    "category": "Campus",
+    "image": "/venues/atrium-walkway.webp",
+    "body": ""
+  },
+  {
+    "slug": "sunlit-courtyard",
+    "title": "Sunlit courtyard",
+    "category": "Campus",
+    "image": "/venues/sunlit-courtyard.webp",
+    "body": ""
+  },
+  {
+    "slug": "covered-terrace",
+    "title": "Covered terrace",
+    "category": "Campus",
+    "image": "/venues/covered-terrace.webp",
+    "body": ""
+  },
+  {
+    "slug": "studio-windows",
+    "title": "Studio windows",
+    "category": "Campus",
+    "image": "/venues/studio-windows.webp",
+    "body": ""
+  },
+  {
+    "slug": "view-from-the-balcony",
+    "title": "View from the balcony",
+    "category": "Campus",
+    "image": "/venues/view-from-the-balcony.webp",
+    "body": ""
+  },
+  {
+    "slug": "garden-entrance",
+    "title": "Garden entrance",
+    "category": "Campus",
+    "image": "/venues/garden-entrance.webp",
+    "body": ""
+  },
+  {
+    "slug": "brick-courtyard",
+    "title": "Brick courtyard",
+    "category": "Campus",
+    "image": "/venues/brick-courtyard.webp",
+    "body": ""
+  },
+  {
+    "slug": "entrance-steps",
+    "title": "Entrance steps",
+    "category": "Campus",
+    "image": "/venues/entrance-steps.webp",
+    "body": ""
+  },
+  {
+    "slug": "courtyard-seating",
+    "title": "Courtyard seating",
+    "category": "Campus",
+    "image": "/venues/courtyard-seating.webp",
+    "body": ""
+  },
+  {
+    "slug": "angala-seating",
+    "title": "Angala seating",
+    "category": "Angala",
+    "image": "/venues/angala-seating.webp",
+    "body": ""
+  },
+  {
+    "slug": "angala-from-above",
+    "title": "Angala from above",
+    "category": "Angala",
+    "image": "/venues/angala-from-above.webp",
+    "body": ""
+  },
+  {
+    "slug": "angala-at-dusk",
+    "title": "Angala at dusk",
+    "category": "Angala",
+    "image": "/venues/angala-at-dusk.webp",
+    "body": ""
+  },
+  {
+    "slug": "arterra-cafe-interior",
+    "title": "Arterra Café interior",
+    "category": "Arterra Café",
+    "image": "/venues/arterra-cafe-interior.webp",
+    "body": ""
+  },
+  {
+    "slug": "arterra-cafe-entrance",
+    "title": "Arterra Café entrance",
+    "category": "Arterra Café",
+    "image": "/venues/arterra-cafe-entrance.webp",
+    "body": ""
+  },
+  {
+    "slug": "arterra-cafe-seating",
+    "title": "Arterra Café seating",
+    "category": "Arterra Café",
+    "image": "/venues/arterra-cafe-seating.webp",
+    "body": ""
+  },
+  {
+    "slug": "auditorium-stage",
+    "title": "Auditorium stage",
+    "category": "Auditorium",
+    "image": "/venues/auditorium-stage.webp",
+    "body": ""
+  },
+  {
+    "slug": "avarana",
+    "title": "Avarana",
+    "category": "Avarana",
+    "image": "/venues/avarana.webp",
+    "body": ""
+  },
+  {
+    "slug": "main-entrance-at-dusk",
+    "title": "Main entrance at dusk",
+    "category": "Campus",
+    "image": "/venues/main-entrance-at-dusk.webp",
+    "body": ""
+  },
+  {
+    "slug": "tandava-entrance",
+    "title": "Tandava entrance",
+    "category": "Tandava",
+    "image": "/venues/tandava-entrance.webp",
+    "body": ""
+  },
+  {
+    "slug": "approach-to-the-centre",
+    "title": "Approach to the centre",
+    "category": "Campus",
+    "image": "/venues/approach-to-the-centre.webp",
+    "body": ""
+  },
+  {
+    "slug": "side-elevation",
+    "title": "Side elevation",
+    "category": "Campus",
+    "image": "/venues/side-elevation.webp",
+    "body": ""
+  },
+  {
+    "slug": "main-entrance",
+    "title": "Main entrance",
+    "category": "Campus",
+    "image": "/venues/main-entrance.webp",
+    "body": ""
+  },
+  {
+    "slug": "foyer",
+    "title": "Foyer",
+    "category": "Campus",
+    "image": "/venues/foyer.webp",
+    "body": ""
+  },
+  {
+    "slug": "pond-beside-arterra-cafe",
+    "title": "Pond beside Arterra Café",
+    "category": "Arterra Café",
+    "image": "/venues/pond-beside-arterra-cafe.webp",
+    "body": ""
+  },
+  {
+    "slug": "street-entrance",
+    "title": "Street entrance",
+    "category": "Campus",
+    "image": "/venues/street-entrance.webp",
+    "body": ""
+  },
+  {
+    "slug": "lasya",
+    "title": "Lasya",
+    "category": "Lasya",
+    "image": "/venues/lasya.webp",
+    "body": ""
+  },
+  {
+    "slug": "nakshathra",
+    "title": "Nakshathra",
+    "category": "Nakshathra",
+    "image": "/venues/nakshathra.webp",
+    "body": ""
+  },
+  {
+    "slug": "tandava-windows",
+    "title": "Tandava windows",
+    "category": "Tandava",
+    "image": "/venues/tandava-windows.webp",
+    "body": ""
+  },
+  {
+    "slug": "tandava-hall",
+    "title": "Tandava hall",
+    "category": "Tandava",
+    "image": "/venues/tandava-hall.webp",
+    "body": ""
+  },
+  {
+    "slug": "vedika-auditorium",
+    "title": "Vedika Auditorium",
+    "category": "Auditorium",
+    "image": "/venues/vedika-auditorium.webp",
+    "body": ""
+  },
+  {
+    "slug": "ambaka-gallery",
+    "title": "Ambaka gallery",
+    "category": "Our Spaces",
+    "image": "/venues/ambaka-gallery.webp",
+    "body": ""
+  },
+  {
+    "slug": "hall-panorama",
+    "title": "Panoramic view of the hall",
+    "category": "Our Spaces",
+    "image": "/venues/hall-panorama.webp",
+    "body": ""
+  },
+  {
+    "slug": "angala-at-night",
+    "title": "Angala at night",
+    "category": "Our Spaces",
+    "image": "/venues/angala-at-night.webp",
+    "body": ""
+  },
+  {
+    "slug": "performance-at-angala",
+    "title": "Performance at Angala",
+    "category": "Our Spaces",
+    "image": "/venues/performance-at-angala.webp",
+    "body": ""
+  },
+  {
+    "slug": "kalyani-courtyard",
+    "title": "Kalyani courtyard",
+    "category": "Our Spaces",
+    "image": "/venues/kalyani-courtyard.webp",
+    "body": ""
+  },
+  {
+    "slug": "kalyani-steps",
+    "title": "Kalyani steps",
+    "category": "Our Spaces",
+    "image": "/venues/kalyani-steps.webp",
+    "body": ""
+  },
+  {
+    "slug": "audience-at-kalyani",
+    "title": "Audience at Kalyani",
+    "category": "Our Spaces",
+    "image": "/venues/audience-at-kalyani.webp",
+    "body": ""
+  },
+  {
+    "slug": "nakshathra-panorama",
+    "title": "Nakshathra panorama",
+    "category": "Our Spaces",
+    "image": "/venues/nakshathra-panorama.webp",
+    "body": ""
+  },
+  {
+    "slug": "nakshathra-from-above",
+    "title": "Nakshathra from above",
+    "category": "Our Spaces",
+    "image": "/venues/nakshathra-from-above.webp",
+    "body": ""
+  },
+  {
+    "slug": "performance-at-nakshathra",
+    "title": "Performance at Nakshathra",
+    "category": "Our Spaces",
+    "image": "/venues/performance-at-nakshathra.webp",
+    "body": ""
+  },
+  {
+    "slug": "tandava-interior",
+    "title": "Tandava interior",
+    "category": "Our Spaces",
+    "image": "/venues/tandava-interior.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-class-at-tandava",
+    "title": "Dance class at Tandava",
+    "category": "Our Spaces",
+    "image": "/venues/dance-class-at-tandava.webp",
+    "body": ""
+  },
+  {
+    "slug": "view-from-the-vedika-stage",
+    "title": "View from the Vedika stage",
+    "category": "Our Spaces",
+    "image": "/venues/view-from-the-vedika-stage.webp",
+    "body": ""
+  },
+  {
+    "slug": "vedika-side-seating",
+    "title": "Vedika side seating",
+    "category": "Our Spaces",
+    "image": "/venues/vedika-side-seating.webp",
+    "body": ""
+  },
+  {
+    "slug": "audience-at-vedika",
+    "title": "Audience at Vedika",
+    "category": "Our Spaces",
+    "image": "/venues/audience-at-vedika.webp",
+    "body": ""
+  },
+  {
+    "slug": "ground-floor-entrance",
+    "title": "Ground floor entrance",
+    "category": "Our Spaces",
+    "image": "/venues/ground-floor-entrance.webp",
+    "body": ""
+  },
+  {
+    "slug": "audience-at-jcac",
+    "title": "Audience at JCAC",
+    "category": "Our Spaces",
+    "image": "/venues/audience-at-jcac.webp",
+    "body": ""
+  },
+  {
+    "slug": "amphitheatre-overhead",
+    "title": "Open-air amphitheatre from above",
+    "category": "Our Spaces",
+    "image": "/venues/amphitheatre-overhead.webp",
+    "body": ""
+  }
+]

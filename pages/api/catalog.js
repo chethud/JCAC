@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { valid, sameOrigin, local } from "../../lib/access";
 import { command, configured } from "../../lib/membership";
 import { update } from "../../lib/studio";
+import { withMedia } from "../../lib/media";
 import seed from "../../src/preview.json";
 const file = folder + "/catalog.json",
   store = "jcac:catalog:v1";
@@ -25,7 +26,8 @@ export default async function handler(req, res) {
     : configured
       ? await command("GET", store)
       : null;
-  const data = raw ? JSON.parse(raw) : structuredClone(seed);
+  const data = withMedia(raw ? JSON.parse(raw) : structuredClone(seed));
+  data.curators ??= structuredClone(seed.curators);
   data.uttarayana ??= utt;
   data.introductions ??= structuredClone(seed.introductions);
   data.homepage ??= structuredClone(seed.homepage);

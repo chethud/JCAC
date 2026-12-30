@@ -1,0 +1,15 @@
+.youtube-gallery {display:grid;gap:48px}
+.yt-heading {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.yt-heading h2 {margin:0}
+.yt-heading a,.yt-grid a {color:var(--wine);font-size:14px;font-weight:600}
+.yt-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:24px}
+.shorts .yt-grid {grid-template-columns:repeat(4,minmax(0,1fr));--ratio:9/16}
+.yt-grid button,.yt-grid iframe {display:grid;position:relative;place-items:center;width:100%;height:auto;aspect-ratio:var(--ratio,16/9);border:0;border-radius:16px;overflow:hidden;background:#31121d;margin-bottom:12px;padding:0}
+.yt-grid img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt-grid svg {position:relative;background:#771638;color:white;border-radius:50%;width:48px;height:48px;padding:14px}
+.yt-grid button:hover svg {background:#541529}
+.yt-grid a {overflow-wrap:anywhere}
+@media(max-width:760px){
+ .yt-grid {grid-template-columns:1fr;gap:18px}
+ .shorts .yt-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}

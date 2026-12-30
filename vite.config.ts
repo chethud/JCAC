@@ -1,2 +1,10 @@
 import tailwind from "@tailwindcss/vite";
-export default { plugins: [tailwind()], esbuild: { jsx: "automatic" } };
+import { fileURLToPath } from "node:url";
+
+export default {
+  plugins: [tailwind()],
+  resolve: {
+    alias: { "@brand": fileURLToPath(new URL("./src/brand", import.meta.url)) },
+  },
+  esbuild: { jsx: "automatic", jsxImportSource: "@brand" },
+};

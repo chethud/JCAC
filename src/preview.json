@@ -4,7 +4,7 @@
       "slug": "contact",
       "title": "Contact Us",
       "image": "/images/34.webp",
-      "body": "Kannada Sahitya Parishad Road, Vijayanagar 1st Stage, diagonally opposite Oyster Bay Restaurant, Mysuru, Karnataka 570017",
+      "body": "# CA – 06, Vijayanagar 1st Stage, Mysuru – 570 017",
       "phone": "917899033303",
       "email": "info@jcacmysuru.com",
       "instagram": "https://www.instagram.com/jcacmysuru/",
@@ -52,7 +52,7 @@
       "slug": "about/founder",
       "title": "Dr. M. Jagannath Shenoi",
       "image": "/images/4.webp",
-      "body": "It is with immense joy and pride that I dedicate the JCAC Jagannatha Centre for Art and Culture to our Mysuru. This vibrant hub is designed to foster creativity, innovation, and cultural enrichment, providing a platform for artists, performers, and art enthusiasts to come together and share their passion.\n\nWe envision this centre as a catalyst for artistic growth, community engagement, and social cohesion.\n\nI extend a warm invitation to artists, students, and art lovers alike to join us on this exciting journey. Together, let us celebrate the transformative power of art and culture, and create a brighter future for generations to come. Thank you for being part of this momentous occasion. I look forward to witnessing the incredible impact our Center will have on our society.",
+      "body": "It is with immense joy and pride that I dedicate the Jagannatha Centre for Art and Culture (JCAC) to our Mysuru. This vibrant hub is designed to foster creativity, innovation, and cultural enrichment, providing a platform for artists, performers, and art enthusiasts to come together and share their passion.\n\nWe envision this centre as a catalyst for artistic growth, community engagement, and social cohesion.\n\nI extend a warm invitation to artists, students, and art lovers alike to join us on this exciting journey. Together, let us celebrate the transformative power of art and culture, and create a brighter future for generations to come. Thank you for being part of this momentous occasion. I look forward to witnessing the incredible impact our Centre will have on our society.",
       "awards": ""
     },
     {
@@ -79,7 +79,7 @@
     {
       "slug": "kathak",
       "title": "Vid. Mysore B Nagaraj",
-      "image": "",
+      "image": "/images/faculty/mysore-b-nagaraj.jpg",
       "body": "Kathak",
       "qualifications": "",
       "bio": ""
@@ -87,15 +87,15 @@
     {
       "slug": "bharatanatyam",
       "title": "Dr. Kripa Phadke",
-      "image": "",
+      "image": "/images/faculty/kripa-phadke.jpg",
       "body": "Bharatanatyam",
       "qualifications": "",
       "bio": ""
     },
     {
       "slug": "hindustani-vocal",
-      "title": "Vid. Nithin Rajaram Shasthry",
-      "image": "",
+      "title": "Vid. Nithin Rajaram Shastry",
+      "image": "/images/faculty/nithin-rajaram-shastry.jpg",
       "body": "Hindustani Vocal",
       "qualifications": "",
       "bio": ""
@@ -103,7 +103,7 @@
     {
       "slug": "carnatic-vocal",
       "title": "Vid. N R Prashant",
-      "image": "",
+      "image": "/images/faculty/nr-prashant.jpg",
       "body": "Carnatic Vocal",
       "qualifications": "",
       "bio": ""
@@ -111,7 +111,7 @@
     {
       "slug": "sugama-sangeet",
       "title": "Vid. Sunitha Chandrakumar",
-      "image": "",
+      "image": "/images/faculty/sunitha-chandrakumar.jpg",
       "body": "Sugama Sangeet",
       "qualifications": "",
       "bio": ""
@@ -119,7 +119,7 @@
     {
       "slug": "flute",
       "title": "Vid. Samrudh K S",
-      "image": "",
+      "image": "/images/faculty/samrudh-ks.jpg",
       "body": "Flute",
       "qualifications": "",
       "bio": ""
@@ -127,7 +127,7 @@
     {
       "slug": "tabla",
       "title": "Pt. Ramesh Dhannur",
-      "image": "",
+      "image": "/images/faculty/ramesh-dhannur.jpg",
       "body": "Tabla",
       "qualifications": "",
       "bio": ""
@@ -139,6 +139,14 @@
       "body": "Keyboard",
       "qualifications": "",
       "bio": ""
+    },
+    {
+      "slug": "nagashree",
+      "title": "Nagashree H L",
+      "body": "Bharatanatyam",
+      "image": "/images/faculty/nagashree-hl.jpg",
+      "bio": "",
+      "qualifications": ""
     }
   ],
   "courses": [
@@ -422,35 +430,35 @@
       "slug": "vedika",
       "title": "Vedika Auditorium",
       "image": "/images/30.webp",
-      "body": "An indoor stage for music and theatre at the centre."
+      "body": "The centrepiece of JCAC, Vedika is a state-of-the-art auditorium designed to offer an exceptional experience for both artists and audiences. With advanced technical facilities, thoughtfully designed acoustics and a setting that brings every performance to life, it provides an impressive stage for music, dance, theatre and large-scale cultural productions. Vedika brings together the finest elements of performance infrastructure to make every artistic presentation a memorable experience."
     },
     {
       "slug": "amphitheatre",
       "title": "Amphitheatre",
       "image": "/images/23.webp",
-      "body": "A stepped outdoor space where audiences gather around the performers."
+      "body": "Set in an inviting outdoor environment, our open-air amphitheatres offer a refreshing setting for cultural experiences. The open skies and tranquil surroundings add a special charm to every performance, creating a relaxed atmosphere where audiences can unwind and enjoy art. Nakshatra, our rooftop amphitheatre, offers a distinctive setting with its own unique appeal."
     },
     {
       "slug": "arterra",
       "title": "Arterra Cafe",
       "image": "/images/17.webp",
-      "body": "A place to meet over coffee between classes and performances."
+      "body": "Situated within Jagannatha Centre for Art & Culture, Arterra Café offers a welcoming space where good food, coffee and conversation come together. With a menu rooted in continental cuisine, the café brings together considered flavours and a relaxed dining experience. Whether stopping by for a cup of coffee, enjoying a meal or spending time with friends, Arterra offers a setting to pause, connect and savour the moment. An extension of JCAC's vibrant cultural environment, it is a place where food and community find common ground."
     }
   ],
   "festivals": [
     {
       "slug": "kala-saptami",
       "title": "Kala Saptami",
-      "body": "Every Wednesday, JCAC hosts an evening of music, dance, theatre, literature or storytelling.",
-      "description": "Our weekly gathering gives audiences a chance to return to a favourite tradition or discover a new one. Check the calendar for the next programme.",
+      "body": "Keeping the rhythm of culture alive, every Wednesday.",
+      "description": "Kala Saptami is JCAC's flagship weekly cultural programme, presented every Wednesday throughout the year. Encompassing music, dance, theatre, literature and other artistic expressions, the programme brings a variety of cultural experiences to the community on a regular basis.\n\nIt offers artists a platform to present their work, share their practice and reach new audiences, while inviting the community to experience the richness and diversity of the arts.\n\nBy making artistic experiences accessible and part of a regular cultural calendar, Kala Saptami brings culture closer to everyday life and fosters a continuing relationship between art and the community.",
       "image": "/images/23.webp"
     },
     {
       "slug": "uttarayana",
       "title": "Uttarayana",
       "image": "/images/21.webp",
-      "body": "Every January, Uttarayana brings artists and audiences together in Mysuru for five days of music, performance and creative exchange.",
-      "description": "This annual national festival brings traditional and contemporary art forms to the same stage. The 2026 edition ran from 23 to 27 January and included a community drum jam."
+      "body": "Uttarayana is JCAC's five-day multidisciplinary national-level annual festival, bringing together acclaimed artists from across India for a celebration of artistic excellence and cultural diversity.",
+      "description": "The festival creates a shared platform for diverse art forms and creative practices. More than a festival, Uttarayana is a celebration of the many ways in which art enriches society. It reflects JCAC's commitment to creating spaces where artistic excellence, creative exploration and cultural dialogue come together."
     }
   ],
   "events": [
@@ -528,15 +536,15 @@
       "image": ""
     },
     {
-      "title": "JCAC Collective",
+      "title": "Events by JCAC",
       "slug": "programmes/collective",
-      "body": "Interested in JCAC Collective? Tell the team about your artistic practice and ask about upcoming gatherings and opportunities to participate.",
+      "body": "JCAC brings art and culture into the public sphere through a diverse range of events and festivals. From regular cultural presentations to large-scale multidisciplinary celebrations, our programmes create opportunities for artists to share their work, audiences to experience diverse art forms, and communities to engage with culture.\n\nThrough performances, conversations, workshops and cultural gatherings, JCAC seeks to create an environment where artistic expression is encouraged, traditions are celebrated and new creative experiences are welcomed.",
       "image": ""
     },
     {
       "title": "Facilities",
       "slug": "visit/facilities",
-      "body": "Stage a performance in the auditorium, organise a talk or workshop in a multipurpose hall, exhibit art in Chittara or Ambaka, or host an outdoor programme in an amphitheatre. Avasa offers artists a place to meet between sessions. Visitors can take a break at Arterra Café.",
+      "body": "At Jagannatha Center for Art & Culture, our spaces are designed to bring art, culture and community together. Each space serves a distinct purpose while contributing to a larger environment that encourages artistic expression, learning and cultural engagement.\n\nWith thoughtfully designed indoor and outdoor facilities, JCAC provides the infrastructure for a wide range of artistic and cultural activities, offering artists, institutions and audiences a place to create, present and experience the arts.",
       "image": ""
     },
     {
@@ -548,7 +556,7 @@
     {
       "title": "Our Spaces",
       "slug": "spaces",
-      "body": "JCAC has 12 venues across Mysuru’s Vijayanagar campus. Explore five multipurpose halls, two galleries, three open-air amphitheatres, the auditorium and Avasa, our artist lounge.",
+      "body": "At Jagannatha Center for Art & Culture, our spaces are designed to bring art, culture and community together. Each space serves a distinct purpose while contributing to a larger environment that encourages artistic expression, learning and cultural engagement.\n\nWith thoughtfully designed indoor and outdoor facilities, JCAC provides the infrastructure for a wide range of artistic and cultural activities, offering artists, institutions and audiences a place to create, present and experience the arts.",
       "image": ""
     },
     {
@@ -560,7 +568,7 @@
     {
       "title": "Programmes",
       "slug": "programmes",
-      "body": "Join Kala Saptami on Wednesdays or visit Uttarayana in January. Throughout the year, JCAC hosts exhibitions, performances, film screenings and talks for families, students, artists and arts enthusiasts.",
+      "body": "JCAC brings art and culture into the public sphere through a diverse range of events and festivals. From regular cultural presentations to large-scale multidisciplinary celebrations, our programmes create opportunities for artists to share their work, audiences to experience diverse art forms, and communities to engage with culture.\n\nThrough performances, conversations, workshops and cultural gatherings, JCAC seeks to create an environment where artistic expression is encouraged, traditions are celebrated and new creative experiences are welcomed.",
       "image": ""
     },
     {
@@ -578,19 +586,19 @@
     {
       "title": "Theatre",
       "slug": "academy/theatre",
-      "body": "Explore children’s theatre through the workshop archive. Ask about age groups, language and dates for the next session.",
+      "body": "No upcoming classes at the moment.",
       "image": ""
     },
     {
       "title": "Visual Arts",
       "slug": "academy/visual-arts",
-      "body": "Explore painting and studio workshops. Contact the team to check age groups, materials and whether you need to bring your own supplies.",
+      "body": "No upcoming classes at the moment.",
       "image": ""
     },
     {
       "title": "Workshops & Short Courses",
       "slug": "academy/short-courses",
-      "body": "Browse previous workshops and ask about the next short course in your preferred discipline. Include your experience level and available dates.",
+      "body": "No upcoming classes at the moment.",
       "image": ""
     },
     {
@@ -608,25 +616,25 @@
     {
       "title": "Auditorium",
       "slug": "venue-hire/auditorium",
-      "body": "For a staged performance or talk, include your audience size, rehearsal hours, sound and lighting needs. Check the seating plan and technical arrangements with the team.",
+      "body": "The centrepiece of JCAC, Vedika is a state-of-the-art auditorium designed to offer an exceptional experience for both artists and audiences. With advanced technical facilities, thoughtfully designed acoustics and a setting that brings every performance to life, it provides an impressive stage for music, dance, theatre and large-scale cultural productions. Vedika brings together the finest elements of performance infrastructure to make every artistic presentation a memorable experience.",
       "image": ""
     },
     {
       "title": "Multipurpose Halls",
       "slug": "venue-hire/halls",
-      "body": "For a talk, gathering or group session, describe your preferred seating arrangement, presentation equipment and time for setup.",
+      "body": "Designed for flexibility, our multipurpose halls accommodate different formats and scales of engagement. Whether for workshops, rehearsals, training sessions, meetings or private events, these spaces can be adapted to meet the needs of varied programmes and gatherings.",
       "image": ""
     },
     {
-      "title": "Exhibition Spaces",
+      "title": "Gallery Space",
       "slug": "venue-hire/exhibitions",
-      "body": "Share the number and dimensions of works, display method and installation dates. Check hanging arrangements, lighting and visitor access before booking.",
+      "body": "Our gallery space provides dedicated settings for visual arts and exhibitions. Chittara brings artists and audiences together through curated displays, art exhibitions and installations, creating opportunities to discover and engage with diverse forms of visual expression.",
       "image": ""
     },
     {
-      "title": "Workshops & Studios",
-      "slug": "venue-hire/studios",
-      "body": "For a practical session, specify group size, floor or table requirements, materials and cleanup time. Ask about storage for multi-day workshops.",
+      "title": "Amphitheatre",
+      "slug": "venue-hire/amphitheatre",
+      "body": "Set in an inviting outdoor environment, our open-air amphitheatres offer a refreshing setting for cultural experiences. The open skies and tranquil surroundings add a special charm to every performance, creating a relaxed atmosphere where audiences can unwind and enjoy art. Nakshatra, our rooftop amphitheatre, offers a distinctive setting with its own unique appeal.",
       "image": ""
     },
     {
@@ -670,6 +678,12 @@
       "slug": "visit/information",
       "body": "Check your event listing for admission details and arrive with your booking confirmation if required. Call before your visit for guidance on step-free access, parking or seating. Please ask before taking photographs.",
       "image": ""
+    },
+    {
+      "slug": "spaces/avasa",
+      "title": "Avasa",
+      "body": "Avasa offers comfortable residential facilities for artists and visiting practitioners, providing a welcoming space to stay during their association with JCAC. Designed to make their time at the centre convenient and pleasant, it ensures that artists have a comfortable place to reside while being part of the cultural activities and programmes at JCAC.",
+      "image": ""
     }
   ],
   "homepage": [
@@ -679,6 +693,38 @@
       "body": "Get news of performances, exhibitions and workshops in Mysuru delivered to your inbox.",
       "image": "/images/21.webp",
       "link": "https://www.instagram.com/reel/DhCl43aSIGZ/"
+    }
+  ],
+  "curators": [
+    {
+      "slug": "curator-24",
+      "title": "Sri. Manasa Nayana",
+      "body": "Manasa Nayana is a front runner among the current generation of classical musicians hailing from Karnataka. He has performed in concerts across India.\n\nOne of his popular lecture demonstrations is targeted at introducing classical music to uninitiated audiences, whether school students or travellers touring India. He has also given several lecture demonstrations and thematic concerts across the country.\n\nCurrently, he is an 'A' graded artist associated with All India Radio, Mysore.\n\nManasa Nayana is the recipient of many awards, including the 'Ananya Yuva Puraskara 2019' (Ananya, Bangalore) and Nalina Yuva Kala Bharathi (Nalinakanthi Fine Arts, Chennai).",
+      "image": ""
+    },
+    {
+      "slug": "curator-29",
+      "title": "Vidushi Kripa Phadke",
+      "body": "Vidushi Kripa Phadke is a renowned figure in the field of classical dance. For the past thirty years, she has been based in Mysore, where she founded the 'Nritya-giri' Performing Arts and Research Centre, training hundreds of dance enthusiasts and making a significant impact in the field of Bharatanatyam.\n\nCurrently, she serves as the Secretary of the prestigious 'Gana Bharati' organisation and as a Visiting Professor in the Department of Dance at Karnataka State Gangubai Hangal Music and Performing Arts University in Mysore.",
+      "image": "/images/faculty/kripa-phadke.jpg"
+    },
+    {
+      "slug": "curator-32",
+      "title": "Sai Shiv LakshmiKeshav",
+      "body": "Sai Shiv LakshmiKeshav is a professional Mridangam artiste and disciple of the world-renowned Mridangam maestro Guru Kaaraikkudi Mani, an A-grade artiste of All India Radio.\n\nHe performs regularly at mainstream concerts. In 2010, he started an initiative called 'Rhythms of Mysore' to promote percussive arts. He has performed at several prestigious organisations in Mysore, Bangalore and Chennai.",
+      "image": ""
+    },
+    {
+      "slug": "curator-35",
+      "title": "Sri. Ramanatha S. (‘Ranna’)",
+      "body": "Sri Ramanatha S is presently a playwright, artiste, play director and Principal of the Theatre Training Institute, Bharathiya Ranga Shikshana Kendra, Rangayana, Mysore.\n\nHe has acted in more than 100 plays performed by Nataka Karnataka and Rangayana under the direction of noted directors from India and abroad.\n\nHe has worked as Co-ordinator for the Government of India and United Nations-sponsored Street Play Workshop on Primary Education and Literacy.\n\nHe also worked as Chief Coordinator for Bahuroopi 2017, the International Theatre Festival organised by Rangayana, Mysore.\n\nHe has written numerous plays and books and has been awarded various fellowships and awards.",
+      "image": ""
+    },
+    {
+      "slug": "curator-41",
+      "title": "Dr. Rama V Bennur",
+      "body": "Dr. Rama Bennur is a Music Critic and scholar/journalist and Kannada lecturer with varied contributions to the field of music through numerous publications, translations, conference talks and special articles.\n\nDr. Rama Bennur is the proud inheritor of a tradition of Culture and Music from her Great Grand Father Veene Seshanna (Court Musician at Kingdom of Mysore) and her father Swaramurthi V N Rao.\n\nMarried to an engineer Vijay Bennur, she has continued her tradition through her multifarious contributions as a critic, composer and teacher.\n\nShe has served as the President of ‘Ganabharati’ Mysuru. Now she is a visiting professor at Gangubai Hanagal University of Performing Arts, Mysuru.",
+      "image": "/images/dr-rama-v-bennur.png"
     }
   ]
 }

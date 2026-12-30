@@ -1,0 +1,31 @@
+@supports (mask-image: url("")) {
+  bdi.jcac-mark {
+    display: inline-block;
+    position: relative;
+    width: 2.1em;
+    height: .71em;
+    overflow: hidden;
+    vertical-align: baseline;
+    white-space: nowrap;
+    text-indent: -9999px;
+    flex-shrink: 0;
+  }
+  bdi.jcac-mark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    mask: url("/brands/jcac.png") left center / 216.5% auto no-repeat;
+  }
+  :is(h1,h2,h3) .jcac-mark {
+    width: 2.05em;
+    height: .69em;
+  }
+  #event-heading .jcac-mark, .inside-title .jcac-mark {
+    color: #000;
+  }
+}
+@media (forced-colors: active) {
+  bdi.jcac-mark { display: inline; text-indent: 0; }
+  bdi.jcac-mark::before { display: none; }
+}

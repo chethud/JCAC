@@ -1,3 +1,4 @@
+import rules from "./academyRules.json";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -15,19 +16,17 @@ const days = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(
 export function AdmissionNotes() {
   return (
     <details className="aaroha-notes">
-      <summary>Levels, fees and registration</summary>
+      <summary>General rules, fees and registration</summary>
       <p>
         Beginner, intermediate and advanced levels are available. Only Kathak
         and Bharatanatyam offer a choice of batches.
       </p>
-      <p>
-        Collect your application form at the JCAC administrative desk. The
-        one-time registration fee is ₹3,000, valid for three months.
-      </p>
-      <p>
-        Pay monthly fees one month in advance. Fees are non-refundable. JCAC
-        reserves the right to revise the fee structure.
-      </p>
+      {rules.map(rule => (
+        <div key={rule.title}>
+          <h3>{rule.title}</h3>
+          <ul>{rule.points.map(point => <li key={point}>{point}</li>)}</ul>
+        </div>
+      ))}
     </details>
   );
 }
@@ -66,7 +65,10 @@ export default function AcademySchedule({ data }: { data: Catalog }) {
     }
   }
   const teacher = (r: Item) =>
-    data.faculty.find((f) => f.slug === r.faculty)?.title;
+    data.faculty
+      .filter((f) => f.slug === r.faculty || f.body === r.title)
+      .map((f) => f.title)
+      .join(" · ");
   const courses = data.courses.filter(
     (r) =>
       (!day || r.schedule.includes(day)) &&
@@ -88,7 +90,7 @@ export default function AcademySchedule({ data }: { data: Catalog }) {
   return (
     <>
       <div className="utt-head academy-head">
-        <small>Aaroha Academy</small>
+        <img src="/brands/aaroha.png" alt="Aaroha Academy" />
         <h1>
           Weekly <em>Class Schedule</em>
         </h1>

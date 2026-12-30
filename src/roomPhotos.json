@@ -1,0 +1,158 @@
+{
+  "ambaka": [
+    {
+      "slug": "ambaka-panorama-195738",
+      "title": "Ambaka panoramic view 1"
+    },
+    {
+      "slug": "ambaka-gallery",
+      "title": "Ambaka gallery"
+    },
+    {
+      "slug": "hall-panorama",
+      "title": "Panoramic view of the hall"
+    }
+  ],
+  "angala": [
+    {
+      "slug": "angala-at-night",
+      "title": "Angala at night"
+    },
+    {
+      "slug": "angala-seating",
+      "title": "Angala seating"
+    },
+    {
+      "slug": "angala-at-dusk",
+      "title": "Angala at dusk"
+    },
+    {
+      "slug": "angala-from-above",
+      "title": "Angala from above"
+    },
+    {
+      "slug": "performance-at-angala",
+      "title": "Performance at Angala"
+    }
+  ],
+  "arterra": [
+    {
+      "slug": "arterra-cafe-seating",
+      "title": "Arterra Café seating"
+    },
+    {
+      "slug": "arterra-cafe-interior",
+      "title": "Arterra Café interior"
+    }
+  ],
+  "avarana": [
+    {
+      "slug": "avarana",
+      "title": "Avarana seating"
+    }
+  ],
+  "kalyani": [
+    {
+      "slug": "kalyani-courtyard",
+      "title": "Kalyani courtyard"
+    },
+    {
+      "slug": "kalyani-steps",
+      "title": "Kalyani steps"
+    },
+    {
+      "slug": "audience-at-kalyani",
+      "title": "Audience at Kalyani"
+    }
+  ],
+  "lasya": [
+    {
+      "slug": "lasya",
+      "title": "Lasya hall"
+    },
+    {
+      "slug": "hall-panorama",
+      "title": "Panoramic view of the hall"
+    }
+  ],
+  "nakshathra": [
+    {
+      "slug": "nakshathra",
+      "title": "Nakshathra stage"
+    },
+    {
+      "slug": "nakshathra-panorama",
+      "title": "Nakshathra panorama"
+    },
+    {
+      "slug": "nakshathra-from-above",
+      "title": "Nakshathra from above"
+    },
+    {
+      "slug": "performance-at-nakshathra",
+      "title": "Performance at Nakshathra"
+    }
+  ],
+  "tandava": [
+    {
+      "slug": "tandava-interior",
+      "title": "Tandava interior"
+    },
+    {
+      "slug": "tandava-hall",
+      "title": "Tandava hall"
+    },
+    {
+      "slug": "tandava-windows",
+      "title": "Tandava windows"
+    },
+    {
+      "slug": "dance-class-at-tandava",
+      "title": "Dance class at Tandava"
+    }
+  ],
+  "vedika": [
+    {
+      "slug": "view-from-the-vedika-stage",
+      "title": "View from the Vedika stage"
+    },
+    {
+      "slug": "vedika-side-seating",
+      "title": "Vedika side seating"
+    },
+    {
+      "slug": "vedika-auditorium",
+      "title": "Vedika auditorium"
+    },
+    {
+      "slug": "auditorium-stage",
+      "title": "Vedika stage"
+    },
+    {
+      "slug": "audience-at-vedika",
+      "title": "Audience at Vedika"
+    }
+  ],
+  "chittara": [
+    {
+      "slug": "chittara-panorama-193617",
+      "title": "Chittara panoramic view 1"
+    },
+    {
+      "slug": "chittara-panorama-193725",
+      "title": "Chittara panoramic view 2"
+    },
+    {
+      "slug": "chittara-panorama-193909",
+      "title": "Chittara panoramic view 3"
+    },
+    {
+      "slug": "chittara-panorama-194049",
+      "title": "Chittara panoramic view 4"
+    },
+    {
+      "slug": "chittara-20261217-095510",
+      "title": "Chittara gallery interior"
+    }
+  ]
+}

@@ -1,7 +1,52 @@
+import { failed, sendEnquiry, useEnquiryConsent } from "./EnquiryConsent";
+import { confirmSubmission } from "./AccountForm";
+import { RentalSpecs } from "./RentalSpecs";
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { nav, rooms, routes } from "./navigation";
+import { useRef, useState } from "react";
+import { hireRooms, hireLinks, nav, rooms, routes } from "./navigation";
 import { day, type Item } from "./data";
+import "./supporters.css";
+
+function Supporters({supporters, acknowledgements}: {supporters:Item[]; acknowledgements:Item[]}) {
+  const track = useRef<HTMLDivElement>(null);
+  function nextLogo() {
+    const animation = track.current?.getAnimations()[0];
+    if (!animation || !supporters.length) return;
+    const duration = Number(animation.effect?.getTiming().duration);
+    animation.currentTime = Number(animation.currentTime) + duration / supporters.length;
+  }
+  return (
+    <div className="supporters">
+      <div className="supporter-heading">
+        <h2>Supported by</h2>
+        <button type="button" aria-label="Next supporter logo" onClick={nextLogo}>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 12h18m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+      <div className="supporter-window">
+        <div className="supporter-track" ref={track}>
+          {[0, 1].map(copy => (
+            <div key={copy} aria-hidden={copy === 1}>
+              {supporters.map(({ title, image, slug }) => (
+                <img key={slug} src={image} alt={title} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <table className="supporter-list" aria-label="JCAC supporters">
+        <thead><tr><th scope="col">Name</th><th scope="col">Company Name</th></tr></thead>
+        <tbody>
+          {acknowledgements.map(({person,company,slug}) => (
+            <tr key={slug}><td>{person}</td><td>{company}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 const spaces: Record<string, string> = {
   Navaranga: "Multipurpose hall",
@@ -9,13 +54,13 @@ const spaces: Record<string, string> = {
   Lasya: "Multipurpose hall",
   Vistaara: "Multipurpose hall",
   Avarana: "Multipurpose hall",
-  Chittara: "Gallery",
-  Ambaka: "Gallery",
+  Chittara: "Gallery space",
+  Ambaka: "Multipurpose hall",
   Angala: "Open-air amphitheatre",
   Nakshathra: "Open-air amphitheatre",
   Kalyani: "Open-air amphitheatre",
   Vedica: "Auditorium",
-  Avasa: "Artist lounge",
+  Avasa: "Artist residency",
 };
 
 function chat(c: Item, msg: string) {
@@ -25,7 +70,9 @@ export function Directory({
   intro,
   path,
   contact: c,
+  photos = [], supporters = [], patrons = [],
 }: {
+  photos?: Item[]; supporters?: Item[]; patrons?: Item[];
   intro?: string;
   path: string;
   contact: Item;
@@ -34,6 +81,9 @@ export function Directory({
     name = routes[path],
     space = path.startsWith("/spaces/"),
     hire = path.startsWith("/venue-hire/");
+  const [selected, selectPhoto] = useState(0);
+  const photo = photos[selected] || photos[0];
+  const profile = space && (photo || path === "/spaces/chittara");
   return (
     <>
       {path === "/academy" && (
@@ -44,22 +94,88 @@ export function Directory({
           Explore Kala Saptami and Uttarayana →
         </Link>
       )}
-      {space && <h2>{spaces[name]}</h2>}
-      {path === "/spaces/tandava" && (
-        <img
-          className="space-art"
-          src="/brands/tandava.png"
-          alt="Sculpture of a dancer"
-        />
+      {profile ? (
+        <div className="space-profile">
+          <figure>
+            {photo ? (
+              <>
+                <a
+                  className="space-main-photo"
+                  href={photo.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={"Open full photo: " + photo.title}
+                >
+                  <img
+                    src={photo.image}
+                    alt={photo.title}
+                  />
+                </a>
+                {photos.length > 1 && (
+                  <div
+                    className="space-thumbs"
+                    role="group"
+                    aria-label={name + " photos"}
+                  >
+                    {photos.map((image, i) => (
+                      <button
+                        type="button"
+                        key={image.slug}
+                        aria-label={
+                          "Show photo " +
+                          (i + 1) +
+                          " of " +
+                          photos.length +
+                          ": " +
+                          image.title
+                        }
+                        aria-pressed={image === photo}
+                        onClick={() => selectPhoto(i)}
+                      >
+                        <img src={image.image} alt="" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <img
+                  src="/venues/ground-floor-entrance.webp"
+                  alt="Main entrance to JCAC"
+                />
+                <figcaption>
+                  JCAC main entrance ·{" "}
+                  <Link to="/visit/map?floor=0">
+                    Find Chittara on the ground floor →
+                  </Link>
+                </figcaption>
+              </>
+            )}
+          </figure>
+          <div>
+            <h2>{spaces[name]}</h2>
+            <RentalSpecs path={path} />
+            {intro && <p>{intro}</p>}
+            <Link
+              className="btn"
+              to={"/venue-hire/enquiry?space=" + encodeURIComponent(name)}
+            >
+              Enquire about {name}
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <>
+          {path === "/venue-hire/auditorium" && (
+            <h2><Link to="/spaces/vedica">Vedica ↗</Link></h2>
+          )}
+          {space && <h2>{spaces[name]}</h2>}
+          <RentalSpecs path={path} />
+        </>
       )}
-      {path === "/spaces/avasa" && (
-        <p>
-          Avasa gives visiting artists a place to rest between performances,
-          meet fellow practitioners and exchange ideas.
-        </p>
-      )}
-      {intro && <p className="intro-copy">{intro}</p>}
-      {space && (
+      {!profile && intro && <p className="intro-copy">{intro}</p>}
+      {space && !profile && (
         <p className="intro-copy">
           Planning a visit to {name}? Contact JCAC for a walkthrough, directions
           within the centre and details of the layout, seating and access. For a
@@ -67,9 +183,12 @@ export function Directory({
         </p>
       )}
       {path === "/about/partners" && (
+        <>
+        <Supporters supporters={supporters} acknowledgements={patrons} />
         <Link className="more" to="/support/sponsorships">
           Ways to partner →
         </Link>
+        </>
       )}
       {path === "/support/sponsorships" && (
         <>
@@ -86,16 +205,47 @@ export function Directory({
           </ul>
         </>
       )}
+      {hireRooms[path] && (
+        <div className="directory-links">
+          {hireRooms[path].map(room => {
+            const url = "/spaces/" + room.toLowerCase();
+            return (
+              <Link key={room} to={url}>
+                <span>{room}<RentalSpecs path={url} compact /></span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+      {path === "/spaces" && (
+        <>
+          <div className="actions">
+            <Link className="btn" to={hireLinks["Venue Enquiry"]}>Enquire about a venue →</Link>
+          </div>
+          <h2>Venue hire</h2>
+          <div className="directory-links">
+            {Object.entries(hireLinks).filter(([, url]) => url !== hireLinks["Venue Enquiry"]).map(([label, url]) => (
+              <Link key={url} to={url}>{label} <span>↗</span></Link>
+            ))}
+          </div>
+          <h2>Browse by space</h2>
+        </>
+      )}
       {group ? (
         <div className="directory-links">
           {Object.entries(group)
             .slice(1)
+            .filter(([, url]) => path !== "/spaces" || url.startsWith("/spaces/"))
             .map(([label, url]) => (
               <Link key={url} to={url}>
                 <span>
                   {label}
                   {path === "/spaces" && (
-                    <small className="space-type">{spaces[label]}</small>
+                    <>
+                      <small className="space-type">{spaces[label]}</small>
+                      <RentalSpecs path={url} compact />
+                    </>
                   )}
                 </span>{" "}
                 <span>↗</span>
@@ -104,7 +254,7 @@ export function Directory({
         </div>
       ) : (
         <div className="actions">
-          {(hire || space) && (
+          {(hire || space) && !profile && (
             <Link
               className="btn"
               to={"/venue-hire/enquiry?space=" + encodeURIComponent(name)}
@@ -154,7 +304,7 @@ export function Enquiry({
       "Help me choose",
       ...rooms,
       ...venues.map((v) => v.title),
-      ...Object.keys(nav["/venue-hire"]).slice(1, -1),
+      ...Object.keys(hireLinks).slice(0, -1),
     ]),
   ];
   const preset =
@@ -162,32 +312,45 @@ export function Enquiry({
       ? ""
       : new URLSearchParams(window.location.search).get("space") || "";
   const [draft, set] = useState("");
+  const [status, setStatus] = useState("");
+  const consent = useEnquiryConsent(false, true);
+  const sending = status === "Sending…";
   return (
     <form
       className="hire-form"
-      onChange={() => set("")}
-      onSubmit={(e) => {
+      onChange={() => {set(""); setStatus("");}}
+      onSubmit={async e => {
         e.preventDefault();
-        const f = new FormData(e.currentTarget);
-        set(
-          "Hello JCAC, please confirm availability and charges.\n" +
-            Array.from(f.entries())
-              .map(([k, v]) => k + ": " + v)
-              .join("\n"),
-        );
+        if (!consent.agreed || sending) return;
+        const values = Object.fromEntries(new FormData(e.currentTarget)) as Record<string,string>;
+        if ((e.nativeEvent as SubmitEvent).submitter?.id === "review-whatsapp") {
+          set("Hello JCAC, please confirm availability and charges.\n" +
+            Object.entries(values).filter(([k]) => k !== "website").map(([k,v]) => (k === "target" ? "Venue" : k) + ": " + v).join("\n"));
+          return;
+        }
+        set("");
+        setStatus("Sending…");
+        try {
+          if (!await sendEnquiry("venue",values,consent.agreed)) return setStatus(failed);
+          confirmSubmission("venue_enquiries");
+        } catch { setStatus(failed); }
       }}
     >
       <p>
-        Prepare your enquiry, then review and send it in WhatsApp. JCAC will
-        need to confirm the booking.
+        Send your enquiry by email or review it before sending on WhatsApp. JCAC will confirm availability and charges.
       </p>
       <label>
         Your name
-        <input name="Name" required maxLength={80} />
+        <input name="name" required maxLength={80} />
+      </label>
+      <label>Email<input name="email" type="email" required maxLength={254} /></label>
+      <label>Phone<input name="phone" type="tel" required pattern="[+0-9 ]{8,20}" /></label>
+      <input hidden name="website" tabIndex={-1} />
+      <label>Event type<input name="type" required maxLength={100} />
       </label>
       <label>
         Space
-        <select name="Venue" defaultValue={preset}>
+        <select name="target" defaultValue={preset === "Vedika" ? "Vedika Auditorium" : preset}>
           {choices.map((v) => (
             <option key={v}>{v}</option>
           ))}
@@ -195,17 +358,20 @@ export function Enquiry({
       </label>
       <label>
         Preferred date
-        <input name="Date" type="date" min={day()} required />
+        <input name="date" type="date" min={day()} required />
       </label>
       <label>
         Expected attendance
-        <input name="Guests" type="number" required min="1" />
+        <input name="attendees" type="number" required min="1" />
       </label>
       <label>
         Programme, timings and setup
-        <textarea required name="Details" maxLength={600} />
+        <textarea required name="requirements" maxLength={600} />
       </label>
-      {draft ? (
+      {consent.checkbox}
+      <button className="btn" disabled={!consent.agreed || sending}>Send enquiry</button>
+      <output>{status}</output>
+      {draft && consent.agreed ? (
         <>
           <p style={{ whiteSpace: "pre-wrap" }}>{draft}</p>
           <a className="btn" href={chat(contact, draft)}>
@@ -213,7 +379,7 @@ export function Enquiry({
           </a>
         </>
       ) : (
-        <button className="btn">Review enquiry →</button>
+        <button className="btn" id="review-whatsapp" disabled={!consent.agreed || sending}>Review for WhatsApp →</button>
       )}
     </form>
   );

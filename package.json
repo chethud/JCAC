@@ -39,6 +39,7 @@
     "embla-carousel-react": "^8.6.0",
     "eslint": "^9.39.5",
     "jsdom": "^24.1.3",
+    "leaflet": "^1.9.4",
     "lighthouse": "^12.8.2",
     "lucide-react": "^0.562.0",
     "motion": "^12.23.24",
@@ -57,6 +58,7 @@
     "zod": "^4.3.5"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.6.3"
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/leaflet": "^1.9.23"
   }
 }

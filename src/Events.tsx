@@ -1,8 +1,24 @@
+import { FestivalDay } from "./FestivalDay";
+import { festivalDates } from "./Schedule";
+import initial from "./uttarayana.json";
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { day, instant, past, when, type Item } from "./data";
-export function Calendar({ rows }: { rows: Item[] }) {
-  const [month, set] = useState(day().slice(0, 7));
+
+import { day, instant, past, type Item } from "./data";
+export function Calendar({
+  rows,
+  festival,
+}: {
+  rows: Item[];
+  festival: typeof initial;
+}) {
+  const [month, set] = useState(() => {
+    const param =
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("month");
+    return param && /^\d{4}-(0[1-9]|1[0-2])$/.test(param)
+      ? param
+      : day().slice(0, 7);
+  });
   const first = new Date(month + "-01T00:00Z");
   function shift(n: number) {
     const d = new Date(first);
@@ -20,6 +36,9 @@ export function Calendar({ rows }: { rows: Item[] }) {
             timeZone: "UTC",
           })}
         </h3>
+        <button onClick={() => set(festivalDates[0].iso.slice(0, 7))}>
+          Uttarayana 2027
+        </button>
         <button onClick={() => set(day().slice(0, 7))}>Today</button>
         <button onClick={() => shift(1)}>Next →</button>
       </div>
@@ -33,20 +52,25 @@ export function Calendar({ rows }: { rows: Item[] }) {
         {Array.from({ length: 31 }, (_, i) => {
           const date = month + "-" + String(i + 1).padStart(2, "0");
           if (day(new Date(date)) !== date) return null;
+          const index = festivalDates.findIndex((d) => d.iso === date);
+          const entries = festival
+            .filter((r) => +r.day === index + 1)
+            .sort((a, b) => a.from.localeCompare(b.from));
           const list = rows.filter(
             (r) =>
               day(new Date(instant(r.start))) <= date &&
               day(new Date(instant(r.end || r.start))) >= date,
           );
-          return (
-            <div key={date} className={list.length ? "filled" : ""}>
-              {i + 1}
-              {list.map((r) => (
-                <Link key={r.slug} to={"/events/" + r.slug}>
-                  {r.title} · {when(r)}
-                </Link>
-              ))}
-            </div>
+          return entries.length || list.length ? (
+            <FestivalDay
+              key={date}
+              iso={date}
+              index={index}
+              entries={entries}
+              events={list.sort((a, b) => instant(a.start) - instant(b.start))}
+            />
+          ) : (
+            <div key={date}>{i + 1}</div>
           );
         })}
       </div>
@@ -93,11 +117,13 @@ export function Listing({
   rows,
   archive = false,
   calendar = false,
+  festival = initial,
   render,
 }: {
   rows: Item[];
   archive?: boolean;
   calendar?: boolean;
+  festival?: typeof initial;
   render: (rows: Item[]) => React.ReactNode;
 }) {
   const [cat, set] = useState(""),
@@ -108,7 +134,15 @@ export function Listing({
   return (
     <>
       <div className="actions">
-        {[...new Set(["", ...rows.map((r) => r.category)])].map((c) => (
+        {[
+          ...new Set([
+            "",
+            ...rows.map((r) => r.category).filter(Boolean),
+            ...(calendar
+              ? ["Festivals", ...festival.map((r) => r.category)]
+              : []),
+          ]),
+        ].map((c) => (
           <button key={c} aria-pressed={cat === c} onClick={() => set(c)}>
             {c || "All"}
           </button>
@@ -122,7 +156,14 @@ export function Listing({
           </select>
         )}
       </div>
-      {calendar && <Calendar rows={filtered} />}
+      {calendar && (
+        <Calendar
+          rows={filtered}
+          festival={festival.filter(
+            (r) => !cat || cat === "Festivals" || r.category === cat,
+          )}
+        />
+      )}
       {render(
         filtered
           .filter((r) => past(r) === archive)

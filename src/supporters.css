@@ -1,0 +1,52 @@
+.supporters { margin-block: 2rem; min-width: 0; }
+.supporter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.supporter-heading h2 { margin: 0; }
+.supporter-heading button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; padding: 0; color: #741535; cursor: pointer; }
+.supporter-window:hover .supporter-track, .supporters:has(button:focus-visible) .supporter-track { animation-play-state: paused; }
+.supporter-window { background: white; border-radius: 1rem; overflow: hidden; }
+.supporter-track { display: flex; width: max-content; animation: supporter-scroll 48s linear infinite; }
+.supporter-track > div { display: flex; justify-content: space-around; min-width: 100vw; }
+.supporter-track img { width: clamp(128px, 14vw, 174px); height: 94px; margin: 22px 20px; object-fit: contain; }
+@keyframes supporter-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .supporter-track { animation: none; width: 100%; }
+  .supporter-track > div { flex-wrap: wrap; min-width: 0; width: 100%; }
+  .supporter-track img { width: 40%; margin: 10px 0; }
+  .supporter-track > div[aria-hidden="true"], .supporter-heading button { display: none; }
+}
+.supporter-track img[alt="Sankalp"] { background: #34151f; padding: 12px; border-radius: 8px; }
+.supporter-list {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  margin-top: 1.5rem;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e8ddd2, 0 6px 20px #34151f08;
+  line-height: 1.5;
+}
+.supporter-list :is(th, td) {
+  padding: 15px clamp(16px, 2.2vw, 32px);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.supporter-list th {
+  background: var(--wine);
+  color: #fffaf5;
+  font-weight: 650;
+  padding-block: 18px;
+}
+.supporter-list th + th { border-left: 1px solid #ffffff38; }
+.supporter-list td + td { border-left: 1px solid #eee5dd; }
+.supporter-list tbody tr + tr td { border-top: 1px solid #eee5dd; }
+.supporter-list tbody tr:nth-child(even) { background: #fdf9f5; }
+.supporter-list td:first-child { font-weight: 550; }
+.supporter-list td:empty::before { content: "—"; color: #a9978e; }
+@media (max-width: 600px) {
+  .supporter-list { border-radius: 15px; font-size: .85rem; line-height: 1.45; }
+  .supporter-list :is(th, td) { padding: 12px 3vw; }
+  .supporter-list th { padding-block: 14px; }
+}

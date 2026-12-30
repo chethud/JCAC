@@ -12,8 +12,8 @@ import {
   ChevronDown,
 } from "lucide-react";
 import initial from "./uttarayana.json";
-type Session = (typeof initial)[number];
-const festivalDates = ["Friday", "Saturday", "Sunday", "Monday", "Tuesday"].map(
+type Session = (typeof initial)[number] & {image?:string};
+export const festivalDates = ["Friday", "Saturday", "Sunday", "Monday", "Tuesday"].map(
   (weekday, index) => ({
     short: weekday.slice(0, 3) + " " + (22 + index) + " Jan",
     full: weekday + ", " + (22 + index) + " January 2027",
@@ -28,14 +28,18 @@ const photos: Record<string, number[]> = {
   Literature: [29, 16, 32, 34],
 };
 const photo = (art: string, index = 0) =>
-  "/images/" + photos[art][index % photos[art].length] + "-sm.webp";
-function clock(v: string) {
+  photos[art] ? "/images/" + photos[art][index % photos[art].length] + "-sm.webp" : "/brands/uttarayana-white.png";
+export function sessionTime(r: Pick<Session,"from"|"until">) {
+  if (!r.from) return "Throughout the day";
+  return clock(r.from) + (r.until ? " – " + clock(r.until) : " onwards");
+}
+export function clock(v: string) {
   let [h, m] = v.split(":");
   return (+h % 12 || 12) + ":" + m + (+h < 12 ? " am" : " pm");
 }
 export default function Schedule({ rows = initial }: { rows?: Session[] }) {
   const [pass, admit] = useState("All"),
-    [day, pick] = useState(""),
+    [day, pick] = useState(() => new URLSearchParams(globalThis.location?.search).get("day")?.match(/^[1-5]$/)?.[0] || ""),
     [art, filter] = useState(""),
     [query, search] = useState(""),
     [venues, choose] = useState<string[]>([]),
@@ -96,7 +100,7 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
         </div>
         <div>
           <Clock3 />
-          {clock(r.from)} – {clock(r.until)} IST
+          {sessionTime(r)} IST
         </div>
       </>
     );
@@ -107,7 +111,7 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
         <h1 className="festival-title">
           Explore <img src="/brands/uttarayana.png" alt="Uttarayana" />
         </h1>
-        <small>Festival calendar · 22–26 January 2027</small>
+        <small>Tentative festival calendar · 22–26 January 2027</small>
         <MapLink />
       </div>
       <div className="utt">
@@ -208,7 +212,7 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
                 {art ? "Art form: " + art : "Art form"}
                 <ChevronDown />
               </summary>
-              {["", ...arts].map((t) => (
+              {["", ...new Set(rows.map(r=>r.category))].map((t) => (
                 <label key={t}>
                   <input
                     type="radio"
@@ -241,7 +245,7 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
                   <div className="utt-image">
                     <img
                       loading="lazy"
-                      src={photo(
+                      src={r.image || photo(
                         r.category,
                         rows
                           .filter((x) => x.category === r.category)
@@ -326,3 +330,4 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
     </>
   );
 }
+

@@ -1,19 +1,20 @@
+import { youtubeId } from "../lib/studio";
 import { MapLink } from "./VenueMap";
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
+  Instagram,
   ArrowUpRight,
   MapPin,
   Coffee,
   Images,
   Landmark,
   X,
-  PlayCircle,
 } from "lucide-react";
 import { day, instant, href, type Catalog, type Item } from "./data";
 export const hours = "Contact hours · 10 AM to 6 PM IST";
 const menu =
-  "https://wa.me/917899033303?text=Please%20share%20the%20Arterra%20menu";
+  "https://www.speque.com/ContactLessDining/Menu/Restaurant/618682708";
 const keys = ["Events today", "Location", "Café", "Gallery", "Spaces"];
 const urls = [
   "/events/calendar",
@@ -28,10 +29,16 @@ export function Cafe() {
       <img
         width="138"
         height="138"
-        src="/brands/menu.svg"
-        alt="Scan to request the Arterra menu on WhatsApp"
+        src="/brands/arterra-menu.png"
+        alt="Scan to open the Arterra Café menu"
       />
-      <a href={menu}>Request the café menu on WhatsApp ↗</a>
+      <div className="cafe-links">
+        <a href={menu} target="_blank" rel="noopener noreferrer">View café menu ↗</a>
+        <a href="https://www.instagram.com/arterramysuru/" target="_blank" rel="noopener noreferrer">
+          <Instagram size={20} aria-hidden="true" />
+          <span>Follow @arterramysuru on Instagram ↗</span>
+        </a>
+      </div>
     </div>
   );
 }
@@ -170,14 +177,11 @@ export function ProgrammeLinks() {
   return (
     <div className="directory-links">
       {Object.entries({
-        "Uttarayana · Schedule": "/uttarayana",
         "Kala Saptami": "/festivals/kala-saptami",
-        "JCAC Collective": "/programmes/collective",
-        "JCAC Workshops": "/workshops",
-        "Guest events at JCAC": "/events/guest",
+        "Uttarayana · Schedule": "/uttarayana",
+        Workshops: "/workshops",
         "Event calendar": "/events/calendar",
         "Past events": "/events/past",
-        Videos: "/gallery/videos",
       }).map(([name, url]) => (
         <Link key={url} to={url}>
           {name} <span>↗</span>
@@ -186,84 +190,27 @@ export function ProgrammeLinks() {
     </div>
   );
 }
-const [filmUrl] = Object.values(
-  import.meta.glob<string>("./media/jcac-film.{mp4,webm}", {
-    eager: true,
-    query: "?url",
-    import: "default",
-  }),
-);
-export function Film({ front }: { front?: Item }) {
-  const player = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
-  const poster = front?.image || "/images/21.webp";
-  const reel = front?.link || "https://www.instagram.com/reel/DhCl43aSIGZ/";
-  const [failed, setFailed] = useState(false);
-  if (filmUrl && !failed)
-    return (
-      <div className="jcac-film inline-film">
-        <video
-          src={filmUrl}
-          aria-label="JCAC film"
-          poster={poster}
-          autoPlay
-          muted
-          playsInline
-          loop
-          controls
-          onError={() => setFailed(true)}
-        />
-        <Link to="/gallery/videos">More videos →</Link>
-      </div>
-    );
+export function Film({link}: {link?: string}) {
+  const id = youtubeId(link) || "IA7dJQvZYZc";
   return (
-    <>
-      <div
-        className="jcac-film"
-        style={{
-          backgroundImage:
-            "linear-gradient(0deg,#170608e6,transparent 50%),url(" +
-            JSON.stringify(poster) +
-            ")",
-        }}
-      >
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          onClick={() => {
-            player.current?.showModal();
-            setOpen(true);
-          }}
-        >
-          <PlayCircle size={48} />
-          <span>Watch the film</span>
-        </button>
+    <div className="featured-film">
+      <div className="featured-player">
+      <iframe
+        title="JCAC film on YouTube"
+        loading="lazy"
+        src={"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=1&playsinline=1&rel=0"}
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+      </div>
+      <div className="featured-links">
+        <a href={"https://youtu.be/"+id} target="_blank" rel="noreferrer">
+          Watch on YouTube ↗
+        </a>
         <Link to="/gallery/videos">More videos →</Link>
       </div>
-      <dialog
-        className="film-player"
-        ref={player}
-        aria-label="JCAC film"
-        onClose={() => setOpen(false)}
-      >
-        <div>
-          <a href={reel} target="_blank" rel="noreferrer">
-            Open on Instagram ↗
-          </a>
-          <button type="button" onClick={() => player.current?.close()}>
-            Close ×
-          </button>
-        </div>
-        {open && (
-          <iframe
-            title="JCAC film on Instagram"
-            src={reel + "embed/"}
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-          />
-        )}
-      </dialog>
-    </>
+    </div>
   );
 }
 export function Feedback({ contact }: { contact: Item }) {

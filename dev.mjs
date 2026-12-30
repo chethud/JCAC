@@ -89,6 +89,10 @@ const server = await createServer({
               }
               if (
                 !Object.hasOwn(pages, path) &&
+                path !== "/programmes/events-festivals" &&
+                path !== "/venue-hire/studios" &&
+                path !== "/venue-hire" &&
+                path !== "/whats-on" &&
                 !Object.hasOwn(special, path) &&
                 !path.includes("/entry-") &&
                 !path.startsWith("/events/event-")

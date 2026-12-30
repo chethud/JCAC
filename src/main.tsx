@@ -1,6 +1,6 @@
 import { PublicBoundary } from "./PublicBoundary";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, useLocation } from "react-router-dom";
 import {
   QueryClient,
   QueryClientProvider,
@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-query";
 import { load } from "./data";
 import Site from "./Site";
+import { OpeningPopup } from "./OpeningPopup";
 import "./style.css";
 function Public() {
   const url = useLocation();
@@ -18,6 +19,19 @@ function Public() {
     refetchInterval: 120000,
     retry: 1,
   });
+  if (url.pathname.replace(/\/$/, "") === "/programmes/events-festivals")
+    return (
+      <Navigate replace to={"/programmes/collective" + url.search + url.hash} />
+    );
+  if (
+    url.pathname.replace(/\/$/, "") === "/venue-hire" ||
+    url.pathname.replace(/\/$/, "") === "/venue-hire/studios"
+  )
+    return <Navigate replace to={"/spaces" + url.search + url.hash} />;
+  if (url.pathname.replace(/\/$/, "") === "/whats-on")
+    return <Navigate replace to={"/programmes" + url.search + url.hash} />;
+  if (url.pathname.replace(/\/$/, "") === "/visit")
+    return <Navigate replace to={"/contact" + url.search + url.hash} />;
   if (isError || (data && !data.site_settings?.length))
     return (
       <section>
@@ -28,11 +42,14 @@ function Public() {
       </section>
     );
   return data ? (
-    <Site
-      key={url.key}
-      data={data}
-      path={url.pathname.replace(/\/$/, "") || "/"}
-    />
+    <>
+      <OpeningPopup rows={data.popups || []} />
+      <Site
+        key={url.key}
+        data={data}
+        path={url.pathname.replace(/\/$/, "") || "/"}
+      />
+    </>
   ) : (
     <section className="animate-pulse">Loading JCAC…</section>
   );

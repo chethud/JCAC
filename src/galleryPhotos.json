@@ -1,0 +1,478 @@
+[
+  {
+    "slug": "dance-1",
+    "title": "Dance in the spotlight",
+    "category": "Dance",
+    "image": "/gallery/dance-1.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-2",
+    "title": "Ensemble in blue light",
+    "category": "Dance",
+    "image": "/gallery/dance-2.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-3",
+    "title": "A solo in gold",
+    "category": "Dance",
+    "image": "/gallery/dance-3.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-4",
+    "title": "Dancers in formation",
+    "category": "Dance",
+    "image": "/gallery/dance-4.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-5",
+    "title": "Seated ensemble",
+    "category": "Dance",
+    "image": "/gallery/dance-5.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-6",
+    "title": "A circle of dancers",
+    "category": "Dance",
+    "image": "/gallery/dance-6.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-7",
+    "title": "Dance in white",
+    "category": "Dance",
+    "image": "/gallery/dance-7.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-9",
+    "title": "A sweeping gesture",
+    "category": "Dance",
+    "image": "/gallery/dance-9.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-10",
+    "title": "Two dancers on stage",
+    "category": "Dance",
+    "image": "/gallery/dance-10.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-11",
+    "title": "Costumes in green and gold",
+    "category": "Dance",
+    "image": "/gallery/dance-11.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-12",
+    "title": "Dance under stage lights",
+    "category": "Dance",
+    "image": "/gallery/dance-12.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-13",
+    "title": "A solo at the theatre",
+    "category": "Dance",
+    "image": "/gallery/dance-13.webp",
+    "body": ""
+  },
+  {
+    "slug": "dance-14",
+    "title": "A dance ensemble",
+    "category": "Dance",
+    "image": "/gallery/dance-14.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-1",
+    "title": "Characters in conversation",
+    "category": "Theatre",
+    "image": "/gallery/theatre-1.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-2",
+    "title": "A colourful cast",
+    "category": "Theatre",
+    "image": "/gallery/theatre-2.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-3",
+    "title": "The ensemble on stage",
+    "category": "Theatre",
+    "image": "/gallery/theatre-3.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-4",
+    "title": "Two actors in the spotlight",
+    "category": "Theatre",
+    "image": "/gallery/theatre-4.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-5",
+    "title": "A scene in red",
+    "category": "Theatre",
+    "image": "/gallery/theatre-5.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-6",
+    "title": "A conversation at home",
+    "category": "Theatre",
+    "image": "/gallery/theatre-6.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-7",
+    "title": "The living room set",
+    "category": "Theatre",
+    "image": "/gallery/theatre-7.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-8",
+    "title": "Back to back",
+    "category": "Theatre",
+    "image": "/gallery/theatre-8.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-9",
+    "title": "A moment on stage",
+    "category": "Theatre",
+    "image": "/gallery/theatre-9.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-10",
+    "title": "The stage in blue",
+    "category": "Theatre",
+    "image": "/gallery/theatre-10.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-11",
+    "title": "A dramatic encounter",
+    "category": "Theatre",
+    "image": "/gallery/theatre-11.webp",
+    "body": ""
+  },
+  {
+    "slug": "theatre-12",
+    "title": "Theatre ensemble",
+    "category": "Theatre",
+    "image": "/gallery/theatre-12.webp",
+    "body": ""
+  },
+  {
+    "slug": "architecture-8",
+    "title": "JCAC courtyard",
+    "category": "Architecture",
+    "image": "/gallery/architecture-8.webp",
+    "body": ""
+  },
+  {
+    "slug": "architecture-9",
+    "title": "Brick façade",
+    "category": "Architecture",
+    "image": "/gallery/architecture-9.webp",
+    "body": ""
+  },
+  {
+    "slug": "architecture-10",
+    "title": "JCAC from above",
+    "category": "Architecture",
+    "image": "/gallery/architecture-10.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-1",
+    "title": "Textiles on display",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-1.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-2",
+    "title": "Inside the textile exhibition",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-2.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-3",
+    "title": "Fabric stalls",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-3.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-4",
+    "title": "Visitors at the exhibition",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-4.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-5",
+    "title": "Illuminated installations",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-5.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-7",
+    "title": "Gallery visitors",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-7.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-8",
+    "title": "Drawings on display",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-8.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-9",
+    "title": "Exhibition stands",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-9.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-10",
+    "title": "Crafts on display",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-10.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-11",
+    "title": "Works on paper",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-11.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-12",
+    "title": "Exploring the exhibition",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-12.webp",
+    "body": ""
+  },
+  {
+    "slug": "exhibitions-13",
+    "title": "Framed artworks",
+    "category": "Exhibitions",
+    "image": "/gallery/exhibitions-13.webp",
+    "body": ""
+  },
+  {
+    "slug": "workshops-1",
+    "title": "Sketching at the workshop",
+    "category": "Workshops",
+    "image": "/gallery/workshops-1.webp",
+    "body": ""
+  },
+  {
+    "slug": "workshops-2",
+    "title": "Drawing by hand",
+    "category": "Workshops",
+    "image": "/gallery/workshops-2.webp",
+    "body": ""
+  },
+  {
+    "slug": "workshops-3",
+    "title": "Working with clay",
+    "category": "Workshops",
+    "image": "/gallery/workshops-3.webp",
+    "body": ""
+  },
+  {
+    "slug": "workshops-4",
+    "title": "The workshop table",
+    "category": "Workshops",
+    "image": "/gallery/workshops-4.webp",
+    "body": ""
+  },
+  {
+    "slug": "workshops-5",
+    "title": "Hands at work",
+    "category": "Workshops",
+    "image": "/gallery/workshops-5.webp",
+    "body": ""
+  },
+  {
+    "slug": "workshops-6",
+    "title": "Making together",
+    "category": "Workshops",
+    "image": "/gallery/workshops-6.webp",
+    "body": ""
+  },
+  {
+    "slug": "workshops-7",
+    "title": "Craft workshop",
+    "category": "Workshops",
+    "image": "/gallery/workshops-7.webp",
+    "body": ""
+  },
+  {
+    "slug": "workshops-8",
+    "title": "Painting session",
+    "category": "Workshops",
+    "image": "/gallery/workshops-8.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-1",
+    "title": "Solo performance",
+    "category": "Music",
+    "image": "/gallery/music-1.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-2",
+    "title": "Vocal recital",
+    "category": "Music",
+    "image": "/gallery/music-2.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-4",
+    "title": "Musicians on stage",
+    "category": "Music",
+    "image": "/gallery/music-4.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-5",
+    "title": "Orchestra under warm lights",
+    "category": "Music",
+    "image": "/gallery/music-5.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-6",
+    "title": "Orchestral performance",
+    "category": "Music",
+    "image": "/gallery/music-6.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-7",
+    "title": "Rhythm and movement",
+    "category": "Music",
+    "image": "/gallery/music-7.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-8",
+    "title": "Musicians in concert",
+    "category": "Music",
+    "image": "/gallery/music-8.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-9",
+    "title": "Stage presentation",
+    "category": "Music",
+    "image": "/gallery/music-9.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-10",
+    "title": "An evening of music",
+    "category": "Music",
+    "image": "/gallery/music-10.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-11",
+    "title": "Singer at the microphone",
+    "category": "Music",
+    "image": "/gallery/music-11.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-12",
+    "title": "Voice and expression",
+    "category": "Music",
+    "image": "/gallery/music-12.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-13",
+    "title": "Concert ensemble",
+    "category": "Music",
+    "image": "/gallery/music-13.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-14",
+    "title": "A vocal performance",
+    "category": "Music",
+    "image": "/gallery/music-14.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-15",
+    "title": "Singers in concert",
+    "category": "Music",
+    "image": "/gallery/music-15.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-16",
+    "title": "Musicians performing together",
+    "category": "Music",
+    "image": "/gallery/music-16.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-17",
+    "title": "Outdoor concert",
+    "category": "Music",
+    "image": "/gallery/music-17.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-19",
+    "title": "Percussion performance",
+    "category": "Music",
+    "image": "/gallery/music-19.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-20",
+    "title": "Concert in blue light",
+    "category": "Music",
+    "image": "/gallery/music-20.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-21",
+    "title": "Live on stage",
+    "category": "Music",
+    "image": "/gallery/music-21.webp",
+    "body": ""
+  },
+  {
+    "slug": "music-22",
+    "title": "Auditorium in concert",
+    "category": "Music",
+    "image": "/gallery/music-22.webp",
+    "body": ""
+  }
+]

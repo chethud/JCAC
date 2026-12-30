@@ -1,3 +1,4 @@
+import { failed, sendEnquiry, useEnquiryConsent } from "./EnquiryConsent";
 import { confirmSubmission } from "./AccountForm";
 import { ArrowRight, Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -24,6 +25,8 @@ export default function Form({ kind, item }: { kind: number; item?: Item }) {
   const useMail = kind === 5 && import.meta.env.VITE_JCAC_NEWSLETTER === "1";
   const enabled = !!db || useMail;
   const minor = kind === 1 && Number(watch("age")) < 18;
+  const enquiry = ["", "course", "venue", "contact"][kind];
+  const consent = useEnquiryConsent(minor);
   const list =
     kind === 5
       ? ["email"]
@@ -54,6 +57,19 @@ export default function Form({ kind, item }: { kind: number; item?: Item }) {
           } catch {
             set("Could not connect. Please retry.");
           }
+          return;
+        }
+        if (enquiry) {
+          if (!consent.agreed || isSubmitting) return;
+          set("Sending…");
+          try {
+            const values = Object.fromEntries(list.map(k => [k,v[k]]));
+            if (!await sendEnquiry(enquiry, {...values, website:v.website, target:item?.title || ""}, consent.agreed))
+              return set(failed);
+            reset();
+            consent.clear();
+            confirmSubmission(forms[kind]);
+          } catch { set(failed); }
           return;
         }
         if (!db) return;
@@ -140,7 +156,7 @@ export default function Form({ kind, item }: { kind: number; item?: Item }) {
                         : "text"
                 }
                 min={f === "age" ? item?.age : 1}
-                maxLength={1000}
+                maxLength={f === "name" ? 100 : f === "email" ? 254 : 1000}
                 pattern={f === "phone" ? "[+0-9 ]{8,20}" : undefined}
               />
             </label>
@@ -148,15 +164,19 @@ export default function Form({ kind, item }: { kind: number; item?: Item }) {
         </>
       )}
       <input hidden tabIndex={-1} {...register("website")} />
-      <label>
+      {enquiry ? consent.checkbox : <label>
         <input type="checkbox" disabled={kind === 5 && !enabled} required />{" "}
         {minor
           ? "I am the parent or guardian and consent to processing this enquiry."
           : kind === 5
             ? "I agree to receive JCAC news by email."
             : "I consent to JCAC using my details to handle this request."}
-      </label>
-      {kind === 5 ? (
+      </label>}
+      {enquiry ? (
+        <button className="btn" disabled={!consent.agreed || isSubmitting}>
+          {isSubmitting ? "Sending…" : "Send enquiry"}
+        </button>
+      ) : kind === 5 ? (
         !enabled && <small>Local preview · submissions disabled</small>
       ) : db ? (
         <button className="btn" disabled={isSubmitting}>

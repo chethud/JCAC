@@ -357,9 +357,14 @@ dialog .actions {
 }
 .banner {
   background:
-    linear-gradient(90deg, #240d17ed, #240d1777),
-    url(/images/22.webp) center/cover;
+    linear-gradient(90deg, #240d17df, #240d1726),
+    url(/images/35.webp) center 66% / cover;
   color: white;
+}
+@media (max-width: 700px) {
+  .banner {
+    background-image: linear-gradient(90deg, #240d17d9, #240d1733), url(/images/35-sm.webp);
+  }
 }
 footer {
   background: var(--ink);
@@ -576,3 +581,9 @@ textarea {
 .controls {
   gap: 3px;
 }
+.banner .crumbs .page-back { color:inherit; font:inherit; background:transparent; border:0; padding:0 12px 0 0; margin-right:12px; border-right:1px solid #ffffff80; cursor:pointer; }
+.banner .crumbs .page-back:hover { text-decoration:underline; }
+
+.banner .crumbs .page-back + a::before {content:none}
+
+.schedule-back {padding:12px 6vw; color:#741535; font-weight:600}

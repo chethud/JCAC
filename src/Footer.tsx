@@ -1,17 +1,64 @@
-import { useEffect, useState } from "react";
+import { mapEmbedUrl } from "./mapEmbed";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUp,
   ArrowUpRight,
   Facebook,
   Instagram,
+  Youtube,
   Mail,
   Phone,
 } from "lucide-react";
 import { safe, type Item } from "./data";
-import { nav } from "./navigation";
+import { eventLinks, nav } from "./navigation";
 
+import "leaflet/dist/leaflet.css";
 import "./footer.css";
+
+const directions = "https://www.google.com/maps/search/?api=1&query=12.3338504,76.6173358";
+
+function MobileMap() {
+  const container = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = container.current;
+    if (!element) return;
+    let active = true;
+    let map: import("leaflet").Map | undefined;
+    const resize = new ResizeObserver(() => map?.invalidateSize());
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const L = await import("leaflet");
+      if (!active) return;
+      const centre = L.latLng(12.3338504, 76.6173358);
+      map = L.map(element, { scrollWheelZoom: false, dragging: false }).setView(centre, 16);
+      map.attributionControl.setPrefix(false);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(map);
+      L.marker(centre, {
+        icon: L.divIcon({ className: "jcac-pin", html: "JCAC", iconSize: [60, 28], iconAnchor: [30, 34] }),
+        title: "Open JCAC in Google Maps",
+      }).addTo(map).on("click", () => window.location.assign(directions));
+      resize.observe(element);
+    }, { rootMargin: "400px" });
+    observer.observe(element);
+    return () => {
+      active = false;
+      observer.disconnect();
+      resize.disconnect();
+      map?.remove();
+    };
+  }, []);
+  return (
+    <div className="mobile-map">
+      <div ref={container} className="mobile-map-view" aria-label="JCAC location" />
+      <a className="open-map" href={directions}>Google Maps ↗</a>
+    </div>
+  );
+}
 
 function Rosette() {
   return (
@@ -59,19 +106,19 @@ export default function Footer({
         "Quick links": {
           Events: "/events",
           "Aaroha Academy": "/academy",
-          "Visit us": "/visit",
+          "Visit us": "/visit/location",
           Contact: "/contact",
         },
       }
     : {
         Discover: {
           ...nav["/about"],
-          Gallery: "/gallery",
+          "Photo Gallery": "/gallery",
 
           Volunteer: "/volunteer",
           "Contact us": "/contact",
         },
-        "What’s on": { ...nav["/whats-on"], Workshops: "/workshops" },
+        "What’s on": { Programmes: "/programmes", ...eventLinks, "Events by JCAC": "/programmes/collective", Workshops: "/workshops" },
         "Aaroha Academy": {
           "All courses": "/academy",
           Dance: "/academy/dance",
@@ -83,6 +130,9 @@ export default function Footer({
           venues.map((v) => [v.title, "/spaces/" + v.slug]),
         ),
       };
+  const footerMap = (
+    <iframe className="footer-map" title="Find JCAC on Google Maps" loading="lazy" src={mapEmbedUrl} />
+  );
   const directory = Object.entries(columns).map(([heading, links]) => (
     <div key={heading}>
       <h3>{heading}</h3>
@@ -91,6 +141,7 @@ export default function Footer({
           {label}
         </Link>
       ))}
+      {heading === "Our spaces" && footerMap}
     </div>
   ));
   const digits = String(c.phone);
@@ -119,6 +170,9 @@ export default function Footer({
               <Facebook />
             </a>
           )}
+          <a href={safe(c.youtube) || "https://www.youtube.com/@jcacmysuru"} aria-label="JCAC on YouTube">
+            <Youtube />
+          </a>
         </div>
       </div>
       <div className={compact ? "footer-contact" : "closing-links"}>
@@ -142,6 +196,7 @@ export default function Footer({
             {c.email}
           </a>
         </div>
+        {compact && <MobileMap />}
         {compact ? (
           <div className="footer-directory">
             <div className="footer-grid">{directory}</div>

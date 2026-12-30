@@ -24,7 +24,12 @@ A successful submission pushes jcac_submission with the form name to window.data
 
 Open /admin and sign in with the existing staff ID and password. The overview lists upcoming events, festival days, outstanding ticket links and teacher records missing a portrait or biography. Choose a section, search for a record and edit the form. Cancel restores the last saved values. The website link opens the saved public page for the selected record where available.
 
-- Homepage edits the volunteer heading, newsletter text, film poster and Instagram reel. Home slides supports multiple title lines and slide ordering.
+- Homepage edits the volunteer heading, newsletter text and featured YouTube video. Home slides supports multiple title lines and slide ordering.
+- Choose Manage calendar, select a day, then choose Event by JCAC or Event by Others. Enter the start and end times in IST, venue, admission, description and any booking details. Save each session separately. Select an existing title to edit it. Back to calendar returns to the selected date.
+- Use Programme type to also list a dated event under Festivals, Workshops, Exhibitions or Artist Residencies. The organiser controls its main listing. Finished events appear in Past Events & Archives. Use the separate Festivals and Workshops editors for ongoing programme descriptions.
+- On 22–26 January 2027 choose Uttarayana session for festival entries. Other events on the same date share the calendar popup. The festival shortcut is specific to this edition.
+- Photo gallery controls the public collection. Choose an album to also include a photo in that album and the homepage journal. Facility photos controls the images on individual space pages. Partner logos and Supporter list control the Partners page.
+- Videos & Shorts accepts YouTube links. Select the format, add a title and save. New videos appear first. Reorder records with the arrow buttons.
 - Pages covers long articles and policies. Page introductions manages headings and introductory copy on existing directory pages.
 - Events uses local Mysuru dates and times. External registration needs a booking link. Internal registration depends on the public form service. Closed events do not offer registration.
 - Uttarayana has separate festival days and free or ticketed admission. Making a session free clears the ticket URL. Add the confirmed link before selling tickets.
