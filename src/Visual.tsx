@@ -282,19 +282,25 @@ export function Hero({ poster }: { poster?: string }) {
         onPlaying={() => requestAnimationFrame(revealHome)}
         onError={revealHome}
       />
-      <Link className="home-feature-panel" to="/about" aria-label="Discover Jagannatha Centre for Art & Culture">
-        <span className="home-feature-eyebrow">Mysuru</span>
-        <span className="home-feature-stage">
+      <Link
+        className="home-feature-panel"
+        to="/uttarayana"
+        aria-label="Uttarayana 2027 — 22 to 26 January, Mysuru. View schedule."
+      >
+        <span className="home-feature-eyebrow">Upcoming festival</span>
+        <span className="home-feature-body">
           <img
-            src="/images/hero-sculpture.webp"
-            alt="Carved stone sculpture at Jagannatha Centre for Art & Culture"
-            loading="eager"
+            className="home-feature-brand"
+            src="/brands/uttarayana-white.png"
+            alt="Uttarayana"
           />
+          <span className="home-feature-year">2027</span>
         </span>
         <span className="home-feature-meta">
-          <strong>Art &amp; Culture</strong>
+          <strong>22 – 26 January</strong>
+          <span className="home-feature-place">Mysuru · JCAC</span>
           <span className="home-feature-cta">
-            Our story <ArrowRight size={14} aria-hidden="true" />
+            View schedule <ArrowRight size={14} aria-hidden="true" />
           </span>
         </span>
       </Link>

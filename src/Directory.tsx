@@ -7,40 +7,127 @@ import { hireRooms, hireLinks, nav, rooms, routes } from "./navigation";
 import { day, type Item } from "./data";
 import "./supporters.css";
 
+function matchLogo(supporters: Item[], needle: string) {
+  return supporters.find((s) =>
+    s.title.toLowerCase().includes(needle.toLowerCase()),
+  );
+}
+
 function Supporters({supporters, acknowledgements}: {supporters:Item[]; acknowledgements:Item[]}) {
   const track = useRef<HTMLDivElement>(null);
   function nextLogo() {
     const animation = track.current?.getAnimations()[0];
-    if (!animation || !supporters.length) return;
+    if (!animation || !carousel.length) return;
     const duration = Number(animation.effect?.getTiming().duration);
-    animation.currentTime = Number(animation.currentTime) + duration / supporters.length;
+    animation.currentTime = Number(animation.currentTime) + duration / carousel.length;
   }
+
+  const leadSupported = [
+    { key: "mgbw", label: "MGBW Group", logo: matchLogo(supporters, "mgbw") },
+    { key: "silent-shores", label: "Silent Shores Resort & Spa", logo: matchLogo(supporters, "silent shores") },
+    { key: "jg", label: "J&G Group", logo: matchLogo(supporters, "j&g") },
+  ];
+  const brigade = matchLogo(supporters, "brigade");
+  const karnataka = matchLogo(supporters, "karnataka tourism");
+  const starOfMysore = matchLogo(supporters, "star of mysore");
+  const featuredSlugs = new Set(
+    [brigade?.slug, karnataka?.slug, starOfMysore?.slug].filter(Boolean),
+  );
+  const carousel = supporters.filter((s) => !featuredSlugs.has(s.slug));
+
+  const priorityRank = (company = "") => {
+    const c = company.toLowerCase();
+    if (c.includes("mgbw")) return 0;
+    if (c.includes("silent shores")) return 1;
+    if (c.includes("j&g")) return 2;
+    return 3;
+  };
+  const orderedAcknowledgements = [...acknowledgements].sort(
+    (a, b) => priorityRank(a.company) - priorityRank(b.company),
+  );
+
   return (
     <div className="supporters">
-      <div className="supporter-heading">
-        <h2>Supported by</h2>
-        <button type="button" aria-label="Next supporter logo" onClick={nextLogo}>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 12h18m-7-7 7 7-7 7" />
-          </svg>
-        </button>
-      </div>
-      <div className="supporter-window">
-        <div className="supporter-track" ref={track}>
-          {[0, 1].map(copy => (
-            <div key={copy} aria-hidden={copy === 1}>
-              {supporters.map(({ title, image, slug }) => (
-                <img key={slug} src={image} alt={title} />
-              ))}
+      <div className="supporter-section" aria-labelledby="supported-by-heading">
+        <div className="supporter-heading">
+          <h2 id="supported-by-heading">Supported by</h2>
+          <button type="button" aria-label="Next supporter logo" onClick={nextLogo}>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 12h18m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="supporter-lead" aria-label="Supported by">
+          {leadSupported.map(({ key, label, logo }) => (
+            <div key={key} className="supporter-lead-card">
+              {logo?.image ? (
+                <img src={logo.image} alt={logo.title || label} />
+              ) : (
+                <span className="supporter-wordmark">{label}</span>
+              )}
             </div>
           ))}
         </div>
+
+        <div className="supporter-window">
+          <div className="supporter-track" ref={track}>
+            {[0, 1].map(copy => (
+              <div key={copy} aria-hidden={copy === 1}>
+                {carousel.map(({ title, image, slug }) => (
+                  <img key={slug} src={image} alt={title} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {(brigade || karnataka || starOfMysore) && (
+        <div className="partner-highlights" role="region" aria-label="Highlighted partners">
+          {brigade && (
+            <div className="partner-highlight-card is-brigade">
+              <span className="partner-highlight-badge">Highlighted Partner</span>
+              <div className="partner-highlight-logo">
+                <img src={brigade.image} alt={brigade.title} />
+              </div>
+              <span className="partner-highlight-name">Brigade</span>
+            </div>
+          )}
+          <div className="partner-highlight-row">
+            {karnataka && (
+              <div className="partner-highlight-card is-featured">
+                <span className="partner-highlight-badge">Partner</span>
+                <div className="partner-highlight-logo">
+                  <img src={karnataka.image} alt="Karnataka Tourism — One state. Many worlds." />
+                </div>
+                <span className="partner-highlight-name">Karnataka — One State. Many Worlds.</span>
+              </div>
+            )}
+            {starOfMysore && (
+              <div className="partner-highlight-card is-media">
+                <span className="partner-highlight-badge">Media Partner</span>
+                <div className="partner-highlight-logo">
+                  <img src={starOfMysore.image} alt={starOfMysore.title} />
+                </div>
+                <span className="partner-highlight-name">Star of Mysore</span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       <table className="supporter-list" aria-label="JCAC supporters">
         <thead><tr><th scope="col">Name</th><th scope="col">Company Name</th></tr></thead>
         <tbody>
-          {acknowledgements.map(({person,company,slug}) => (
-            <tr key={slug}><td>{person}</td><td>{company}</td></tr>
+          {orderedAcknowledgements.map(({person,company,slug}) => (
+            <tr
+              key={slug}
+              className={/brigade/i.test(company || "") ? "is-brigade-row" : undefined}
+            >
+              <td>{person}</td>
+              <td>{company}</td>
+            </tr>
           ))}
         </tbody>
       </table>
