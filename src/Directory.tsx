@@ -31,20 +31,38 @@ function Supporters({supporters, acknowledgements}: {supporters:Item[]; acknowle
   const karnataka = matchLogo(supporters, "karnataka tourism");
   const starOfMysore = matchLogo(supporters, "star of mysore");
   const featuredSlugs = new Set(
-    [brigade?.slug, karnataka?.slug, starOfMysore?.slug].filter(Boolean),
+    [
+      ...leadSupported.map((item) => item.logo?.slug),
+      brigade?.slug,
+      karnataka?.slug,
+      starOfMysore?.slug,
+    ].filter(Boolean),
   );
   const carousel = supporters.filter((s) => !featuredSlugs.has(s.slug));
 
-  const priorityRank = (company = "") => {
-    const c = company.toLowerCase();
-    if (c.includes("mgbw")) return 0;
-    if (c.includes("silent shores")) return 1;
-    if (c.includes("j&g")) return 2;
-    return 3;
+  const normalizeName = (s = "") =>
+    s
+      .toLowerCase()
+      .replace(/&/g, "and")
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\b(group|groups|constructions|resort|spa|and|of|the)\b/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  const logoNames = supporters.map((s) => normalizeName(s.title)).filter(Boolean);
+  const hasLogo = (company = "") => {
+    const target = normalizeName(company);
+    if (!target) return false;
+    return logoNames.some(
+      (name) => target.includes(name) || name.includes(target),
+    );
   };
-  const orderedAcknowledgements = [...acknowledgements].sort(
-    (a, b) => priorityRank(a.company) - priorityRank(b.company),
-  );
+  const patronsOnly = acknowledgements
+    .filter((entry) => !hasLogo(entry.company))
+    .sort((a, b) => {
+      const rank = (e: Item) =>
+        /j&g/i.test(e.company || e.title || "") ? 0 : 1;
+      return rank(a) - rank(b);
+    });
 
   return (
     <div className="supporters">
@@ -117,20 +135,19 @@ function Supporters({supporters, acknowledgements}: {supporters:Item[]; acknowle
         </div>
       )}
 
-      <table className="supporter-list" aria-label="JCAC supporters">
-        <thead><tr><th scope="col">Name</th><th scope="col">Company Name</th></tr></thead>
-        <tbody>
-          {orderedAcknowledgements.map(({person,company,slug}) => (
-            <tr
-              key={slug}
-              className={/brigade/i.test(company || "") ? "is-brigade-row" : undefined}
-            >
-              <td>{person}</td>
-              <td>{company}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {patronsOnly.length > 0 && (
+        <div className="patrons-section" role="region" aria-labelledby="patrons-heading">
+          <h2 id="patrons-heading">Patrons</h2>
+          <div className="patrons-grid">
+            {patronsOnly.map(({ person, company, slug }) => (
+              <div key={slug} className="patron-card">
+                <strong>{person || company}</strong>
+                {person && company && <span>{company}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

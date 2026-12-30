@@ -26,6 +26,7 @@
   width: auto;
   height: auto;
   object-fit: contain;
+  border-radius: 6px;
   mix-blend-mode: multiply;
 }
 .supporter-wordmark {
@@ -145,55 +146,44 @@
   text-transform: uppercase;
   color: var(--wine);
 }
-.supporter-list {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  margin-top: 1.5rem;
-  border-radius: 20px;
+.patrons-section {
+  margin-top: 2.25rem;
+}
+.patrons-section h2 {
+  margin: 0 0 1rem;
+}
+.patrons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+}
+.patron-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 92px;
+  padding: 20px 24px;
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 0 0 1px #e8ddd2, 0 6px 20px #34151f08;
-  line-height: 1.5;
+  border: 1px solid #e8ddd2;
+  box-shadow: 0 4px 16px #34151f08;
 }
-.supporter-list :is(th, td) {
-  padding: 15px clamp(16px, 2.2vw, 32px);
-  text-align: left;
-  vertical-align: middle;
-  overflow-wrap: anywhere;
+.patron-card strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
 }
-.supporter-list th {
-  background: var(--wine);
-  color: #fffaf5;
-  font-weight: 650;
-  padding-block: 18px;
+.patron-card span {
+  font-size: 13px;
+  color: #6f5852;
+  line-height: 1.4;
 }
-.supporter-list th + th { border-left: 1px solid #ffffff38; }
-.supporter-list td + td { border-left: 1px solid #eee5dd; }
-.supporter-list tbody tr + tr td { border-top: 1px solid #eee5dd; }
-.supporter-list tbody tr:nth-child(even) { background: #fdf9f5; }
-.supporter-list tbody tr.is-brigade-row {
-  background: #fff8e8;
-}
-.supporter-list tbody tr.is-brigade-row td {
-  font-weight: 650;
-  color: var(--wine);
-}
-.supporter-list tbody tr.is-brigade-row td:first-child {
-  box-shadow: inset 4px 0 0 #d4a84f;
-}
-.supporter-list td:first-child { font-weight: 550; }
-.supporter-list td:empty::before { content: "—"; color: #a9978e; }
 @media (max-width: 700px) {
   .supporter-lead,
   .partner-highlight-row {
     grid-template-columns: 1fr;
   }
   .supporter-lead-card { min-height: 104px; padding: 16px 20px; }
-}
-@media (max-width: 600px) {
-  .supporter-list { border-radius: 15px; font-size: .85rem; line-height: 1.45; }
-  .supporter-list :is(th, td) { padding: 12px 3vw; }
-  .supporter-list th { padding-block: 14px; }
 }

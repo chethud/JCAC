@@ -1,5 +1,6 @@
 import Discover from "./Discover";
 import ArterraPage from "./ArterraPage";
+import { MessageCircle } from "lucide-react";
 import VideoGallery from "./VideoGallery";
 import { withMedia } from "../lib/media";
 import { mapEmbedUrl } from "./mapEmbed";
@@ -774,26 +775,28 @@ export default function Site({
             )}
             {d.faculty.filter((f) =>
               p !== "/about/team" || f.title !== "Sylvester James (tentative)"
-            ).map((f) => (
-              <div className="line teacher-row" key={f.slug}>
-                {f.image && <img width="130" src={f.image} alt={f.title} />}
-                <div>
-                  <h3>{f.title}</h3>
-                  {!d.courses.some(
-                    (course) =>
-                      course.faculty === f.slug && course.title === f.body,
-                  ) && f.body}{" "}
-                  {f.qualifications} {f.bio}
+            ).map((f) => {
+              const taught = d.courses.filter((r) => r.faculty === f.slug);
+              return (
+                <div className="line teacher-row" key={f.slug}>
+                  {f.image && <img width="124" height="148" src={f.image} alt={f.title} />}
+                  <div className="teacher-info">
+                    <h3>{f.title}</h3>
+                    {!taught.some((course) => course.title === f.body) && f.body}{" "}
+                    {f.qualifications} {f.bio}
+                  </div>
+                  {taught.length > 0 && (
+                    <div className="teacher-links">
+                      {taught.map((r) => (
+                        <Link key={r.slug} to={href("courses", r)}>
+                          {r.title} →
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                {d.courses
-                  .filter((r) => r.faculty === f.slug)
-                  .map((r) => (
-                    <Link key={r.slug} to={href("courses", r)}>
-                      {r.title} →
-                    </Link>
-                  ))}
-              </div>
-            ))}
+              );
+            })}
           </>
         );
       case "/academy/dance":
@@ -1033,13 +1036,37 @@ export default function Site({
                 <Link to="/contact">Contact Us</Link>
               </div>
             </section>
-            <section className="newsletter" aria-labelledby="news-title">
+            <section className="newsletter whatsapp-community" aria-labelledby="community-title">
               <div>
-                <small>Cultural newsletter</small>
-                <h2 id="news-title">Letters from JCAC</h2>
-                <p>{front?.body}</p>
+                <small>WhatsApp community</small>
+                <h2 id="community-title">Join JCAC Community</h2>
+                <p>
+                  For regular event updates — performances, festivals,
+                  exhibitions and workshops at JCAC Mysuru.
+                </p>
+                <p className="community-contacts">
+                  Or call{" "}
+                  <a href="tel:+917899033303">78990 33303</a>
+                  {" / "}
+                  <a href="tel:+917022033303">70220 33303</a>
+                  <span aria-hidden="true"> · </span>
+                  <a href="mailto:info@jcacmysuru.com">info@jcacmysuru.com</a>
+                </p>
               </div>
-              <Form kind={5} />
+              <div className="community-action">
+                <a
+                  className="community-btn"
+                  href="https://chat.whatsapp.com/BpQPY59mHEJ7xXKQQ4D7NQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle size={20} aria-hidden="true" />
+                  <span>Join WhatsApp Community ↗</span>
+                </a>
+                <span className="community-note">
+                  Direct updates · Performances, festivals &amp; workshops
+                </span>
+              </div>
             </section>
           </>
         ) : p === "/uttarayana" || p === "/academy/schedule" ? (

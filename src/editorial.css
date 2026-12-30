@@ -614,12 +614,77 @@
   padding-block: clamp(42px, 5vw, 85px);
   border-top: 3px solid #ba965d;
 }
-.newsletter > div small {
+.community-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  justify-self: end;
+}
+.community-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #1d6b43;
+  color: #fffaf4;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(29, 107, 67, 0.22);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.community-btn:hover {
+  background: #155333;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(21, 83, 51, 0.28);
+}
+.community-btn:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+.community-note {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #6b574d;
+  text-align: right;
+}
+.community-contacts {
+  margin-top: 14px !important;
+  font-size: 14px !important;
+  color: #4f3a35 !important;
+  font-weight: 500;
+}
+.community-contacts a {
+  color: var(--wine);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.community-contacts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .community-action {
+    align-items: flex-start;
+    justify-self: start;
+  }
+  .community-note {
+    text-align: left;
+  }
+}
+.newsletter > div:first-child small {
   display: flex;
   align-items: center;
   gap: 14px;
 }
-.newsletter > div small:before {
+.newsletter > div:first-child small:before {
   content: "";
   width: 38px;
   height: 1px;
@@ -764,6 +829,67 @@ main
 }
 main .study {
   overflow: hidden;
+}
+.line.teacher-row > img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+}
+@media (min-width: 761px) {
+  .line.teacher-row {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr) minmax(140px, auto);
+    align-items: center;
+    gap: 16px 32px;
+    padding-block: 24px;
+  }
+  .line.teacher-row > img {
+    grid-column: 1;
+    width: 124px;
+    height: 148px;
+  }
+  .line.teacher-row > .teacher-info {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .line.teacher-row > .teacher-info h3 {
+    margin: 0 0 6px;
+  }
+  .line.teacher-row > .teacher-links {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .line.teacher-row > .teacher-links a {
+    white-space: nowrap;
+    color: var(--wine);
+    font-weight: 500;
+  }
+}
+@media (max-width: 760px) {
+  .line.teacher-row > .teacher-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 6px;
+  }
+}
+@media (min-width: 761px) {
+  main:not(.home) .split {
+    align-items: start;
+  }
+  main:not(.home) .split > img {
+    position: sticky;
+    top: 108px;
+  }
+  main:not(.home) .split > div > :first-child,
+  main:not(.home) .split > div > .story-copy > :first-child {
+    margin-top: 0;
+  }
 }
 main form :is(input:not([type="checkbox"]), textarea) {
   border-radius: 12px;
