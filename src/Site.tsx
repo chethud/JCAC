@@ -1,5 +1,6 @@
 import Discover from "./Discover";
 import ArterraPage from "./ArterraPage";
+import KalaSchedule from "./KalaSchedule";
 import { MessageCircle } from "lucide-react";
 import VideoGallery from "./VideoGallery";
 import { withMedia } from "../lib/media";
@@ -242,6 +243,18 @@ export default function Site({
     );
   }
   function booking(r: Item) {
+    if (p === "/festivals/uttarayana" || p === "/events/uttarayana")
+      return (
+        <Link className="btn utt-cta" to="/uttarayana">
+          View Uttarayana timetable →
+        </Link>
+      );
+    if (p === "/festivals/kala-saptami")
+      return (
+        <Link className="btn utt-cta" to="/kala-saptami">
+          View Kala Saptami schedule →
+        </Link>
+      );
     if (
       r.registration === "closed" ||
       (r.start && past(r)) ||
@@ -618,11 +631,6 @@ export default function Site({
             </>
           )}
           {p === "/spaces/arterra" && <Cafe />}
-          {(p === "/festivals/uttarayana" || p === "/events/uttarayana") && (
-            <Link className="btn" to="/uttarayana">
-              View Uttarayana timetable →
-            </Link>
-          )}
         </>
       );
     switch (p) {
@@ -632,6 +640,8 @@ export default function Site({
             rows={d.uttarayana as unknown as typeof import("./uttarayana.json")}
           />
         );
+      case "/kala-saptami":
+        return <KalaSchedule />;
       case "/feedback":
         return <Feedback contact={c} />;
       case "/visit/map":
@@ -1069,7 +1079,7 @@ export default function Site({
               </div>
             </section>
           </>
-        ) : p === "/uttarayana" || p === "/academy/schedule" ? (
+        ) : p === "/uttarayana" || p === "/kala-saptami" || p === "/academy/schedule" ? (
           <> <div className="schedule-back">{backButton}</div>{page()}</>
         ) : p === "/spaces/arterra" ? (
           <ArterraPage item={item} />

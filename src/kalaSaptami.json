@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "kala-2027-01-06-mohiniyattam",
+    "title": "Mohiniyattam",
+    "subtitle": "Featured Soloist",
+    "artist": "Dr. Rekha Raju",
+    "honour": "Yuva SNA Awardee",
+    "body": "Featured Soloist: Dr. Rekha Raju, Yuva SNA Awardee",
+    "date": "2027-01-06",
+    "dateLabel": "Wednesday, 6 January 2027",
+    "shortDate": "Wed 6 Jan",
+    "category": "Dance",
+    "from": "18:00",
+    "until": "19:00",
+    "venue": "JCAC, Mysuru",
+    "image": "/images/kala-mohiniyattam-rekha-raju.webp"
+  },
+  {
+    "slug": "kala-2027-01-06-bharathanatyam",
+    "title": "Bharathanatyam",
+    "subtitle": "Conceptualised and choreographed by",
+    "artist": "Smt. Anusha Varun",
+    "presentedBy": "Nruthyathi Kalaashaale(R.)",
+    "body": "Conceptualised and choreographed by Smt. Anusha Varun. Presented by Nruthyathi Kalaashaale(R.).",
+    "date": "2027-01-06",
+    "dateLabel": "Wednesday, 6 January 2027",
+    "shortDate": "Wed 6 Jan",
+    "category": "Dance",
+    "from": "19:00",
+    "until": "20:00",
+    "venue": "JCAC, Mysuru",
+    "image": "/images/kala-bharathanatyam-nruthyathi.webp"
+  }
+]

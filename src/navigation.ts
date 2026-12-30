@@ -100,6 +100,7 @@ export const routes: Record<string, string> = {
   "/gallery/highlights": "Events & Highlights",
   "/academy/short-courses": "Workshops & Short Courses",
   "/faq": "Frequently Asked Questions",
+  "/kala-saptami": "Kala Saptami Schedule",
 };
 export function owner(path: string) {
   return (
@@ -109,6 +110,7 @@ export function owner(path: string) {
         events: "/programmes",
         festivals: "/programmes",
         workshops: "/programmes",
+        "kala-saptami": "/programmes",
       } as Record<string, string>
     )[path.split("/")[1]] ||
     "/" + path.split("/")[1]

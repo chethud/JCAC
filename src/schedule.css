@@ -523,3 +523,109 @@
   padding: 2.8rem 15%;
   background: var(--theme-panel, #54172b);
 }
+
+/* Kala Saptami standalone schedule page (compact cards, Uttarayana palette) */
+.kala-schedule .utt-head {
+  padding: clamp(20px, 2.5vw, 34px) 4%;
+}
+.kala-schedule .utt-head h1.festival-title,
+.kala-schedule .utt-head h2.festival-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  color: #080808;
+  font: 400 clamp(30px, 4.4vw, 52px)/1 "Bebas Neue", sans-serif;
+  margin: 0 auto;
+}
+.kala-schedule .utt-head .festival-title img {
+  width: clamp(120px, 14vw, 172px);
+  height: auto;
+  margin: 0;
+}
+.kala-schedule .utt {
+  padding: 28px 5% 64px;
+}
+.kala-schedule .utt-days.kala-toolbar,
+.kala-schedule .utt-result,
+.kala-schedule .utt-grid,
+.kala-schedule .utt > p {
+  max-width: 680px;
+  margin-inline: auto;
+}
+.kala-schedule .utt-days.kala-toolbar {
+  padding: 0 0 14px;
+  display: flex;
+  flex-wrap: wrap;
+}
+.kala-schedule .utt-result {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.kala-schedule .utt-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.kala-schedule .utt-image {
+  background: #000;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+.kala-schedule .utt-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.kala-schedule .utt-image b,
+.kala-schedule .utt-image span {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.kala-schedule .utt-image button {
+  width: 32px;
+  height: 32px;
+}
+.kala-schedule .utt-info {
+  padding: 13px 15px 14px;
+  gap: 4px;
+}
+.kala-schedule .utt-info h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.kala-schedule .utt-info p.kala-credits {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #4f2c35;
+}
+.kala-schedule .utt-info p.kala-credits strong {
+  color: #211019;
+  font-weight: 600;
+}
+.kala-schedule .utt-info > div {
+  font-size: 12.5px;
+  gap: 6px;
+}
+.kala-schedule .utt-info svg {
+  width: 14px;
+  height: 14px;
+}
+.kala-schedule .utt-foot {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.kala-schedule .utt-foot strong {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.kala-schedule .utt-foot button {
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .kala-schedule .utt-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+}

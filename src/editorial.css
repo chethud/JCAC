@@ -830,6 +830,27 @@ main
 main .study {
   overflow: hidden;
 }
+.btn.utt-cta {
+  background: linear-gradient(135deg, #661933 0%, #8b2447 100%);
+  color: #fffaf0;
+  border: 2px solid #d4a84f;
+  padding: 15px 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 4px rgba(230, 200, 149, 0.28), 0 12px 26px rgba(102, 25, 51, 0.26);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn.utt-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 5px rgba(230, 200, 149, 0.4), 0 16px 32px rgba(102, 25, 51, 0.34);
+  text-decoration: none;
+}
+.btn.utt-cta:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 4px;
+}
 .line.teacher-row > img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
