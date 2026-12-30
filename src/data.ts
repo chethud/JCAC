@@ -55,11 +55,13 @@ export const when = (r: Item) =>
 export const safe = (s: string) =>
   /^(https:\/\/|\/(?![\/\\]))/.test(s) ? s : "";
 export const href = (table: string, r: Item) =>
-  (({
-    pages: "",
-    courses: "/academy",
-    venues: "/spaces",
-    gallery_albums: "/gallery",
-  })[table] ?? "/" + table) +
-  "/" +
-  r.slug;
+  table === "venues" && r.slug === "amphitheatre"
+    ? "/venue-hire/amphitheatre"
+    : (({
+        pages: "",
+        courses: "/academy",
+        venues: "/spaces",
+        gallery_albums: "/gallery",
+      })[table] ?? "/" + table) +
+      "/" +
+      r.slug;

@@ -13,6 +13,7 @@ export default {
       { source: "/venue-hire", destination: "/spaces", permanent: true },
       { source: "/whats-on", destination: "/programmes", permanent: true },
       { source: "/visit", destination: "/contact", permanent: true },
+      { source: "/spaces/amphitheatre", destination: "/venue-hire/amphitheatre", permanent: true },
     ];
   },
   async rewrites() {

@@ -731,6 +731,11 @@ dialog.film-player {
   font-weight: 700;
   text-decoration: none;
 }
+@media (min-width: 1191px) {
+  .mast nav > div.selected:has(> a[href="/"]) {
+    display: none;
+  }
+}
 @media (max-width: 1190px) {
   .mast .home-shortcut {
     display: grid;

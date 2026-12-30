@@ -1,4 +1,5 @@
 import Discover from "./Discover";
+import ArterraPage from "./ArterraPage";
 import VideoGallery from "./VideoGallery";
 import { withMedia } from "../lib/media";
 import { mapEmbedUrl } from "./mapEmbed";
@@ -507,6 +508,25 @@ export default function Site({
             )}
             <AdmissionNotes />
             <Form kind={1} item={r} />
+          </>
+        )}
+        {table === "venues" && p === "/venue-hire/amphitheatre" && hireRooms[p] && (
+          <>
+            <h2>Open-air amphitheatres</h2>
+            <div className="directory-links">
+              {hireRooms[p].map((room) => {
+                const url = "/spaces/" + room.toLowerCase();
+                return (
+                  <Link key={room} to={url}>
+                    <span>
+                      {room}
+                      <RentalSpecs path={url} compact />
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </Link>
+                );
+              })}
+            </div>
           </>
         )}
         {table === "venues" && roomGallery}
@@ -1024,6 +1044,8 @@ export default function Site({
           </>
         ) : p === "/uttarayana" || p === "/academy/schedule" ? (
           <> <div className="schedule-back">{backButton}</div>{page()}</>
+        ) : p === "/spaces/arterra" ? (
+          <ArterraPage item={item} />
         ) : (
           <>
             <section

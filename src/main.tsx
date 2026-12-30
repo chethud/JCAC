@@ -32,6 +32,10 @@ function Public() {
     return <Navigate replace to={"/programmes" + url.search + url.hash} />;
   if (url.pathname.replace(/\/$/, "") === "/visit")
     return <Navigate replace to={"/contact" + url.search + url.hash} />;
+  if (url.pathname.replace(/\/$/, "") === "/spaces/amphitheatre")
+    return (
+      <Navigate replace to={"/venue-hire/amphitheatre" + url.search + url.hash} />
+    );
   if (isError || (data && !data.site_settings?.length))
     return (
       <section>

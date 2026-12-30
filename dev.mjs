@@ -94,6 +94,7 @@ const server = await createServer({
                 path !== "/venue-hire/studios" &&
                 path !== "/venue-hire" &&
                 path !== "/whats-on" &&
+                path !== "/spaces/amphitheatre" &&
                 !Object.hasOwn(special, path) &&
                 !path.includes("/entry-") &&
                 !path.startsWith("/events/event-")
