@@ -60,7 +60,7 @@ function MobileMap() {
   );
 }
 
-function Rosette() {
+export function Rosette() {
   return (
     <svg
       className="rosette"
@@ -118,7 +118,7 @@ export default function Footer({
           Volunteer: "/volunteer",
           "Contact us": "/contact",
         },
-        "What’s on": { Programmes: "/programmes", ...eventLinks, "Events by JCAC": "/programmes/collective", Workshops: "/workshops" },
+        "What’s on": { Programmes: "/programmes", "Uttarayana Schedule": "/uttarayana", ...eventLinks, "Events by JCAC": "/programmes/collective", Workshops: "/workshops" },
         "Aaroha Academy": {
           "All courses": "/academy",
           Dance: "/academy/dance",
@@ -157,7 +157,7 @@ export default function Footer({
           />
         </Link>
         <p>
-          Art, performance and learning <em>in Mysuru.</em>
+          A living center for art, culture <em>and community.</em>
         </p>
         <div className="socials">
           {c.instagram && (
@@ -189,7 +189,7 @@ export default function Footer({
             <Phone />+{digits.replace(/^(91)(\d{5})(\d{5})$/, "$1 $2 $3")}
           </a>
           <span>
-            {compact ? "10 am – 6 pm IST" : "Contact hours · 10 AM to 6 PM IST"}
+            {compact ? "Daily · 10 am – 6 pm IST" : "Office hours · Daily, 10 AM to 6 PM IST"}
           </span>
           <a href={"mailto:" + c.email}>
             <Mail />

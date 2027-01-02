@@ -330,7 +330,7 @@ export default function Studio() {
           supporter_logos: "/about/partners",
           patrons: "/about/partners",
           room_images:
-            "/spaces/" + (row?.room === "vedika" ? "vedica" : row?.room || ""),
+            "/spaces/" + (row?.room || ""),
           site_settings: "/contact",
         }[table] || "/";
   function create(t, defaults = {}) {

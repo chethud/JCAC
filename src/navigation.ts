@@ -3,7 +3,7 @@ export const rooms = [
   "Tandava",
   "Lasya",
   "Ambaka",
-  "Vedica",
+  "Vedika",
   "Avasa",
   "Nakshathra",
   "Angala",
@@ -13,7 +13,6 @@ export const rooms = [
   "Kalyani",
 ];
 export const eventLinks = {
-  "Uttarayana Schedule": "/uttarayana",
   Calendar: "/events/calendar",
   "Past Events & Archives": "/events/past",
 };
@@ -38,7 +37,7 @@ export const nav: Record<string, Record<string, string>> = {
   "/about": {
     "About Us": "/about",
     "Founder’s Message": "/about/founder",
-    "Vision & Mission": "/about/vision-mission",
+    "Vision, Mission and Philosophy": "/about/vision-mission",
     Curators: "/about/curators",
     "Our Team": "/about/team",
     "Partners & Collaborators": "/about/partners",
@@ -89,6 +88,7 @@ export const nav: Record<string, Record<string, string>> = {
   },
 };
 export const routes: Record<string, string> = {
+  "/spaces/vedica": "Vedika",
   ...Object.fromEntries(
     Object.values(nav).flatMap((group) =>
       Object.entries(group).map(([label, path]) => [path, label]),

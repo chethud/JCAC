@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { day, instant, href, type Catalog, type Item } from "./data";
-export const hours = "Contact hours · 10 AM to 6 PM IST";
+export const hours = "Office hours · Daily, 10 AM to 6 PM IST";
 const menu =
   "https://www.speque.com/ContactLessDining/Menu/Restaurant/618682708";
 const keys = ["Events today", "Location", "Café", "Gallery", "Spaces"];
@@ -181,7 +181,7 @@ export function ProgrammeLinks() {
         "Uttarayana · Schedule": "/uttarayana",
         Workshops: "/workshops",
         "Event calendar": "/events/calendar",
-        "Past events": "/events/past",
+        "Past events": "/events/past?organiser=JCAC",
       }).map(([name, url]) => (
         <Link key={url} to={url}>
           {name} <span>↗</span>
@@ -217,7 +217,7 @@ export function Feedback({ contact }: { contact: Item }) {
   const [draft, set] = useState("");
   return (
     <form
-      className="hire-form"
+      className="hire-form request-form single-form"
       onChange={() => set("")}
       onSubmit={(e) => {
         e.preventDefault();
@@ -230,10 +230,10 @@ export function Feedback({ contact }: { contact: Item }) {
         );
       }}
     >
-      <p>
-        Tell us about your visit. Review your feedback in your email app before
-        sending it to {contact.email}.
-      </p>
+      <div className="request-heading"><div>
+        <h3>Tell us about your visit</h3>
+        <p>Review your feedback in your email app before sending it to {contact.email}.</p>
+      </div></div>
       <label>
         About
         <select name="topic">

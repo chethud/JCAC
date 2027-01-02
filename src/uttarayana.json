@@ -8,8 +8,8 @@
     "venue": "Chittara & Ambaka",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "16:00"
   },
   {
     "slug": "utt-2027-1-150",
@@ -20,7 +20,7 @@
     "venue": "Navaranga 1",
     "admission": "Free",
     "ticket": "",
-    "until": "",
+    "until": "18:00",
     "from": "16:00"
   },
   {
@@ -56,8 +56,8 @@
     "venue": "Chittara & Ambaka",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "10:00"
   },
   {
     "slug": "utt-2027-2-150",
@@ -68,20 +68,21 @@
     "venue": "Navaranga 1",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "10:00"
   },
   {
     "slug": "utt-2027-2-171",
-    "title": "Nritya Rasagrahana",
-    "body": "Dr. Padma Subrahmanyam",
+    "title": "Nritya Rasagrahana · Bharatanatyam",
+    "body": "Padma Vibhushan Dr. Padma Subrahmanyam",
     "day": "2",
     "category": "Dance Workshop",
     "venue": "Navaranga 2",
-    "admission": "Free",
-    "ticket": "",
+    "admission": "Ticketed",
+    "ticket": "https://tinyurl.com/NrityaRasagrahana",
     "until": "11:00",
-    "from": "09:00"
+    "from": "09:00",
+    "image": "/images/nritya-bharatanatyam.jpg"
   },
   {
     "slug": "utt-33",
@@ -145,15 +146,16 @@
   },
   {
     "slug": "utt-2027-2-201",
-    "title": "Nritya Rasagrahana",
-    "body": "Guru Vid. Mysore B. Nagaraj",
+    "title": "Nritya Rasagrahana · Kathak",
+    "body": "Guru Mysore B Nagaraj",
     "day": "2",
     "category": "Dance Workshop",
     "venue": "Navaranga 2",
-    "admission": "Free",
-    "ticket": "",
-    "until": "13:30",
-    "from": "11:30"
+    "admission": "Ticketed",
+    "ticket": "https://tinyurl.com/NrityaRasagrahana-Kathak",
+    "until": "13:00",
+    "from": "11:30",
+    "image": "/images/nritya-kathak.jpg"
   },
   {
     "slug": "utt-2027-2-206",
@@ -284,8 +286,8 @@
     "venue": "Chittara & Ambaka",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "10:00"
   },
   {
     "slug": "utt-2027-3-150",
@@ -296,20 +298,21 @@
     "venue": "Navaranga 1",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "10:00"
   },
   {
     "slug": "utt-2027-3-262",
-    "title": "Nritya Rasagrahana",
-    "body": "Dr. Padma Subrahmanyam",
+    "title": "Nritya Rasagrahana · Bharatanatyam",
+    "body": "Padma Vibhushan Dr. Padma Subrahmanyam",
     "day": "3",
     "category": "Dance Workshop",
     "venue": "Navaranga 2",
-    "admission": "Free",
-    "ticket": "",
+    "admission": "Ticketed",
+    "ticket": "https://tinyurl.com/NrityaRasagrahana",
     "until": "11:00",
-    "from": "09:00"
+    "from": "09:00",
+    "image": "/images/nritya-bharatanatyam.jpg"
   },
   {
     "slug": "utt-2027-3-267",
@@ -361,15 +364,16 @@
   },
   {
     "slug": "utt-2027-3-287",
-    "title": "Nritya Rasagrahana",
-    "body": "Guru Vid. Mysore B. Nagaraj",
+    "title": "Nritya Rasagrahana · Kathak",
+    "body": "Guru Mysore B Nagaraj",
     "day": "3",
     "category": "Dance Workshop",
     "venue": "Navaranga 2",
-    "admission": "Free",
-    "ticket": "",
-    "until": "13:30",
-    "from": "11:30"
+    "admission": "Ticketed",
+    "ticket": "https://tinyurl.com/NrityaRasagrahana-Kathak",
+    "until": "13:00",
+    "from": "11:30",
+    "image": "/images/nritya-kathak.jpg"
   },
   {
     "slug": "utt-2027-3-292",
@@ -500,8 +504,8 @@
     "venue": "Chittara & Ambaka",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "10:00"
   },
   {
     "slug": "utt-2027-4-150",
@@ -512,20 +516,21 @@
     "venue": "Navaranga 1",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "10:00"
   },
   {
     "slug": "utt-2027-4-348",
-    "title": "Nritya Rasagrahana",
-    "body": "Dr. Padma Subrahmanyam",
+    "title": "Nritya Rasagrahana · Bharatanatyam",
+    "body": "Padma Vibhushan Dr. Padma Subrahmanyam",
     "day": "4",
     "category": "Dance Workshop",
     "venue": "Navaranga 2",
-    "admission": "Free",
-    "ticket": "",
+    "admission": "Ticketed",
+    "ticket": "https://tinyurl.com/NrityaRasagrahana",
     "until": "11:00",
-    "from": "09:00"
+    "from": "09:00",
+    "image": "/images/nritya-bharatanatyam.jpg"
   },
   {
     "slug": "utt-38",
@@ -541,15 +546,16 @@
   },
   {
     "slug": "utt-2027-4-358",
-    "title": "Nritya Rasagrahana",
-    "body": "Guru Vid. Mysore B. Nagaraj",
+    "title": "Nritya Rasagrahana · Kathak",
+    "body": "Guru Mysore B Nagaraj",
     "day": "4",
     "category": "Dance Workshop",
     "venue": "Navaranga 2",
-    "admission": "Free",
-    "ticket": "",
-    "until": "13:30",
-    "from": "11:30"
+    "admission": "Ticketed",
+    "ticket": "https://tinyurl.com/NrityaRasagrahana-Kathak",
+    "until": "13:00",
+    "from": "11:30",
+    "image": "/images/nritya-kathak.jpg"
   },
   {
     "slug": "utt-4",
@@ -632,8 +638,8 @@
     "venue": "Chittara & Ambaka",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "10:00"
   },
   {
     "slug": "utt-2027-5-150",
@@ -644,8 +650,8 @@
     "venue": "Navaranga 1",
     "admission": "Free",
     "ticket": "",
-    "until": "",
-    "from": ""
+    "until": "18:00",
+    "from": "10:00"
   },
   {
     "slug": "utt-2027-5-399",

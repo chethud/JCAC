@@ -1,16 +1,3 @@
-header.mast .theme-switch {
-  display: grid;
-  place-items: center;
-  flex: 0 0 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--wine);
-}
-.mast .theme-switch:hover { background: var(--cream) }
-.mast .theme-switch .lucide-sun,
-html[data-theme=dark] .theme-switch .lucide-moon { display: none }
-html[data-theme=dark] .theme-switch .lucide-sun { display: block }
 @media(min-width:1191px) {
   .mast .theme-switch { order: 1 }
   header.mast { gap: 1vw }
@@ -21,27 +8,28 @@ html[data-theme=dark] .theme-switch .lucide-sun { display: block }
   header.mast .logo { width: min(40vw, 180px); max-width: 100% }
   header.mast .home-shortcut { flex-basis: 38px; height: 38px }
 }
-html[data-theme=dark] {
-  color-scheme: light;
-  --ink: #161616;
-  --wine: #080808;
-  --theme-accent: #080808;
-  --theme-panel: #101010;
-  --theme-hover: #303030;
-  --theme-muted: #575757;
+/* Keep the sculpture behind the public pages as the content scrolls. */
+main[data-tandava] {
+  isolation: isolate;
+  background-color: white;
 }
-html[data-theme=dark] :is(.hero article, .discover a)::after {
+main[data-tandava]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/images/hero-sculpture.webp") right 3vw center / min(52vw, 55vh) auto no-repeat;
+  opacity: .085;
   filter: grayscale(1);
 }
-html[data-theme=dark] .home-feature-panel {
-  border-color: rgba(230, 200, 149, 0.22);
-  background:
-    radial-gradient(circle at 50% 44%, rgba(230, 200, 149, 0.14) 0%, rgba(16, 16, 16, 0) 58%),
-    linear-gradient(168deg, #222222 0%, #141414 62%, #0a0a0a 100%);
+#root main[data-tandava] > section:not(.program, .banner, #discover) {
+  background-color: transparent;
 }
-html[data-theme=dark] {
-  --banner-shade-df: #000000df;
-  --banner-shade-26: #00000026;
-  --banner-shade-d9: #000000d9;
-  --banner-shade-33: #00000033;
+@media (max-width: 700px) {
+  main[data-tandava]::before {
+    background-size: 82vw auto;
+    background-position: right center;
+    opacity: .065;
+  }
 }

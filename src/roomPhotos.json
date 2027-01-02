@@ -11,6 +11,11 @@
     {
       "slug": "hall-panorama",
       "title": "Panoramic view of the hall"
+    },
+    {
+      "slug": "ambaka-panorama-195756",
+      "title": "Ambaka — Gallery interior",
+      "batch": 20261230
     }
   ],
   "angala": [
@@ -43,12 +48,72 @@
     {
       "slug": "arterra-cafe-interior",
       "title": "Arterra Café interior"
+    },
+    {
+      "slug": "arterra-134607",
+      "title": "Arterra Café — Café counter",
+      "batch": 20261230
+    },
+    {
+      "slug": "arterra-135134",
+      "title": "Arterra Café — Entrance",
+      "batch": 20261230
+    },
+    {
+      "slug": "arterra-134655",
+      "title": "Arterra Café — Indoor seating",
+      "batch": 20261230
+    },
+    {
+      "slug": "arterra-134758",
+      "title": "Arterra Café — Display counter",
+      "batch": 20261230
+    },
+    {
+      "slug": "arterra-135257",
+      "title": "Arterra Café — Entrance walkway",
+      "batch": 20261230
+    },
+    {
+      "slug": "arterra-135331",
+      "title": "Arterra Café — Courtyard tables",
+      "batch": 20261230
     }
   ],
   "avarana": [
     {
       "slug": "avarana",
       "title": "Avarana seating"
+    },
+    {
+      "slug": "avarana-133713",
+      "title": "Avarana — Seating facing the stage",
+      "batch": 20261230
+    },
+    {
+      "slug": "avarana-133705",
+      "title": "Avarana — Auditorium aisle",
+      "batch": 20261230
+    },
+    {
+      "slug": "avarana-133522",
+      "title": "Avarana — Front rows",
+      "batch": 20261230
+    },
+    {
+      "slug": "avarana-133321",
+      "title": "Avarana — Rows beside the windows",
+      "batch": 20261230
+    },
+    {
+      "slug": "avarana-133510",
+      "title": "Avarana — Seating by the glass wall",
+      "batch": 20261230
+    },
+    {
+      "slug": "avarana-133411",
+      "title": "Avarana — Hall with seating",
+      "batch": 20261230
     }
   ],
   "kalyani": [
@@ -69,10 +134,6 @@
     {
       "slug": "lasya",
       "title": "Lasya hall"
-    },
-    {
-      "slug": "hall-panorama",
-      "title": "Panoramic view of the hall"
     }
   ],
   "nakshathra": [
@@ -153,6 +214,105 @@
     {
       "slug": "chittara-20261217-095510",
       "title": "Chittara gallery interior"
+    },
+    {
+      "slug": "chittara-panorama-193929",
+      "title": "Chittara — Gallery wall",
+      "batch": 20261230
+    },
+    {
+      "slug": "chittara-panorama-194139",
+      "title": "Chittara — Gallery panorama",
+      "batch": 20261230
+    }
+  ],
+  "vistaara": [
+    {
+      "slug": "vistaara-133308",
+      "title": "Vistaara — Hall entrance",
+      "batch": 20261230
+    },
+    {
+      "slug": "vistaara-133226",
+      "title": "Vistaara — Hall interior",
+      "batch": 20261230
+    },
+    {
+      "slug": "vistaara-133214",
+      "title": "Vistaara — Windows overlooking the trees",
+      "batch": 20261230
+    },
+    {
+      "slug": "vistaara-133211",
+      "title": "Vistaara — View across the hall",
+      "batch": 20261230
+    },
+    {
+      "slug": "vistaara-133203",
+      "title": "Vistaara — Windows and open floor",
+      "batch": 20261230
+    }
+  ],
+  "avasa": [
+    {
+      "slug": "avasa-132846",
+      "title": "Avasa — Guest room with twin beds",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-132449",
+      "title": "Avasa — Guest room with curtains",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-131950",
+      "title": "Avasa — Residence corridor",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-132504",
+      "title": "Avasa — Bed and bedside tables",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-131739",
+      "title": "Avasa — Lounge seating",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-132534",
+      "title": "Avasa — View from the beds",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-132516",
+      "title": "Avasa — Guest room entrance",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-131746",
+      "title": "Avasa — Lounge and kitchenette",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-131811",
+      "title": "Avasa — Kitchenette",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-132830",
+      "title": "Avasa — Twin beds beside the window",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-132816",
+      "title": "Avasa — Window seating",
+      "batch": 20261230
+    },
+    {
+      "slug": "avasa-131845",
+      "title": "Avasa — Shared living area",
+      "batch": 20261230
     }
   ]
 }

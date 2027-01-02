@@ -1,3 +1,4 @@
+import { PhotoViewer } from "./PhotoViewer";
 import { filmUrl } from "./film";
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
@@ -6,8 +7,6 @@ import {
   ArrowLeft,
   House,
   Menu,
-  Moon,
-  Sun,
   Search,
   X,
   MapPin,
@@ -30,24 +29,6 @@ export const logo = (
     />
   </Link>
 );
-function ThemeSwitch() {
-  const [dark, setDark] = useState(() =>
-    typeof document !== "undefined" && document.documentElement.dataset.theme === "dark"
-  );
-  const label = dark ? "Switch to light mode" : "Switch to dark mode";
-  return (
-    <button type="button" className="theme-switch" aria-label={label} title={label}
-      onClick={() => {
-        const theme = dark ? "light" : "dark";
-        document.documentElement.dataset.theme = theme;
-        setDark(!dark);
-        try { localStorage.setItem("jcac-theme", theme); } catch { /* Storage unavailable */ }
-      }}>
-      <Moon size={18} aria-hidden="true" />
-      <Sun size={19} aria-hidden="true" />
-    </button>
-  );
-}
 export function Header({ data, path }: { data: Catalog; path: string }) {
   const [open, toggle] = useState(false),
     [i, set] = useState(0);
@@ -126,7 +107,6 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
         >
           <House size={20} aria-hidden="true" />
         </Link>
-        <ThemeSwitch />
         <Link id="search" aria-label="Search" to="/search">
           <Search size={20} />
         </Link>
@@ -210,7 +190,7 @@ export function Header({ data, path }: { data: Catalog; path: string }) {
                             {text}<ChevronDown size={14} />
                           </Link>
                           <div className="facility-rooms">
-                            {(hireRooms[to] ?? ["Vedica"]).map(room => (
+                            {(hireRooms[to] ?? ["Vedika"]).map(room => (
                               <Link key={room} to={"/spaces/" + room.toLowerCase()}>{room}</Link>
                             ))}
                           </div>
@@ -242,13 +222,21 @@ export function Hero({ poster }: { poster?: string }) {
     if (!video) return revealHome();
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = true;
+    let active = true;
+    video.muted = true;
+    video.defaultMuted = true;
     function update() {
-      if (!video) return;
+      if (!video || !active) return;
       if (motion.matches || !visible || document.hidden) {
         video.pause();
+        if (motion.matches) video.controls = true;
         revealHome();
-      } else {
-        video.play().catch(revealHome);
+      } else if (video.paused) {
+        video.play().catch(() => {
+          if (!active || !visible || document.hidden || !video.paused) return;
+          video.controls = true;
+          revealHome();
+        });
       }
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -256,10 +244,16 @@ export function Hero({ poster }: { poster?: string }) {
       update();
     });
     observer.observe(video);
+    video.addEventListener("canplay", update, { once: true });
+    window.addEventListener("pageshow", update);
     motion.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
     update();
     return () => {
+      active = false;
+      video.pause();
+      video.removeEventListener("canplay", update);
+      window.removeEventListener("pageshow", update);
       observer.disconnect();
       motion.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
@@ -273,7 +267,7 @@ export function Hero({ poster }: { poster?: string }) {
         poster={poster}
         muted
         playsInline
-        aria-hidden="true"
+        aria-label="JCAC campus film"
         onLoadedMetadata={e => { e.currentTarget.currentTime = 5; }}
         onEnded={e => {
           e.currentTarget.currentTime = 5;
@@ -285,20 +279,20 @@ export function Hero({ poster }: { poster?: string }) {
       <Link
         className="home-feature-panel"
         to="/uttarayana"
-        aria-label="Uttarayana 2027 — 22 to 26 January, Mysuru. View schedule."
+        aria-label="Uttarayana 2027 — 22 to 26 January, JCAC, Mysuru. View schedule."
       >
         <span className="home-feature-eyebrow">Upcoming festival</span>
         <span className="home-feature-body">
           <img
             className="home-feature-brand"
-            src="/brands/uttarayana-white.png"
+            src="/brands/uttarayana.png"
             alt="Uttarayana"
           />
           <span className="home-feature-year">2027</span>
         </span>
         <span className="home-feature-meta">
           <strong>22 – 26 January</strong>
-          <span className="home-feature-place">Mysuru · JCAC</span>
+          <span className="home-feature-place">JCAC · Mysuru</span>
           <span className="home-feature-cta">
             View schedule <ArrowRight size={14} aria-hidden="true" />
           </span>
@@ -325,8 +319,7 @@ export function Gallery({
     ),
     [i, show] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
-  const list = photos.filter((r) => !cat || r.category === cat),
-    r = list[i];
+  const list = photos.filter((r) => !cat || r.category === cat);
   const pages = Math.ceil(list.length / 5);
   const current = Math.min(page, Math.max(0, pages - 1));
   const start = journal ? current * 5 : 0;
@@ -334,9 +327,7 @@ export function Gallery({
   function flip(step: number) {
     if (pages > 1) turn((current + step + pages) % pages);
   }
-  function move(n: number) {
-    show((i + n + list.length) % list.length);
-  }
+
   return (
     <>
       {!singleVenue && (
@@ -420,43 +411,7 @@ export function Gallery({
           </button>
         </div>
       )}
-      <dialog
-        className="photo-view"
-        aria-label="Photo gallery"
-        ref={modal}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") move(-1);
-          if (e.key === "ArrowRight") move(1);
-        }}
-      >
-        {r && (
-          <>
-            <img
-              srcSet={
-                /^\/images\/\d+\.webp$/.test(r.image)
-                  ? r.image.replace(".webp", "-sm.webp") +
-                    " 720w, " +
-                    r.image +
-                    " 1920w"
-                  : undefined
-              }
-              sizes="(max-width: 760px) 100vw, 100vw"
-              src={r.image}
-              alt={r.alt || r.title}
-            />
-            <div className="actions">
-              <button aria-label="Previous photo" onClick={() => move(-1)}>
-                ←
-              </button>
-              <span aria-live="polite">{r.title}</span>
-              <button aria-label="Next photo" onClick={() => move(1)}>
-                →
-              </button>
-              <button onClick={() => modal.current?.close()}>Close</button>
-            </div>
-          </>
-        )}
-      </dialog>
+      <PhotoViewer modal={modal} photos={list} index={i} select={show} />
     </>
   );
 }

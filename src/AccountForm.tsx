@@ -57,7 +57,7 @@ export function AccountForm({ path, email }: { path: string; email: string }) {
               ? "Stop receiving JCAC newsletter emails."
               : "Choose how often you hear from JCAC."}
       </p>
-      <form
+      <form className="request-form single-form"
         onSubmit={async (e) => {
           e.preventDefault();
           const fields = Object.fromEntries(new FormData(e.currentTarget));

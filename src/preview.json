@@ -52,21 +52,21 @@
       "slug": "about/founder",
       "title": "Dr. M. Jagannath Shenoi",
       "image": "/images/4.webp",
-      "body": "It is with immense joy and pride that I dedicate the Jagannatha Centre for Art and Culture (JCAC) to our Mysuru. This vibrant hub is designed to foster creativity, innovation, and cultural enrichment, providing a platform for artists, performers, and art enthusiasts to come together and share their passion.\n\nWe envision this centre as a catalyst for artistic growth, community engagement, and social cohesion.\n\nI extend a warm invitation to artists, students, and art lovers alike to join us on this exciting journey. Together, let us celebrate the transformative power of art and culture, and create a brighter future for generations to come. Thank you for being part of this momentous occasion. I look forward to witnessing the incredible impact our Centre will have on our society.",
+      "body": "JCAC \"Where thoughtful spaces nurture creativity and enrich lives.\"\n\nSome spaces are created to serve a purpose; a few are created to inspire a way of life.\n\nThe Jagannatha Centre for Art & Culture (JCAC) was conceived with the belief that art and culture go beyond expression and entertainment; they enrich the human spirit and shape society.\n\nOur endeavour is to create a vibrant cultural ecosystem where art flourishes in its purest forms, artists find encouragement and recognition, ideas find expression and communities come together. We believe artists deserve more than a platform — they deserve an environment that respects their creativity, nurtures their aspirations and allows them to explore and evolve.\n\nWe envision JCAC as a space beyond stages and performances — a place to meet, converse, learn and connect. For we believe a cultural institution is defined not merely by what happens on its stages, but by the people and communities that come together within its spaces.\n\nOur aspiration is to see JCAC emerge as a centre of excellence and a landmark in India's cultural landscape, celebrating our heritage while embracing new ideas and creating opportunities for generations to come.\n\nUltimately, art is not merely what we present, it is what we preserve, nurture, experience and pass on.\n\nI hope JCAC will be a space the artistic fraternity and the wider community embrace as their own, contributing together to a richer and more meaningful cultural future.\n\nSri. Dr. M. Jagannath Shenoi\nFounder & Patron\nJagannatha Centre for Art & Culture (JCAC)",
       "awards": ""
     },
     {
       "slug": "about/vision-mission",
-      "title": "Vision & Mission",
+      "title": "Vision, Mission and Philosophy",
       "image": "/images/33.webp",
-      "body": "A cultural legacy in the making\n\nTo establish JCAC as a nationally respected cultural institution that brings India’s rich and diverse artistic heritage into contemporary life—creating meaningful opportunities for people to encounter, experience and participate in culture, while ensuring our living traditions remain relevant and continue to evolve for generations to come.",
-      "description": "Celebrating living traditions\n\nJCAC creates a vibrant and inclusive space where artists, performers, students and audiences can come together to experience, explore and engage with the diverse artistic and cultural traditions of India and the world. Through thoughtfully curated programmes, art education, public engagement and collaborative partnerships, JCAC supports artists, encourages lifelong learning and creates opportunities for people to participate in and contribute to a thriving cultural ecosystem."
+      "body": "A thought that could define JCAC\n\n\"Beyond stages and performances, art lives in the people it inspires, the traditions it preserves, the ideas it nurtures and the communities it brings together.\"\n\nJCAC VISION\n\nTo emerge as a centre of excellence in art and culture, creating a vibrant cultural ecosystem where art flourishes in its purest forms, creativity transcends boundaries, cultures connect and artistic expression is not merely experienced but lived — enriching the human spirit, society and generations to come.",
+      "description": "JCAC MISSION\n\nTo nurture and celebrate art in its purest forms by bringing artists, art forms, ideas and communities together through an inclusive and inspiring space for artistic expression, creative exploration, learning and cultural exchange; empowering the artistic fraternity, preserving our cultural heritage and fostering creativity and meaningful connections across disciplines, traditions and generations.\n\nPHILOSOPHY\n\nWe believe art and culture have the power to transcend boundaries, bring people together and enrich lives. At JCAC, we envision more than a space for artistic expression, we aspire to create a vibrant cultural home where people can come together to experience, explore, learn, exchange ideas and forge meaningful connections. A place where artists are celebrated, creativity is nurtured, ideas find a voice, traditions are cherished and communities’ flourish. Through the transformative power of art and culture, JCAC seeks to foster a deeper sense of belonging, celebrate our shared heritage and inspire a more connected, inclusive and culturally enriched society."
     },
     {
       "slug": "privacy-policy",
       "title": "Privacy Policy",
       "image": "/images/33.webp",
-      "body": "Submitted details are stored in Supabase for authorised administrators to handle your request, registration or newsletter subscription. Contact the centre to request correction, deletion or withdrawal. The map on the contact page connects to Google."
+      "body": "JCAC uses your details to handle enquiries, registrations and newsletter subscriptions. An external form service delivers website enquiries to JCAC by email. Contact the centre to request correction, deletion or withdrawal. The map on the contact page connects to Google."
     },
     {
       "slug": "terms-and-conditions",
@@ -134,7 +134,7 @@
     },
     {
       "slug": "keyboard",
-      "title": "Sylvester James (tentative)",
+      "title": "To Be Decided",
       "image": "",
       "body": "Keyboard",
       "qualifications": "",
@@ -442,26 +442,41 @@
       "slug": "arterra",
       "title": "Arterra Cafe",
       "image": "/images/17.webp",
-      "body": "Situated within Jagannatha Centre for Art & Culture, Arterra Café offers a welcoming space where good food, coffee and conversation come together. With a menu rooted in continental cuisine, the café brings together considered flavours and a relaxed dining experience. Whether stopping by for a cup of coffee, enjoying a meal or spending time with friends, Arterra offers a setting to pause, connect and savour the moment. An extension of JCAC's vibrant cultural environment, it is a place where food and community find common ground."
+      "body": "Arterra Café is conceived as an integral extension of the JCAC experience — a vibrant, inclusive and welcoming space where art, culture and community come together. More than a place to eat, unwind or meet, it is envisioned as a cultural meeting ground where artists, art enthusiasts and people from all walks of life interact, exchange ideas and build meaningful connections.\n\nDesigned around the simple yet powerful joy of togetherness, Arterra invites everyone to pause, linger, converse and participate in the cultural life around them. Here, creativity flows beyond the gallery, conversations become experiences and everyday encounters create lasting connections.\n\nAt Arterra, it is not just about what is served at the table, but the conversations, connections and sense of community that grow around it."
     }
   ],
   "festivals": [
     {
       "slug": "kala-saptami",
-      "title": "Kala Saptami",
+      "title": "Kalasaptami",
       "body": "Keeping the rhythm of culture alive, every Wednesday.",
-      "description": "Kala Saptami is JCAC's flagship weekly cultural programme, presented every Wednesday throughout the year. Encompassing music, dance, theatre, literature and other artistic expressions, the programme brings a variety of cultural experiences to the community on a regular basis.\n\nIt offers artists a platform to present their work, share their practice and reach new audiences, while inviting the community to experience the richness and diversity of the arts.\n\nBy making artistic experiences accessible and part of a regular cultural calendar, Kala Saptami brings culture closer to everyday life and fosters a continuing relationship between art and the community.",
+      "description": "A Weekly Celebration of Art & Culture\n\nKalasaptami is a flagship weekly cultural initiative of Jagannatha Centre for Art & Culture (JCAC), bringing together artists and audiences every Wednesday through music, dance, theatre, literature and diverse artistic expressions. Free and open to all, it makes art accessible to the community while providing established, emerging and promising artists a platform to showcase their talent and connect with audiences.\n\nSustained through the goodwill and support of art patrons, Kalasaptami encourages individuals and well-wishers to participate in nurturing artistic talent and keeping the arts alive. Patrons can support or sponsor individual programmes, personally felicitate the artists, or dedicate a program in memory of their loved ones or to celebrate a special occasion.\n\nMore than a weekly programme, Kalasaptami is a continuing commitment to making art accessible, encouraging artists and fostering a lasting culture of artistic appreciation and patronage.\n\nBE A PATRON. CELEBRATE AN ARTIST. KEEP THE ARTS ALIVE.\n\nYour support helps artists find a platform, talent find recognition and culture remain accessible to everyone.",
       "image": "/images/23.webp"
     },
     {
       "slug": "uttarayana",
       "title": "Uttarayana",
       "image": "/images/21.webp",
-      "body": "Uttarayana is JCAC's five-day multidisciplinary national-level annual festival, bringing together acclaimed artists from across India for a celebration of artistic excellence and cultural diversity.",
-      "description": "The festival creates a shared platform for diverse art forms and creative practices. More than a festival, Uttarayana is a celebration of the many ways in which art enriches society. It reflects JCAC's commitment to creating spaces where artistic excellence, creative exploration and cultural dialogue come together."
+      "body": "A celebration of artistic excellence, cultural diversity and creative expression.",
+      "description": "A National Festival of Art & Culture\n\nUttarayana is a multidisciplinary national festival envisioned and presented by Jagannatha Centre for Art & Culture (JCAC), Mysuru. Bringing together distinguished artists, emerging talent and creative practitioners from across India, it celebrates the richness of India's artistic heritage alongside the evolving expressions of contemporary creativity.\n\nSpanning music, dance, theatre, literature, cinema, visual arts and diverse creative disciplines, the festival offers an expansive platform for artistic expression, exploration, exchange and dialogue. Through performances, presentations, workshops, interactions and engaging cultural experiences, Uttarayana seeks to connect artists, audiences and communities through the shared language of art.\n\nMore than an annual festival, Uttarayana is an evolving cultural initiative with a national outlook and a strong community spirit. It aspires to become an important annual destination on India's cultural calendar, bringing people together to experience, appreciate and celebrate the arts, while strengthening Mysuru's identity as a vibrant Center for art and culture."
     }
   ],
   "events": [
+    {
+      "slug": "india-after-bhagat-singh",
+      "title": "India After Bhagat Singh",
+      "image": "/images/india-after-bhagat-singh.png",
+      "body": "What remains of a revolution when the revolutionary is gone? A solo Hindi play by Shubham Tiwari. Tickets ₹250.",
+      "description": "India After Bhagat Singh is a solo devised play by Shubham Tiwari, looking at the India that emerged after Bhagat Singh’s death—and at the ideas, questions, and dreams he left behind.\n\nCome witness a story that looks at the past—and asks what it means for India today.\n\nSunday, 31 January 2027 · 6:30 PM onwards at Vedika, Jagannatha Center for Art and Culture, Mysuru.\n\nPhysical tickets are available at the centre on the day of the event from 6 PM, 30 minutes before the performance.",
+      "start": "2027-01-31T18:30",
+      "end": "",
+      "category": "Theatre",
+      "venue": "Vedika, JCAC, Mysuru",
+      "organiser": "JCAC",
+      "registration": "external",
+      "ticket": "https://tinyurl.com/IndiaAfterBhagatSingh",
+      "deadline": ""
+    },
     {
       "slug": "world-music-day",
       "title": "World Music Day Celebration",
@@ -550,7 +565,7 @@
     {
       "title": "Education",
       "slug": "academy",
-      "body": "Aaroha welcomes learners of all ages. Regular music and dance classes and hands-on workshops give students time to practise, ask questions and learn directly from artists.",
+      "body": "Aaroha is the education initiative of JCAC, offering structured learning in Music, Dance and Theatre. Open to learners of all levels, Aaroha provides a nurturing environment for learners to discover their artistic interests, develop their skills and deepen their appreciation of the performing arts.",
       "image": ""
     },
     {
@@ -670,7 +685,7 @@
     {
       "title": "Opening Hours",
       "slug": "visit/hours",
-      "body": "Contact JCAC from 10 AM to 6 PM IST. Check the event listing or weekly class schedule for your session time. For a general visit, call ahead to confirm opening hours on your chosen date.",
+      "body": "JCAC is open every day. Contact the office daily from 10 AM to 6 PM IST. Arterra Café is open every day from 10 AM to 10 PM IST. Check the event calendar or class schedule for individual session times.",
       "image": ""
     },
     {
@@ -697,10 +712,10 @@
   ],
   "curators": [
     {
-      "slug": "curator-24",
-      "title": "Sri. Manasa Nayana",
-      "body": "Manasa Nayana is a front runner among the current generation of classical musicians hailing from Karnataka. He has performed in concerts across India.\n\nOne of his popular lecture demonstrations is targeted at introducing classical music to uninitiated audiences, whether school students or travellers touring India. He has also given several lecture demonstrations and thematic concerts across the country.\n\nCurrently, he is an 'A' graded artist associated with All India Radio, Mysore.\n\nManasa Nayana is the recipient of many awards, including the 'Ananya Yuva Puraskara 2019' (Ananya, Bangalore) and Nalina Yuva Kala Bharathi (Nalinakanthi Fine Arts, Chennai).",
-      "image": ""
+      "slug": "curator-41",
+      "title": "Dr. Rama V Bennur",
+      "body": "Dr. Rama Bennur is a Music Critic and scholar/journalist and Kannada lecturer with varied contributions to the field of music through numerous publications, translations, conference talks and special articles.\n\nDr. Rama Bennur is the proud inheritor of a tradition of Culture and Music from her Great Grand Father Veene Seshanna (Court Musician at Kingdom of Mysore) and her father Swaramurthi V N Rao.\n\nMarried to an engineer Vijay Bennur, she has continued her tradition through her multifarious contributions as a critic, composer and teacher.\n\nShe has served as the President of ‘Ganabharati’ Mysuru. Now she is a visiting professor at Gangubai Hanagal University of Performing Arts, Mysuru.",
+      "image": "/images/dr-rama-v-bennur.png"
     },
     {
       "slug": "curator-29",
@@ -709,22 +724,22 @@
       "image": "/images/faculty/kripa-phadke.jpg"
     },
     {
+      "slug": "curator-35",
+      "title": "Sri Ramnath Seturao",
+      "body": "Sri Ramnath Seturao is presently a playwright, artiste, play director and Principal of the Theatre Training Institute, Bharathiya Ranga Shikshana Kendra, Rangayana, Mysore.\n\nHe has acted in more than 100 plays performed by Nataka Karnataka and Rangayana under the direction of noted directors from India and abroad.\n\nHe has worked as Co-ordinator for the Government of India and United Nations-sponsored Street Play Workshop on Primary Education and Literacy.\n\nHe also worked as Chief Coordinator for Bahuroopi 2017, the International Theatre Festival organised by Rangayana, Mysore.\n\nHe has written numerous plays and books and has been awarded various fellowships and awards.",
+      "image": "/images/ramnath.png"
+    },
+    {
+      "slug": "curator-24",
+      "title": "Sri. Manasa Nayana",
+      "body": "Manasa Nayana is a front runner among the current generation of classical musicians hailing from Karnataka. He has performed in concerts across India.\n\nOne of his popular lecture demonstrations is targeted at introducing classical music to uninitiated audiences, whether school students or travellers touring India. He has also given several lecture demonstrations and thematic concerts across the country.\n\nCurrently, he is an 'A' graded artist associated with All India Radio, Mysore.\n\nManasa Nayana is the recipient of many awards, including the 'Ananya Yuva Puraskara 2019' (Ananya, Bangalore) and Nalina Yuva Kala Bharathi (Nalinakanthi Fine Arts, Chennai).",
+      "image": "/images/manasa-nayana.png"
+    },
+    {
       "slug": "curator-32",
       "title": "Sai Shiv LakshmiKeshav",
       "body": "Sai Shiv LakshmiKeshav is a professional Mridangam artiste and disciple of the world-renowned Mridangam maestro Guru Kaaraikkudi Mani, an A-grade artiste of All India Radio.\n\nHe performs regularly at mainstream concerts. In 2010, he started an initiative called 'Rhythms of Mysore' to promote percussive arts. He has performed at several prestigious organisations in Mysore, Bangalore and Chennai.",
-      "image": ""
-    },
-    {
-      "slug": "curator-35",
-      "title": "Sri. Ramanatha S. (‘Ranna’)",
-      "body": "Sri Ramanatha S is presently a playwright, artiste, play director and Principal of the Theatre Training Institute, Bharathiya Ranga Shikshana Kendra, Rangayana, Mysore.\n\nHe has acted in more than 100 plays performed by Nataka Karnataka and Rangayana under the direction of noted directors from India and abroad.\n\nHe has worked as Co-ordinator for the Government of India and United Nations-sponsored Street Play Workshop on Primary Education and Literacy.\n\nHe also worked as Chief Coordinator for Bahuroopi 2017, the International Theatre Festival organised by Rangayana, Mysore.\n\nHe has written numerous plays and books and has been awarded various fellowships and awards.",
-      "image": ""
-    },
-    {
-      "slug": "curator-41",
-      "title": "Dr. Rama V Bennur",
-      "body": "Dr. Rama Bennur is a Music Critic and scholar/journalist and Kannada lecturer with varied contributions to the field of music through numerous publications, translations, conference talks and special articles.\n\nDr. Rama Bennur is the proud inheritor of a tradition of Culture and Music from her Great Grand Father Veene Seshanna (Court Musician at Kingdom of Mysore) and her father Swaramurthi V N Rao.\n\nMarried to an engineer Vijay Bennur, she has continued her tradition through her multifarious contributions as a critic, composer and teacher.\n\nShe has served as the President of ‘Ganabharati’ Mysuru. Now she is a visiting professor at Gangubai Hanagal University of Performing Arts, Mysuru.",
-      "image": "/images/dr-rama-v-bennur.png"
+      "image": "/images/sai-shiv.png"
     }
   ]
 }

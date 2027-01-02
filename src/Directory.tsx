@@ -1,5 +1,7 @@
+import guidelines from "./visitor-guidelines.json";
 import { failed, sendEnquiry, useEnquiryConsent } from "./EnquiryConsent";
 import { confirmSubmission } from "./AccountForm";
+import { PhotoViewer } from "./PhotoViewer";
 import { RentalSpecs } from "./RentalSpecs";
 import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
@@ -30,14 +32,8 @@ function Supporters({supporters, acknowledgements}: {supporters:Item[]; acknowle
   const brigade = matchLogo(supporters, "brigade");
   const karnataka = matchLogo(supporters, "karnataka tourism");
   const starOfMysore = matchLogo(supporters, "star of mysore");
-  const featuredSlugs = new Set(
-    [
-      ...leadSupported.map((item) => item.logo?.slug),
-      brigade?.slug,
-      karnataka?.slug,
-      starOfMysore?.slug,
-    ].filter(Boolean),
-  );
+  const featuredSlugs = new Set(leadSupported.map(item => item.logo?.slug).filter(Boolean));
+  const highlighted = new Set([brigade?.slug, karnataka?.slug, starOfMysore?.slug].filter(Boolean));
   const carousel = supporters.filter((s) => !featuredSlugs.has(s.slug));
 
   const normalizeName = (s = "") =>
@@ -93,47 +89,18 @@ function Supporters({supporters, acknowledgements}: {supporters:Item[]; acknowle
             {[0, 1].map(copy => (
               <div key={copy} aria-hidden={copy === 1}>
                 {carousel.map(({ title, image, slug }) => (
-                  <img key={slug} src={image} alt={title} />
+                  highlighted.has(slug) ? (
+                    <div className="supporter-feature" key={slug}>
+                      {slug === starOfMysore?.slug && <span>Media Partner</span>}
+                      <img src={image} alt={title} />
+                    </div>
+                  ) : <img key={slug} src={image} alt={title} />
                 ))}
               </div>
             ))}
           </div>
         </div>
       </div>
-
-      {(brigade || karnataka || starOfMysore) && (
-        <div className="partner-highlights" role="region" aria-label="Highlighted partners">
-          {brigade && (
-            <div className="partner-highlight-card is-brigade">
-              <span className="partner-highlight-badge">Highlighted Partner</span>
-              <div className="partner-highlight-logo">
-                <img src={brigade.image} alt={brigade.title} />
-              </div>
-              <span className="partner-highlight-name">Brigade</span>
-            </div>
-          )}
-          <div className="partner-highlight-row">
-            {karnataka && (
-              <div className="partner-highlight-card is-featured">
-                <span className="partner-highlight-badge">Partner</span>
-                <div className="partner-highlight-logo">
-                  <img src={karnataka.image} alt="Karnataka Tourism — One state. Many worlds." />
-                </div>
-                <span className="partner-highlight-name">Karnataka — One State. Many Worlds.</span>
-              </div>
-            )}
-            {starOfMysore && (
-              <div className="partner-highlight-card is-media">
-                <span className="partner-highlight-badge">Media Partner</span>
-                <div className="partner-highlight-logo">
-                  <img src={starOfMysore.image} alt={starOfMysore.title} />
-                </div>
-                <span className="partner-highlight-name">Star of Mysore</span>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
 
       {patronsOnly.length > 0 && (
         <div className="patrons-section" role="region" aria-labelledby="patrons-heading">
@@ -163,7 +130,7 @@ const spaces: Record<string, string> = {
   Angala: "Open-air amphitheatre",
   Nakshathra: "Open-air amphitheatre",
   Kalyani: "Open-air amphitheatre",
-  Vedica: "Auditorium",
+  Vedika: "Auditorium",
   Avasa: "Artist residency",
 };
 
@@ -185,6 +152,7 @@ export function Directory({
     name = routes[path],
     space = path.startsWith("/spaces/"),
     hire = path.startsWith("/venue-hire/");
+  const viewer = useRef<HTMLDialogElement>(null);
   const [selected, selectPhoto] = useState(0);
   const photo = photos[selected] || photos[0];
   const profile = space && (photo || path === "/spaces/chittara");
@@ -195,7 +163,7 @@ export function Directory({
       )}
       {path === "/programmes" && (
         <Link className="more" to="/festivals">
-          Explore Kala Saptami and Uttarayana →
+          Explore Uttarayana →
         </Link>
       )}
       {profile ? (
@@ -203,18 +171,18 @@ export function Directory({
           <figure>
             {photo ? (
               <>
-                <a
+                <button
+                  type="button"
                   className="space-main-photo"
-                  href={photo.image}
-                  target="_blank"
-                  rel="noreferrer"
+                  onClick={() => viewer.current?.showModal()}
                   aria-label={"Open full photo: " + photo.title}
                 >
                   <img
                     src={photo.image}
                     alt={photo.title}
                   />
-                </a>
+                </button>
+                <PhotoViewer modal={viewer} photos={photos} index={selected} select={selectPhoto} />
                 {photos.length > 1 && (
                   <div
                     className="space-thumbs"
@@ -272,13 +240,34 @@ export function Directory({
       ) : (
         <>
           {path === "/venue-hire/auditorium" && (
-            <h2><Link to="/spaces/vedica">Vedica ↗</Link></h2>
+            <h2><Link to="/spaces/vedika">Vedika ↗</Link></h2>
           )}
           {space && <h2>{spaces[name]}</h2>}
           <RentalSpecs path={path} />
         </>
       )}
-      {!profile && intro && <p className="intro-copy">{intro}</p>}
+      {path === "/visit/hours" ? (
+        <div className="visit-hours">
+          <h2>JCAC Office</h2>
+          <p>Daily | 10 AM – 6 PM</p>
+          <h2>Arterra Café</h2>
+          <p>Daily | 10 AM – 10 PM</p>
+          <p>For programme timings and class schedules, please refer to our{" "}
+            <Link to="/events/calendar">event calendar</Link> and{" "}
+            <Link to="/academy/schedule">class schedule</Link>.</p>
+        </div>
+      ) : path === "/visit/information" ? (
+        <div className="jcac-terms">
+          <h2>Visitor Guidelines &amp; Accessibility</h2>
+          <p>Check your event listing for admission details and arrive with your booking confirmation if required.</p>
+          {guidelines.map(({heading, points}) => (
+            <details key={heading}>
+              <summary>{heading}</summary>
+              <ul>{points.map(point => <li key={point}>{point}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+      ) : !profile && intro && <p className="intro-copy">{intro}</p>}
       {space && !profile && (
         <p className="intro-copy">
           Planning a visit to {name}? Contact JCAC for a walkthrough, directions
@@ -377,12 +366,6 @@ export function Directory({
               Ask JCAC on WhatsApp ↗
             </a>
           )}
-          {path === "/visit/hours" && (
-            <>
-              <Link to="/events/calendar">Calendar →</Link>
-              <Link to="/academy/schedule">Class schedule →</Link>
-            </>
-          )}
           {path === "/about/partners" && (
             <Link to="/support/collaborate">Collaborate with us →</Link>
           )}
@@ -421,7 +404,7 @@ export function Enquiry({
   const sending = status === "Sending…";
   return (
     <form
-      className="hire-form"
+      className="hire-form request-form"
       onChange={() => {set(""); setStatus("");}}
       onSubmit={async e => {
         e.preventDefault();
@@ -440,9 +423,9 @@ export function Enquiry({
         } catch { setStatus(failed); }
       }}
     >
-      <p>
-        Send your enquiry by email or review it before sending on WhatsApp. JCAC will confirm availability and charges.
-      </p>
+      <div className="request-heading">
+        <div><h3>Venue enquiry</h3><p>Send by email or review your message for WhatsApp. JCAC will confirm availability and charges.</p></div>
+      </div>
       <label>
         Your name
         <input name="name" required maxLength={80} />
@@ -452,7 +435,7 @@ export function Enquiry({
       <input hidden name="website" tabIndex={-1} />
       <label>Event type<input name="type" required maxLength={100} />
       </label>
-      <label>
+      <label className="field-wide">
         Space
         <select name="target" defaultValue={preset === "Vedika" ? "Vedika Auditorium" : preset}>
           {choices.map((v) => (
@@ -468,9 +451,9 @@ export function Enquiry({
         Expected attendance
         <input name="attendees" type="number" required min="1" />
       </label>
-      <label>
+      <label className="field-wide">
         Programme, timings and setup
-        <textarea required name="requirements" maxLength={600} />
+        <textarea rows={3} required name="requirements" maxLength={600} />
       </label>
       {consent.checkbox}
       <button className="btn" disabled={!consent.agreed || sending}>Send enquiry</button>

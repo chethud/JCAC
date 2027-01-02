@@ -166,6 +166,27 @@
 .question[open] summary:after {
   content: "−";
 }
+@media (min-width: 901px) {
+  main .split:has(.amphitheatre-links) > img {
+    align-self: stretch;
+    min-height: 100%;
+    object-fit: cover;
+  }
+}
+.split .amphitheatre-title {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 3vw, 52px);
+}
+.split .amphitheatre-links {
+  grid-template-columns: 1fr;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+}
+.amphitheatre-links a {
+  align-items: center;
+  padding: 11px 0;
+  font-size: clamp(22px, 1.6vw, 28px);
+}
 .directory-links a:hover,
 .question a,
 .question[open] summary {
@@ -565,8 +586,8 @@ body img.programme-mark {
   }
 }
 
-.aaroha-tutor,
 .aaroha-tutor {
+  margin-top: 24px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -926,6 +947,7 @@ dialog.film-player {
 .space-thumbs {
   margin-top: 12px;
   display: flex;
+  flex-wrap: wrap;
   gap: clamp(4px, 1vw, 12px);
 }
 .space-thumbs button {
@@ -1008,3 +1030,108 @@ dialog.film-player {
 .mast #links-spaces > a[href="/venue-hire/enquiry"]:is(:hover, :focus-visible) {
   background: var(--theme-hover, #541529);
 }
+
+main .centre-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 clamp(32px, 4vw, 60px);
+}
+main .centre-team li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fffaf6;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin: 0;
+  font-size: 14px;
+}
+main .centre-team img {
+  width: 72px;
+  height: 88px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 12px;
+}
+main .centre-team h3 {
+  color: var(--wine);
+  font-size: 27px;
+  margin: 0 0 5px;
+}
+@media (min-width: 1080px) {
+  main .centre-team { grid-template-columns: repeat(3, 1fr); }
+}
+
+main .team-founder {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
+  padding: clamp(18px, 2vw, 32px);
+  margin-bottom: clamp(32px, 4vw, 56px);
+  background: linear-gradient(110deg, #341722, var(--wine));
+  border-radius: 20px;
+  color: #fffaf3;
+  text-decoration: none;
+}
+main .team-founder img {
+  width: clamp(76px, 9vw, 120px);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid #e9c58d;
+}
+.team-founder span:first-of-type { font: 500 clamp(23px, 3vw, 42px)/1.15 Georgia, serif; }
+.team-founder strong {
+  display: block;
+  font: 700 11px/1.4 Montserrat, sans-serif;
+  color: #f5d090;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  margin-bottom: 8px;
+}
+.team-founder span:last-child {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.team-founder b {
+  display: grid;
+  place-items: center;
+  border: 1px solid #f5d09099;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+}
+.team-founder:is(:hover,:focus-visible) b { background: #f5d090; color: #341722; }
+@media (max-width: 800px) {
+  main .team-founder { flex-wrap: wrap; }
+  .team-founder span:first-of-type { flex: 1; }
+  .team-founder span:last-child {
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid #ffffff40;
+    padding-top: 12px;
+  }
+}
+
+.space-profile button.space-main-photo { width: 100%; padding: 0; border: 0 }
+html:has(.photo-view[open]) { overflow: hidden }
+dialog.photo-view img { max-width: 100%; object-fit: contain; touch-action: pan-y pinch-zoom }
+dialog.photo-view .actions button {
+  display: grid; place-items: center; width: 46px; height: 46px;
+  border: 1px solid #ffffff80; border-radius: 50%; color: white; padding: 0;
+}
+dialog.photo-view .actions button:is(:hover,:focus-visible) { background: #741635 }
+dialog.photo-view .actions button:only-of-type { grid-column: 2 }
+@media (max-width: 700px) { dialog.photo-view .actions { grid-template-columns: repeat(3, 46px); justify-items: center } }
+@media (max-width: 700px) { dialog.photo-view .actions span { width: 88vw } }

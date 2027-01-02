@@ -429,22 +429,6 @@
   font-weight: 600;
   color: var(--wine);
 }
-.academy-plan .age {
-  justify-content: space-between;
-  margin: 12px 0;
-}
-.academy-plan .age input[type="number"] {
-  width: 75px;
-  min-width: 0;
-  padding: 6px;
-  margin: 0;
-  background: transparent;
-  color: white;
-  border: 0;
-}
-.academy-plan .age input::placeholder {
-  color: #eadbd9;
-}
 .academy-all {
   color: var(--accent);
   min-height: 44px;
@@ -458,10 +442,6 @@
   }
 }
 @media (max-width: 900px) {
-  .academy-plan .age {
-    grid-column: auto;
-    margin: 0;
-  }
   .academy-all {
     justify-self: end;
   }
@@ -479,12 +459,6 @@
   }
   .academy-plan .utt-days button {
     padding: 13px 0;
-  }
-  .academy-plan .age {
-    padding: 0 8px;
-  }
-  .academy-plan .age input[type="number"] {
-    width: 55px;
   }
 }
 
@@ -526,22 +500,38 @@
 
 /* Kala Saptami standalone schedule page (compact cards, Uttarayana palette) */
 .kala-schedule .utt-head {
-  padding: clamp(20px, 2.5vw, 34px) 4%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  padding: 12px 4%;
 }
 .kala-schedule .utt-head h1.festival-title,
 .kala-schedule .utt-head h2.festival-title {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.25em;
+  gap: 0.22em;
   color: #080808;
-  font: 400 clamp(30px, 4.4vw, 52px)/1 "Bebas Neue", sans-serif;
-  margin: 0 auto;
+  font: 400 clamp(26px, 3vw, 36px)/1 "Bebas Neue", sans-serif;
+  margin: 0;
 }
 .kala-schedule .utt-head .festival-title img {
-  width: clamp(120px, 14vw, 172px);
+  width: clamp(92px, 8.5vw, 118px);
   height: auto;
   margin: 0;
+}
+.kala-schedule .utt-head .festival-title + small {
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(10px, 1vw, 12px);
+}
+.kala-schedule .utt-head .map-link,
+.kala-schedule .utt-head a {
+  margin: 0;
+  padding: 7px 14px;
+  font-size: 12px;
 }
 .kala-schedule .utt {
   padding: 28px 5% 64px;

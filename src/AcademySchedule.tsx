@@ -51,8 +51,7 @@ export default function AcademySchedule({ data }: { data: Catalog }) {
     [category, select] = useState(""),
     [query, search] = useState(""),
     [only, limit] = useState(false),
-    [saved, set] = useState<string[]>([]),
-    [age, choose] = useState("");
+    [saved, set] = useState<string[]>([]);
   useEffect(() => {
     try {
       const ids = JSON.parse(localStorage.getItem("aaroha-saved") || "[]");
@@ -82,7 +81,6 @@ export default function AcademySchedule({ data }: { data: Catalog }) {
       (!day || r.schedule.includes(day)) &&
       (!category || group(r) === category) &&
       (!only || saved.includes(r.slug)) &&
-      (!age || +age >= r.age) &&
       [r.title, teacher(r)]
         .join(" ")
         .toLowerCase()
@@ -93,7 +91,6 @@ export default function AcademySchedule({ data }: { data: Catalog }) {
     select("");
     search("");
     limit(false);
-    choose("");
   }
   return (
     <>
@@ -150,17 +147,6 @@ export default function AcademySchedule({ data }: { data: Catalog }) {
                 aria-label="Course or teacher"
                 value={query}
                 onChange={(e) => search(e.target.value)}
-              />
-            </label>
-            <label className="utt-search age">
-              Student age
-              <input
-                type="number"
-                aria-label="Student age"
-                placeholder="Any"
-                min="0"
-                value={age}
-                onChange={(e) => choose(e.target.value)}
               />
             </label>
             <Link className="academy-all" to="/academy">

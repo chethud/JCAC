@@ -123,7 +123,7 @@ export function FestivalDay({
             />
           )}
           <strong>{title}</strong>
-          <time dateTime={date.iso}>{date.full} · IST{entries.length > 0 && " · Tentative"}</time>
+          <time dateTime={date.iso}>{date.full} · IST</time>
         </section>
         {schedule.map((slot) => {
           if ("event" in slot) {

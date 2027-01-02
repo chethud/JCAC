@@ -1,5 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/wordmark.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#fffaf7">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/wordmark.css"></head><body>
 <style>
+:root{color-scheme:only light}
 #film-intro{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent}
 #film-intro::backdrop{background:#fffaf7}
 #film-intro img{display:block;width:min(60vw,290px);height:auto;filter:brightness(0)}
@@ -11,10 +15,7 @@ html:has(#film-intro[open]){overflow:hidden}
 <script>
 {
   if (!location.pathname.startsWith("/design-preview")) {
-    let theme;
-    try { theme = localStorage.getItem("jcac-theme"); } catch {}
-    document.documentElement.dataset.theme = theme === "dark" || theme === "light"
-      ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = "light";
   }
   const intro = document.getElementById("film-intro");
   if (location.pathname === "/" && intro.showModal && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

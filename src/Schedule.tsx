@@ -111,7 +111,7 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
         <h1 className="festival-title">
           Explore <img src="/brands/uttarayana.png" alt="Uttarayana" />
         </h1>
-        <small>Tentative festival calendar · 22–26 January 2027</small>
+        <small>Festival calendar · 22–26 January 2027</small>
         <MapLink />
       </div>
       <div className="utt">
@@ -306,6 +306,9 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
                 Day {selected.day} · {selected.category}
               </small>
               {details(selected)}
+              {selected.image?.startsWith("/images/nritya-") && (
+                <p>₹5,000 for 23–25 January. <a href="/workshops">View eligibility and posters ↗</a></p>
+              )}
               <MapLink venue={selected.venue} />
               <strong>
                 {selected.admission === "Free" ? (
@@ -317,7 +320,7 @@ export default function Schedule({ rows = initial }: { rows?: Session[] }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Book tickets ↗
+                    {selected.image?.startsWith("/images/nritya-") ? "Register for all three days ↗" : "Book tickets ↗"}
                   </a>
                 ) : (
                   "Ticketed · Booking link pending"

@@ -121,7 +121,11 @@ function SlideFrame({
   );
 }
 
-export default function ArterraPage({ item }: { item?: Item }) {
+export default function ArterraPage({ item, photos = [] }: { item?: Item; photos?: Item[] }) {
+  const extras = photos.filter(photo => !interiorSlides.some(s => s.src === photo.image))
+    .map(photo => ({ src: photo.image, alt: photo.title }));
+  const arrival = (slide: { src: string }) => /arterra-(135134|135257)\./.test(slide.src);
+  const courtyard = (slide: { src: string }) => slide.src.includes("arterra-135331.");
   const body =
     item?.body ||
     "Situated within Jagannatha Centre for Art & Culture, Arterra Café offers a welcoming space where good food, coffee and conversation come together. With a menu rooted in continental cuisine, the café brings together considered flavours and a relaxed dining experience. Whether stopping by for a cup of coffee, enjoying a meal or spending time with friends, Arterra offers a setting to pause, connect and savour the moment. An extension of JCAC's vibrant cultural environment, it is a place where food and community find common ground.";
@@ -143,9 +147,7 @@ export default function ArterraPage({ item }: { item?: Item }) {
             className="arterra-hero-logo"
           />
           <p>
-            A welcoming café at Jagannatha Centre for Art &amp; Culture where
-            coffee, continental cuisine, and conversation come together beside
-            the brick courtyard.
+            Where art meets everyday life, conversations turn into connections and a café becomes a community.
           </p>
         </div>
       </div>
@@ -157,8 +159,8 @@ export default function ArterraPage({ item }: { item?: Item }) {
             <p className="arterra-eyebrow">
               Café <span>|</span> Continental <span>|</span> Lounge
             </p>
-            <h2>Arterra Café</h2>
-            <p>{body}</p>
+            <h2>A Space to Connect, Converse and Belong.</h2>
+            {body.split("\n\n").map((paragraph: string, i: number) => <p key={i}>{paragraph}</p>)}
             <div className="arterra-actions">
               <a
                 className="arterra-btn"
@@ -170,12 +172,12 @@ export default function ArterraPage({ item }: { item?: Item }) {
               </a>
             </div>
           </div>
-          <SlideFrame slides={interiorSlides} label="Arterra Café interior" />
+          <SlideFrame slides={interiorSlides.concat(extras.filter(s => !arrival(s) && !courtyard(s)))} label="Arterra Café interior" />
         </article>
 
         <article className="arterra-card is-reversed">
           <SlideFrame
-            slides={courtyardSlides}
+            slides={courtyardSlides.concat(extras.filter(courtyard))}
             label="Arterra Café courtyard and outdoor seating"
           />
           <div className="arterra-copy">
@@ -212,6 +214,7 @@ export default function ArterraPage({ item }: { item?: Item }) {
               JCAC Mysuru <span>|</span> Coffee • Culture • Community
             </p>
             <h2>Visit &amp; Digital Menu</h2>
+            <p>Open daily from 10 AM to 10 PM IST.</p>
             <p>
               Scan the QR code to browse the menu from your table, open the
               digital menu directly, or follow <strong>@arterramysuru</strong>{" "}
@@ -247,7 +250,7 @@ export default function ArterraPage({ item }: { item?: Item }) {
             </div>
           </div>
           <SlideFrame
-            slides={arrivalSlides}
+            slides={arrivalSlides.concat(extras.filter(arrival))}
             label="Arterra Café entrance and signage"
           />
         </article>

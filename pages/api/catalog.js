@@ -27,9 +27,61 @@ export default async function handler(req, res) {
       ? await command("GET", store)
       : null;
   const data = withMedia(raw ? JSON.parse(raw) : structuredClone(seed));
+  const play = seed.events.find(event => event.slug === "india-after-bhagat-singh");
+  if (play && !data.events.some(event => event.slug === play.slug)) {
+    data.events.push(structuredClone(play));
+  }
+  // Apply the approved copy to existing catalogs while retaining later CMS edits.
+  for (const [group, slug, fields] of [
+    ["pages", "about/founder", { body: "It is with immense joy and pride" }],
+    ["pages", "about/vision-mission", { title: "Vision & Mission", body: "A cultural legacy in the making", description: "Celebrating living traditions" }],
+    ["venues", "arterra", { body: "Situated within Jagannatha Centre for Art" }],
+    ["festivals", "kala-saptami", { title: "Kala Saptami", description: "Kala Saptami is JCAC's flagship" }],
+    ["festivals", "uttarayana", { body: "Uttarayana is JCAC's five-day", description: "The festival creates a shared platform" }]
+  ]) {
+    const entry = data[group]?.find(item => item.slug === slug);
+    const updated = seed[group].find(item => item.slug === slug);
+    for (const [key, prefix] of Object.entries(fields)) {
+      if (entry?.[key]?.startsWith(prefix)) entry[key] = updated[key];
+    }
+  }
   data.curators ??= structuredClone(seed.curators);
+  for (const curator of data.curators) {
+    if (curator.slug === "curator-35") {
+      if (curator.title === "Sri. Ramanatha S. (‘Ranna’)") curator.title = "Sri Ramnath Seturao";
+      curator.body = curator.body?.replace(/^Sri Ramanatha S is/, "Sri Ramnath Seturao is");
+    }
+    if (!curator.image) {
+      curator.image = seed.curators.find(person => person.slug === curator.slug)?.image || "";
+    }
+  }
   data.uttarayana ??= utt;
+  for (const row of data.uttarayana) {
+    if (!row.until && /^(Naavu Art Exhibition|Desi Charaka Expo)/.test(row.title)) {
+      const session = utt.find(item => item.slug === row.slug);
+      if (session) {
+        row.from ||= session.from;
+        row.until = session.until;
+      }
+    }
+    if (row.title !== "Nritya Rasagrahana" || row.ticket) continue;
+    const workshop = utt.find(item => item.slug === row.slug && item.image?.startsWith("/images/nritya-"));
+    if (workshop) {
+      const { title, body, image, until, admission, ticket } = workshop;
+      Object.assign(row, { title, body, image, until, admission, ticket });
+    }
+  }
   data.introductions ??= structuredClone(seed.introductions);
+  // Update only the original copy in existing CMS catalogs.
+  const keyboard = data.faculty.find(item => item.slug === "keyboard");
+  if (keyboard?.title === "Sylvester James (tentative)") keyboard.title = "To Be Decided";
+  for (const [group, slug, original] of [
+    ["introductions", "visit/hours", "Contact JCAC from 10 AM to 6 PM IST."],
+    ["pages", "privacy-policy", "Submitted details are stored in Supabase"]
+  ]) {
+    const page = data[group].find(item => item.slug === slug);
+    if (page?.body?.startsWith(original)) page.body = seed[group].find(item => item.slug === slug).body;
+  }
   data.homepage ??= structuredClone(seed.homepage);
   if (write) {
     const error = update(data, req.body || {});
